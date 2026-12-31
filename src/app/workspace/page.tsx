@@ -63,9 +63,13 @@ export default async function Workspace({ searchParams }: { searchParams: Promis
 
   return (
     <main className="workspace-shell">
-      <Link href="/">← TagBack</Link>
-      <h1>Local workspace</h1>
-      <p>These tags and messages are stored on this Mac. Use sample data.</p>
+      <nav className="owner-nav"><Link href="/">← TagBack</Link><Link href="/privacy">Privacy</Link></nav>
+      <header className="owner-banner">
+        <p className="eyebrow"><i aria-hidden="true" />Local workspace</p>
+        <h1>My tags</h1>
+        <p>{tags.filter(tag => tag.active).length} active · {unread.length} unread</p>
+        <small>Use sample data. QR links work on this Mac only.</small>
+      </header>
       {error === "stale" && <p role="alert">This tag changed in another tab. Check its current label before trying again.</p>}
       <div className="workspace-grid">
         <section className="demo-card">

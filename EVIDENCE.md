@@ -57,3 +57,7 @@ Record timestamp, lifecycle stage, model, reasoning effort when shown, Codex cap
 
 - Added an owner-scoped read state and reversible archive for existing and new messages. Labels use a 40 mm QR with a local test notice and exclude the private nickname.
 - Verified the sample message in the browser through mark read, archive, restore and mark unread. The original state was restored. SQLite and embedded PostgreSQL tests, production build and typecheck passed. Physical print and camera testing are pending.
+
+## Dashboard, privacy and automation
+
+Added workspace totals, privacy guidance for owners and finders, and a GitHub Actions workflow for pull requests and main. The two local tests, production build and typecheck passed. Hosted workflow execution is pending publication.

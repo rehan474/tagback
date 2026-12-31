@@ -275,3 +275,22 @@ h1 { font-size:clamp(4.15rem,8.7vw,9rem); font-weight:670; line-height:.92; lett
 .label-controls .workspace-actions { margin-top:14px; }
 .tag-card h3,.workspace-message strong { overflow-wrap:anywhere; }
 .tag-card { scroll-margin-top:18px; }
+
+.owner-nav { display:flex; justify-content:space-between; align-items:center; font-weight:600; }
+.owner-nav a { padding-block:12px; }
+.owner-nav a:hover { text-decoration:underline; }
+.owner-banner {
+  margin:14px 0 22px;
+  padding:clamp(22px,4vw,42px);
+  background:linear-gradient(110deg,#0c1422 5%,#112541 65%,#123eb4);
+  border-radius:18px;
+  color:var(--paper);
+}
+.owner-banner h1 { margin:12px 0; letter-spacing:-.065em; }
+.owner-banner small { display:block; color:#d7e2fa; margin-top:8px; }
+.workspace-grid { align-items:start; }
+.workspace-grid .demo-card { border-radius:18px; }
+.workspace-grid h2,.workspace-title { font-size:1.45rem; letter-spacing:-.045em; }
+.workspace-shell .workspace-title { margin-block:32px 14px; }
+.privacy h2 { margin:24px 0 6px; font-size:1.2rem; letter-spacing:-.035em; }
+.finder-privacy { display:inline-block; margin-top:20px; font-size:.9rem; }

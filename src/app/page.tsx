@@ -42,6 +42,7 @@ export default function Home() {
         <div className="footer shell">
           <a className="brand" href="#top"><Image src="/tagback-icon.svg" alt="" width={30} height={28} />TagBack</a>
           <p>A solo project for GeeksforGeeks Build with Codex.</p>
+          <a className="inline-link" href="/privacy">Privacy</a>
           <ProjectLinks />
           <a className="back-top icon-button" href="#top" aria-label="Back to top"><ArrowUp size={19} aria-hidden="true" /></a>
         </div>

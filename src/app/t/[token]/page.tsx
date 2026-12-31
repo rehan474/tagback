@@ -34,6 +34,7 @@ export default async function FinderPage({ params, searchParams }: { params: Pro
             {status === "limited" && <p role="alert">This tag has reached its message limit. Please try later.</p>}
             <button className="button primary">Send message</button>
           </form>}
+      <a className="finder-privacy inline-link" href="/privacy" target="_blank" rel="noreferrer">How your message is stored ↗</a>
     </main>
   );
 }
