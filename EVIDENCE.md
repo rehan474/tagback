@@ -41,3 +41,9 @@ Record timestamp, lifecycle stage, model, reasoning effort when shown, Codex cap
 - Stages: Build, Test, Document.
 - Work: Reworked the homepage around the supplied editorial template. Kept TagBack artwork, colors, logo and functional demo. Removed the previous carousel and duplicate scan section, and omitted studio branding, portfolio content, placeholder contacts and continuous canvas motion.
 - Verification: Production build and typecheck passed. At 1280 px the hero pinned and the close-up changed from zero to full opacity while the wide image reached 1.22×. At 390 px the page had no horizontal overflow. Browser checks covered Explore dismissal, the single-open accordion and delivery of a specified sample message.
+
+## Tag-first motion and local production checks
+
+- Work: Generated a standalone TagBack hero, removed the badge from the suitcase example, added restrained hover effects and a scroll-linked headline lift, then added opt-in Supabase email sign-in routes and a PostgreSQL ownership policy candidate.
+- Verification: The browser loaded the hero artwork, showed scroll changing the headline and image transforms, and fit the 390 px viewport. The embedded PostgreSQL policy test verified two-account separation, anonymous denial, blocked direct message creation, and one-way tag revocation.
+- Scope: No hosted resources were changed. Managed email delivery and the hosted database and finder integration are unverified.

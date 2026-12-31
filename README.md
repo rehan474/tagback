@@ -34,3 +34,7 @@ TAGBACK_LOCAL_WORKSPACE=1 npm run dev -- --hostname 127.0.0.1 --port 3017
 Visit http://127.0.0.1:3017/workspace. Start a workspace, generate a tag, open its finder page, submit a sample message, and reload the owner workspace. Real QR links target the configured loopback origin and are usable on this machine. The local SQLite database and tag encryption key are kept in an ignored .tagback-local folder. The workspace expires after seven days.
 
 Keep the local mode disabled on deployed instances. Managed accounts, the production database and policies, externally scannable tags, and physical print testing remain release work.
+
+## Local verification
+
+Run `npm run verify` for owner-policy tests, the production build and TypeScript checks. See the [managed sign-in notes](docs/managed-sign-in.md) for the opt-in integration. The public QR infrastructure is still pending.

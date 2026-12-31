@@ -77,20 +77,23 @@ button { color:inherit; }
   min-height:max(670px,94svh); padding-top:112px; padding-bottom:22px;
   position:relative; display:flex; flex-direction:column; justify-content:end; isolation:isolate;
 }
-.hero-photo { z-index:-1; position:absolute; inset:0 0 0 31%; overflow:hidden; margin:0; background:#112f85; }
-.hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 44%; }
-.hero-photo .hero-detail { opacity:0; object-position:50% 47%; }
+.hero-photo { z-index:-1; position:absolute; inset:0; overflow:hidden; margin:0; background:#112f85; }
+.hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:56% 50%; transform-origin:70% 48%; }
 .hero-photo::after {
   content:""; position:absolute; inset:0; pointer-events:none;
-  background:linear-gradient(90deg,var(--night) 0%,#0c1422d1 15%,#0c142237 44%,transparent 75%),linear-gradient(0deg,#0c1422 2%,transparent 38%),linear-gradient(180deg,#0c14224a,transparent 25%);
+  background:linear-gradient(90deg,#0c1422d4 0%,#0c142278 36%,transparent 65%),linear-gradient(0deg,#0c1422 0%,transparent 34%),linear-gradient(180deg,#0c14224a,transparent 25%);
 }
 .pitch { position:relative; z-index:1; }
 .pitch .eyebrow { color:#dae1ee; }
 h1 { font-size:clamp(4.15rem,8.7vw,9rem); font-weight:670; line-height:.92; letter-spacing:-.083em; }
 .hero h1 { margin:18px 0 23px; }
-.hero h1 span { display:block; width:fit-content; animation:headline-in .82s var(--ease) backwards; }
-.hero h1 span + span { animation-delay:.1s; }
-.hero h1 em { color:var(--lime); font:inherit; }
+.hero-line { display:block; width:fit-content; }
+.hero-line > span { display:block; animation:headline-in .82s var(--ease) backwards; }
+.hero-line:nth-child(2) > span { animation-delay:.1s; }
+.hero h1 em { color:var(--lime); font:inherit; transition:color .25s,text-shadow .35s var(--ease); }
+@media (hover:hover) { .hero h1:hover em { color:#dcff86; text-shadow:0 0 28px #c9f35b40; } }
+.motion-link-text,.use-caption h3 { text-decoration:underline; text-decoration-color:transparent; text-decoration-thickness:2px; text-underline-offset:.18em; transition:text-decoration-color .25s; }
+.button:hover .motion-link-text,.button:focus-visible .motion-link-text,.use-card:hover .use-caption h3,.use-card:focus-within .use-caption h3 { text-decoration-color:currentColor; }
 .lead { max-width:36ch; color:#d4dbe7; font-size:clamp(1rem,1.45vw,1.2rem); line-height:1.55; }
 .pitch .button { margin-top:24px; }
 .hero-end { border-top:1px solid #ffffff39; margin-top:clamp(35px,7vh,78px); padding-top:13px; color:#c7d0e0; }
@@ -121,7 +124,7 @@ h1 { font-size:clamp(4.15rem,8.7vw,9rem); font-weight:670; line-height:.92; lett
 .story { background:var(--night); color:var(--paper); padding-block:clamp(58px,8.7vw,128px); }
 .story-inner { display:grid; grid-template-columns:.96fr 1.04fr; align-items:start; gap:clamp(22px,6vw,90px); }
 .story-visual { position:sticky; top:20px; aspect-ratio:1.05; overflow:hidden; background:var(--blue); }
-.story-visual img { width:100%; height:100%; display:block; object-fit:cover; }
+.story-visual img { width:100%; height:100%; display:block; object-fit:cover; object-position:71% 50%; }
 .story-steps { margin-top:clamp(23px,4vw,53px); }
 .story-steps details { border-top:1px solid #ffffff38; }
 .story-steps details:last-child { border-bottom:1px solid #ffffff38; }
@@ -182,19 +185,19 @@ h1 { font-size:clamp(4.15rem,8.7vw,9rem); font-weight:670; line-height:.92; lett
     .reading-progress { position:fixed; z-index:10; inset:0 0 auto; height:3px; background:var(--lime); transform-origin:left; animation:progress linear both; animation-timeline:scroll(root block); pointer-events:none; }
     .hero-showcase { view-timeline-name:--tagback-hero; view-timeline-axis:block; }
     .hero-wide { animation:hero-push linear both; animation-timeline:--tagback-hero; animation-range:cover 50% cover 78%; }
-    .hero-photo .hero-detail { animation:hero-close linear both; animation-timeline:--tagback-hero; animation-range:cover 50% cover 78%; }
+    .hero-line:nth-child(2) { animation:hero-text-lift linear both; animation-timeline:--tagback-hero; animation-range:cover 52% cover 78%; }
     .editorial-reveal { animation:section-enter linear both; animation-timeline:view(); animation-range:entry 0% entry 31%; }
     .editorial-reveal:focus-within { animation:none; }
   }
   @media (min-width:761px) and (min-height:650px) and (prefers-reduced-motion:no-preference) {
     .hero-showcase { min-height:135svh; }
     .hero-stage { position:sticky; top:0; }
-    .hero-wide,.hero-photo .hero-detail { animation-range:cover 43% cover 63%; }
+    .hero-wide,.hero-line:nth-child(2) { animation-range:cover 43% cover 63%; }
   }
 }
 @keyframes progress { from { transform:scaleX(0); } to { transform:scaleX(1); } }
 @keyframes hero-push { from { transform:scale(1); } to { transform:scale(1.22); } }
-@keyframes hero-close { 0%,22% { opacity:0; transform:scale(1.04); } 82%,100% { opacity:1; transform:scale(1); } }
+@keyframes hero-text-lift { from { transform:translateY(0); } to { transform:translateY(-5px); } }
 @keyframes section-enter { from { opacity:.55; transform:translateY(20px); } to { opacity:1; transform:none; } }
 
 .workspace-shell { width:min(100% - 36px,1020px); margin:48px auto; }
@@ -230,9 +233,9 @@ h1 { font-size:clamp(4.15rem,8.7vw,9rem); font-weight:670; line-height:.92; lett
   .nav-disclosure { position:static; }
   .explore-panel { right:var(--gutter); top:calc(100% + 3px); }
   .hero { min-height:max(640px,91svh); padding-top:90px; }
-  .hero-photo { inset:0; }
-  .hero-photo img { object-position:55% 20%; }
-  .hero-photo::after { background:linear-gradient(0deg,#0c1422 6%,#0c1422dc 31%,#0c142238 62%,#0c142244 100%),linear-gradient(90deg,#0c142260,transparent 70%); }
+  .hero-photo { inset:0 0 auto; height:65%; }
+  .hero-photo img { object-position:68% 47%; }
+  .hero-photo::after { background:linear-gradient(0deg,#0c1422 0%,#0c14227d 27%,transparent 60%),linear-gradient(180deg,#0c14224a,transparent 26%); }
   h1 { font-size:clamp(3.1rem,10.4vw,5.4rem); }
   .lead { font-size:.99rem; }
   .hero-end { margin-top:29px; }

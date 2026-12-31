@@ -2,7 +2,7 @@
 
 The current homepage adapts the supplied editorial HTML template to TagBack. It uses the approved wordmark, dark ink, porcelain, cobalt photography and a lime accent.
 
-1. Full-width dark hero. The suitcase is the primary image, with a visible lime return tag and a small maker badge. The wide shot scales up as the page scrolls and crossfades into a second photograph of the tag. A thin progress line tracks page scroll.
+1. Full-width dark hero. The suitcase is the primary image, with a visible lime return tag and a small maker badge. The standalone TagBack product shot scales up as the page scrolls and the lime headline lifts gently. The accent has a restrained hover highlight, and text links reveal an underline on hover or focus. The luggage appears as a separate set of use cases. A thin progress line tracks page scroll.
 2. Two staggered luggage examples. The carry-on and backpack images use a subtle hover scale and link to the working demo.
 3. Dark How it works section. A tag detail image sits beside three native accordion steps about attaching a tag, scanning it and reading the private message.
 4. Working finder and inbox demo. Preset messages remain local to the browser.

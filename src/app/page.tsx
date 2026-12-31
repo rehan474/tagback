@@ -3,8 +3,7 @@ import { ArrowDown, ArrowUp } from "lucide-react";
 import { UseCases } from "./use-cases";
 import { ProjectLinks } from "./project-links";
 import { ScanDemo } from "./scan-demo";
-import suitcase from "../../public/tagback-suitcase.jpg";
-import suitcaseDetail from "../../public/tagback-suitcase-detail.jpg";
+import returnTag from "../../public/tagback-hero.jpg";
 import { ScrollStory } from "./scroll-story";
 import { SiteHeader } from "./site-header";
 
@@ -19,14 +18,13 @@ export default function Home() {
             <SiteHeader />
             <section className="hero shell" aria-labelledby="hero-title">
               <figure className="hero-photo">
-                <Image className="hero-wide" src={suitcase} alt="Graphite rolling suitcase with a lime TagBack return tag" sizes="(max-width: 760px) 100vw, 68vw" preload />
-                <Image className="hero-detail" src={suitcaseDetail} alt="" sizes="(max-width: 760px) 100vw, 68vw" loading="eager" />
+                <Image className="hero-wide" src={returnTag} alt="Lime TagBack return tag with a black arrow and graphite attachment loop" sizes="100vw" preload />
               </figure>
               <div className="pitch">
                 <p className="eyebrow"><i aria-hidden="true" />Private QR return tags</p>
-                <h1 id="hero-title"><span>Give lost things</span><span><em>a way back.</em></span></h1>
-                <p className="lead">Clip on a TagBack. If someone finds your bag, they can scan it and send you a message without seeing your contact details.</p>
-                <a className="button primary" href="#demo">Try the demo <ArrowDown size={17} aria-hidden="true" /></a>
+                <h1 id="hero-title"><span className="hero-line"><span>A small tag.</span></span><span className="hero-line"><span><em>A way back.</em></span></span></h1>
+                <p className="lead">Put a TagBack QR label on what you carry. If someone finds it, they can scan the tag and message you privately.</p>
+                <a className="button primary" href="#demo"><span className="motion-link-text">Try the demo</span> <ArrowDown size={17} aria-hidden="true" /></a>
               </div>
               <div className="hero-end"><a href="#use-cases"><ArrowDown size={16} aria-hidden="true" /> Explore TagBack</a></div>
             </section>

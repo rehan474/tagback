@@ -24,7 +24,7 @@ export function ScanDemo() {
     <section className="demo" id="demo" aria-labelledby="demo-title">
       <div className="demo-inner shell">
         <div className="demo-heading">
-          <h2 id="demo-title">A suitcase was left behind.</h2>
+          <h2 id="demo-title">Try a tag return.</h2>
           <p>Send a sample message and see it arrive in the owner’s inbox.</p>
         </div>
         <div className="demo-grid">

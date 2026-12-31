@@ -1,9 +1,9 @@
 import { Plus } from "lucide-react";
 import Image from "next/image";
-import detail from "../../public/tagback-suitcase-detail.jpg";
+import detail from "../../public/tagback-hero.jpg";
 
 const steps = [
-  { title: "Attach your tag", body: "Put a printed TagBack QR on your suitcase or backpack where a finder can see it." },
+  { title: "Attach your tag", body: "Put a printed TagBack QR on belongings you carry, somewhere a finder can see it." },
   { title: "A finder scans it", body: "Their phone opens a simple page where they can leave a message. No app or account needed." },
   { title: "Read it privately", body: "The message goes to your TagBack inbox. Your email and phone number stay off the label and the finder page." },
 ];
@@ -13,7 +13,7 @@ export function ScrollStory() {
     <section className="story" id="how-it-works" aria-labelledby="story-title">
       <div className="story-inner shell">
         <figure className="story-visual editorial-reveal">
-          <Image src={detail} alt="The lime TagBack return tag beside a small badge on a suitcase shell" sizes="(max-width: 760px) 100vw, 46vw" />
+          <Image src={detail} alt="Close-up of the lime TagBack return tag and attachment loop" sizes="(max-width: 760px) 100vw, 46vw" />
         </figure>
         <div className="story-copy editorial-reveal">
           <h2 id="story-title">From found<br />to returned.</h2>

@@ -13,12 +13,12 @@ export function UseCases() {
     <section className="use-cases shell" id="use-cases" aria-labelledby="use-cases-title">
       <div className="section-heading editorial-reveal">
         <h2 id="use-cases-title">Tag what<br />you carry.</h2>
-        <p>Give someone a quick way to reach you when your bag is left behind.</p>
+        <p>One return tag for the things you take everywhere.</p>
       </div>
       <div className="use-grid">
         {examples.map(({ name, note, image, alt, className }) =>
           <article className={`use-card editorial-reveal ${className}`} key={name}>
-            <a href="#demo" aria-label={`Try the TagBack demo for a ${name.toLowerCase()}`}>
+            <a href="#demo" aria-label={`Try TagBack from the ${name.toLowerCase()} example`}>
               <div className="use-media">
                 <Image src={image} alt={alt} sizes="(max-width: 760px) 100vw, 52vw" />
                 <span className="use-arrow" aria-hidden="true"><ArrowUpRight size={21} /></span>

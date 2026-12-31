@@ -1,0 +1,15 @@
+# Managed sign-in groundwork
+
+TagBack defaults to the local SQLite workspace. The managed account routes are disabled unless all three settings in .env.example are present. No cloud project is required to build the app or test the owner policies.
+
+When a Supabase environment is available, configure its project URL and publishable key, and set TAGBACK_PUBLIC_ORIGIN to the app origin. Allowlist that origin’s exact /auth/callback URL under Supabase URL Configuration. Use the standard PKCE magic-link flow and open the sign-in link in the same browser. Before opening sign-up publicly, verify email delivery, Supabase Auth rate limits and CAPTCHA configuration.
+
+- /sign-in requests an email link. The callback exchanges the PKCE code and only redirects to the configured origin and fixed app paths.
+- /account checks the session with Supabase Auth and supports signing out from the current browser.
+- /workspace stays local. Managed sign-in does not unlock the SQLite workspace or turn local QR links into public links.
+
+The SQL in db/ownership-schema.sql is a development candidate. The PGlite test uses two authenticated owner roles and an anonymous role to verify the grants and ownership boundaries in embedded PostgreSQL. It does not exercise hosted Supabase Auth, API configuration or an actual email delivery.
+
+Run npm test for the PostgreSQL policy checks. Before deployment, integrate the owner pages with the managed database, add a restricted, rate-limited finder write path, generate a provider migration, validate policies and permissions against the target Supabase project, verify real sign-in, and scan a printed tag using the final HTTPS origin.
+
+[Supabase SSR documentation](https://supabase.com/docs/guides/auth/server-side/nextjs) · [Passwordless email](https://supabase.com/docs/guides/auth/auth-email-passwordless)
