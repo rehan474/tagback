@@ -16,7 +16,7 @@ export function ScrollStory() {
           <Image src={detail} alt="Close-up of the lime TagBack return tag and attachment loop" sizes="(max-width: 760px) 100vw, 46vw" />
         </figure>
         <div className="story-copy editorial-reveal">
-          <h2 id="story-title">From found<br />to returned.</h2>
+          <h2 id="story-title">From found<br /><span className="copy-accent">to returned.</span></h2>
           <div className="story-steps">
             {steps.map(({ title, body }, index) => (
               <details key={title} name="tagback-steps" open={index === 0}>

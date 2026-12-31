@@ -26,7 +26,7 @@ export default function Home() {
               <div className="pitch">
                 <p className="eyebrow"><i aria-hidden="true" />Private QR return tags</p>
                 <h1 id="hero-title"><span className="hero-line"><span>A small tag.</span></span><span className="hero-line"><span><em>A way back.</em></span></span></h1>
-                <p className="lead">One scan lets a finder message you. Your phone number and email stay private.</p>
+                <p className="lead">One scan lets a finder message you. Your phone number and email <span className="copy-accent">stay private.</span></p>
                 <a className="button primary" href="#demo">Try the demo <span className="cta-arrow"><ArrowDown size={17} aria-hidden="true" /></span></a>
               </div>
               <TagPreview />
@@ -43,9 +43,10 @@ export default function Home() {
       <footer className="footer-stage">
         <div className="footer shell">
           <a className="brand" href="#top"><Image src="/tagback-icon.svg" alt="" width={30} height={28} />TagBack</a>
-          <p>A solo project for GeeksforGeeks Build with Codex.</p>
-          <a className="inline-link" href="/privacy">Privacy</a>
           <ProjectLinks />
+          <p>Built by Rehan for GeeksforGeeks Build with Codex.</p>
+          <a className="inline-link" href="https://github.com/rehan474/tagback">Source code</a>
+          <a className="inline-link" href="/privacy">Privacy</a>
           <a className="back-top icon-button" href="#top" aria-label="Back to top"><ArrowUp size={19} aria-hidden="true" /></a>
         </div>
       </footer>

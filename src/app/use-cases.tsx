@@ -12,8 +12,8 @@ export function UseCases() {
   return (
     <section className="use-cases shell" id="use-cases" aria-labelledby="use-cases-title">
       <div className="section-heading editorial-reveal">
-        <h2 id="use-cases-title">Tag what<br />you carry.</h2>
-        <p>One return tag for the things you take everywhere.</p>
+        <h2 id="use-cases-title">Tag what<br /><span className="copy-accent">you carry.</span></h2>
+        <p>One return tag for the things you <span className="copy-accent">take everywhere.</span></p>
       </div>
       <div className="use-grid">
         {examples.map(({ name, note, image, alt, className }) =>
