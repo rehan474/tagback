@@ -7,3 +7,5 @@ This repository starts with the product and design plans for a solo Build with C
 - [Front-page concept and motion spec](docs/design.md)
 - [Full build, security and release plan](docs/build-plan.md)
 - [Codex evidence log](EVIDENCE.md)
+
+- [Brand, logo and frontend blueprint](docs/frontend-blueprint.md)

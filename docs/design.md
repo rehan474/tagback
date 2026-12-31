@@ -1,6 +1,6 @@
 # TagBack front-page design
 
-![Desktop homepage and mobile finder concept](front-page-concept.png)
+![Desktop homepage and mobile finder concept](front-page-concept.jpg)
 
 The concept shows the editorial homepage and the separate finder screen. Use its composition and lighting as a reference. The production page uses real HTML and a separately prepared product image. Generate every usable QR from the actual demo or tag URL. The QR in the concept is illustrative.
 

@@ -6,3 +6,6 @@ coverage/
 playwright-report/
 test-results/
 .DS_Store
+
+# Full-resolution local concept export
+/docs/front-page-concept.png
