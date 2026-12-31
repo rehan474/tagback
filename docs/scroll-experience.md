@@ -15,3 +15,11 @@ After the short how-it-works strip, a sticky desktop sequence moves through a ta
 ## Acceptance
 
 Check reverse scroll, quiet static content with reduced motion, mobile width, actual image loading, tags generated from the configured origin, and the finder-to-owner flow. Record completed checks in the Codex evidence log with the corresponding commit.
+
+## Gallery and sharing controls
+
+Place the use-case gallery after the interactive demo. Use three horizontal snap panels for the rolling suitcase, commuter backpack and printable tag. Let visitors swipe, use previous and next, jump with the visible category buttons, or press the arrow keys while the gallery is focused. Avoid autoplay. Use immediate jumps and remove hover movement when reduced motion is preferred.
+
+Use compact footer icons for GitHub, LinkedIn sharing and email sharing. The latter two open an unsent share composer using the public repository URL. No personal profile or email address is embedded.
+
+Design references: [Apple AirTag](https://www.apple.com/airtag/) for showing a tag in context, [Linear](https://linear.app/) for restrained product UI, and [Away](https://www.awaytravel.com/) for luggage presentation. Use TagBack artwork and interface assets throughout.

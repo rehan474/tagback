@@ -23,3 +23,9 @@ Record timestamp, lifecycle stage, model, reasoning effort when shown, Codex cap
 - Work: Generated two suitcase frames with a small maker badge, built a scroll-driven tag sequence, added a browser-scoped owner workspace with SQLite persistence, and generated printable QR images using the configured local origin.
 - Verification: Browser-generated a real QR, opened its finder URL, verified the owner's private nickname was absent, submitted a sample message, saw it in the owner inbox after reload, and confirmed a disabled tag no longer offered a submission form.
 - Scope: QR links currently point to loopback. The production auth and database model remain pending, as do a physical phone scan and print check. Session model and effort are unavailable for this entry.
+
+## Homepage interaction polish
+
+- Stages: Build and Test.
+- Work: Added a horizontal use-case gallery, accessible category and arrow controls, consistent icon buttons and project sharing links. Used product pages as visual references and kept original TagBack imagery.
+- Verification: Production build and typecheck pass. Browser verified Next, End and Home across the three gallery views, correct GitHub/LinkedIn/email destinations, and a 390 px layout with horizontal snapping and no page overflow. No share was sent.

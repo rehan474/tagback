@@ -1,12 +1,15 @@
 import Image from "next/image";
+import { ArrowDown, ArrowUpRight, MessageSquareText, ScanLine, Tags } from "lucide-react";
+import { UseCases } from "./use-cases";
+import { ProjectLinks } from "./project-links";
 import { ScanDemo } from "./scan-demo";
 import suitcase from "../../public/tagback-suitcase.jpg";
 import { ScrollStory } from "./scroll-story";
 
 const steps = [
-  { title: "Attach a tag", body: "Print a QR label and put it on a bag or anything you carry." },
-  { title: "A finder scans it", body: "They open the return page on their phone. No app or account needed." },
-  { title: "Get a message", body: "Read it in your private inbox without publishing your contact details." },
+  { Icon: Tags, title: "Attach a tag", body: "Print a QR label and put it on a bag or anything you carry." },
+  { Icon: ScanLine, title: "A finder scans it", body: "They open the return page on their phone. No app or account needed." },
+  { Icon: MessageSquareText, title: "Get a message", body: "Read it in your private inbox without publishing your contact details." },
 ];
 
 export default function Home() {
@@ -19,7 +22,7 @@ export default function Home() {
         </a>
         <nav aria-label="Main navigation">
           <a href="#how-it-works">How it works</a>
-          <a href="#demo">Try the demo <span aria-hidden="true">↗</span></a>
+          <a className="nav-demo" href="#demo">Try the demo <ArrowUpRight size={15} aria-hidden="true" /></a>
         </nav>
       </header>
 
@@ -28,7 +31,7 @@ export default function Home() {
           <p className="eyebrow">Private QR return tags</p>
           <h1 id="hero-title">Give lost things a way back.</h1>
           <p className="lead">A printable QR tag lets finders reach you without seeing your phone number or email.</p>
-          <a className="button primary" href="#demo">Try the scan demo <span aria-hidden="true">↓</span></a>
+          <a className="button primary" href="#demo">Try the scan demo <ArrowDown size={18} aria-hidden="true" /></a>
         </div>
         <div className="hero-photo">
           <Image src={suitcase} alt="Lime return tag on a graphite rolling suitcase with a small TagBack badge" preload sizes="(max-width: 760px) 100vw, 55vw" />
@@ -37,9 +40,9 @@ export default function Home() {
       </section>
 
       <section id="how-it-works" className="steps" aria-label="How TagBack works">
-        {steps.map((step, index) => (
+        {steps.map((step) => (
           <article key={step.title}>
-            <span className="step-number" aria-hidden="true">0{index + 1}</span>
+            <span className="step-icon" aria-hidden="true"><step.Icon size={21} strokeWidth={1.8} /></span>
             <div><h2>{step.title}</h2><p>{step.body}</p></div>
           </article>
         ))}
@@ -47,11 +50,12 @@ export default function Home() {
 
       <ScrollStory />
       <ScanDemo />
+      <UseCases />
 
       <footer className="footer">
         <a className="brand" href="#top"><Image src="/tagback-icon.svg" alt="" width={30} height={28} />TagBack</a>
         <p>A solo project for GeeksforGeeks Build with Codex.</p>
-        <a href="https://github.com/rehan474/tagback">Project repository <span aria-hidden="true">↗</span></a>
+        <ProjectLinks />
       </footer>
     </main>
   );
