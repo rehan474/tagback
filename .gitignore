@@ -9,3 +9,5 @@ test-results/
 
 # Full-resolution local concept export
 /docs/front-page-concept.png
+
+*.tsbuildinfo

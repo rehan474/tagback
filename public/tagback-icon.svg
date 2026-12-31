@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 64" role="img" aria-labelledby="title">
+  <title id="title">TagBack return tag</title>
+  <path fill="#111820" d="M17 4h26a8 8 0 0 1 5.7 2.3l12 12A8 8 0 0 1 63 24v24a12 12 0 0 1-12 12H17A12 12 0 0 1 5 48V16A12 12 0 0 1 17 4Z"/>
+  <circle cx="19" cy="17" r="4" fill="#C9F35B"/>
+  <path d="M48 44v-4a8 8 0 0 0-8-8H23m0 0 8-8m-8 8 8 8" fill="none" stroke="#C9F35B" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
