@@ -216,11 +216,24 @@ h1 { font-size:clamp(4.15rem,8.7vw,9rem); font-weight:670; line-height:.92; lett
 .inline-link { text-decoration:underline; }
 .print-label { display:grid; justify-items:start; padding:12px 0; }
 .finder { width:min(100% - 36px,540px); }
+.inbox-tabs { display:flex; gap:16px; margin-bottom:12px; }
+.inbox-tabs a { padding:9px 0; color:var(--muted); border-bottom:2px solid transparent; }
+.inbox-tabs [aria-current] { border-color:var(--blue); font-weight:650; color:var(--blue); }
+.unread-count { display:inline-block; background:#e4f4bd; color:#293c12; border-radius:99px; font-size:.75rem; padding:4px 9px; vertical-align:middle; margin-left:5px; }
+.message-list { max-height:360px; overflow:auto; }
+.workspace-message { border-top:1px solid var(--line); padding-top:14px; }
+.workspace-message strong a:hover { text-decoration:underline; }
+.workspace-message p { margin:6px 0; }
+.print-label { width:54mm; margin:16px 0; border:1px dashed #777; border-radius:8px; background:white; color:black; text-align:center; justify-items:center; padding:3mm; gap:1mm; }
+.print-label strong { font-size:15pt; letter-spacing:-.06em; }
+.print-label img { width:40mm; height:40mm; }
+.print-label span { font-size:10pt; }
+.print-label small { font-size:8pt; }
 @media print {
-  body { background:#fff; }
-  body:has(.printing-tag) * { visibility:hidden; }
-  body:has(.printing-tag) .printing-tag .print-label,body:has(.printing-tag) .printing-tag .print-label * { visibility:visible; }
-  body:has(.printing-tag) .printing-tag .print-label { position:absolute; top:0; left:0; color:#000; }
+  body { background:white; }
+  body:has(.printing-tag) *:not(:has(.printing-tag),.printing-tag,.print-label,.print-label *) { display:none!important; }
+  body:has(.printing-tag) :is(.workspace-shell,.workspace-grid,.printing-tag) { display:block; margin:0; padding:0; border:0; background:white; }
+  .print-label { break-inside:avoid; margin:0; }
 }
 
 @media (max-width:760px) {

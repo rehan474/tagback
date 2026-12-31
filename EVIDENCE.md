@@ -52,3 +52,8 @@ Record timestamp, lifecycle stage, model, reasoning effort when shown, Codex cap
 
 - Build and Test. Added My tags navigation, inbox refresh when returning to the tab, and explicit replacement of active or disabled labels.
 - The SQLite regression test uses disposable data to check owner isolation, repeat submissions, retained inbox history, stale browser actions and rejection of old finder URLs. The PostgreSQL policy test, production build and TypeScript checks also passed with npm run verify.
+
+## Local inbox and print layout
+
+- Added an owner-scoped read state and reversible archive for existing and new messages. Labels use a 40 mm QR with a local test notice and exclude the private nickname.
+- Verified the sample message in the browser through mark read, archive, restore and mark unread. The original state was restored. SQLite and embedded PostgreSQL tests, production build and typecheck passed. Physical print and camera testing are pending.

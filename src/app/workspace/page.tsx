@@ -1,8 +1,9 @@
+import { revalidatePath } from "next/cache";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import QRCode from "qrcode";
 import { ChevronDown } from "lucide-react";
-import { addTag, categories, disableTag, replaceTag, getInbox, getOwner, getTags, localEnabled, localOrigin, startOwner, unseal } from "../../lib/local-workspace";
+import { addTag, categories, disableTag, replaceTag, getInbox, setMessageState, getOwner, getTags, localEnabled, localOrigin, startOwner, unseal } from "../../lib/local-workspace";
 import { InboxRefresh } from "./inbox-refresh";
 import { PrintButton } from "./print-button";
 
@@ -35,15 +36,26 @@ async function changeLabel(action: "replace" | "disable", id: string, digest: st
   redirect(`/workspace#tag-${id}`);
 }
 
-export default async function Workspace({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+async function updateMessage(tagId: string, nonce: string, field: "read" | "archive", value: boolean) {
+  "use server";
+  const owner = await getOwner();
+  if (!owner) redirect("/workspace");
+  setMessageState(owner, tagId, nonce, field, value);
+  revalidatePath("/workspace");
+}
+
+export default async function Workspace({ searchParams }: { searchParams: Promise<{ error?: string; view?: string }> }) {
   if (!localEnabled()) notFound();
   const owner = await getOwner();
-  const { error } = await searchParams;
+  const { error, view } = await searchParams;
   if (!owner) {
     return <main className="workspace-shell"><Link href="/">← TagBack</Link><h1>Local workspace</h1><p>This test inbox belongs to this browser for seven days. QR links use this Mac’s local address. Use sample data.</p><form action={start}><button className="button primary">Start local workspace</button></form></main>;
   }
 
-  const inbox = getInbox(owner);
+  const messages = getInbox(owner);
+  const archived = view === "archive";
+  const inbox = messages.filter(message => Boolean(message.archived) === archived);
+  const unread = messages.filter(message => !message.archived && !message.isRead);
   const tags = await Promise.all(getTags(owner).map(async (tag) => {
     const url = tag.active ? `${localOrigin()}/t/${unseal(tag.sealed)}` : null;
     return { ...tag, url, qr: url ? await QRCode.toDataURL(url, { width: 320, margin: 4, errorCorrectionLevel: "M" }) : null };
@@ -68,9 +80,34 @@ export default async function Workspace({ searchParams }: { searchParams: Promis
           </form>
         </section>
         <section className="demo-card">
-          <div className="inbox-heading"><h2>Private inbox</h2><InboxRefresh /></div>
-          {inbox.length === 0 && <p>No messages yet. Open a finder page and send a sample message, then return to this tab.</p>}
-          {inbox.map((message) => <article className="receipt workspace-message" key={message.nonce}><strong>{message.nickname}</strong><p>{message.body}</p><time dateTime={new Date(message.created).toISOString()}>{new Date(message.created).toISOString().slice(0, 16).replace("T", " ")} UTC</time></article>)}
+          <div className="inbox-heading" id="inbox">
+            <h2>Private inbox <span className="unread-count">{unread.length} unread</span></h2>
+            <InboxRefresh />
+          </div>
+          <nav className="inbox-tabs" aria-label="Message folders">
+            <Link aria-current={!archived ? "page" : undefined} href="/workspace#inbox">Inbox</Link>
+            <Link aria-current={archived ? "page" : undefined} href="/workspace?view=archive#inbox">Archive</Link>
+          </nav>
+          <div className="message-list">
+            {inbox.length === 0 && <p>{archived ? "Archived messages will appear here." : "Your inbox is clear. Send a message from a finder page to try it."}</p>}
+            {inbox.map(message => (
+              <article className="workspace-message" key={message.tagId + message.nonce}>
+                <strong><a href={`#tag-${message.tagId}`}>{message.nickname}</a>
+                  {!message.isRead && <span className="unread-count">Unread</span>}
+                </strong>
+                <p>{message.body}</p>
+                <time dateTime={new Date(message.created).toISOString()}>{new Date(message.created).toISOString().slice(0, 16).replace("T", " ")} UTC</time>
+                <div className="workspace-actions">
+                  <form action={updateMessage.bind(null, message.tagId, message.nonce, "read", !message.isRead)}>
+                    <button className="reset">Mark {message.isRead ? "unread" : "read"}</button>
+                  </form>
+                  <form action={updateMessage.bind(null, message.tagId, message.nonce, "archive", !archived)}>
+                    <button className="reset">{archived ? "Restore to inbox" : "Archive message"}</button>
+                  </form>
+                </div>
+              </article>
+            ))}
+          </div>
         </section>
       </div>
       {tags.length > 0 && <h2 className="workspace-title">Your tags</h2>}
@@ -80,9 +117,11 @@ export default async function Workspace({ searchParams }: { searchParams: Promis
           <p>{tag.category} · {tag.active ? "Active" : "Disabled"}</p>
           {tag.qr && tag.url && <>
             <div className="print-label">
-              <strong>Found this? Scan to message the owner.</strong>
+              <strong>TagBack</strong>
               {/* The PNG is generated by the server and contains only the finder URL. */}
               <img alt={`Printable QR code for ${tag.category}`} src={tag.qr} width={160} height={160} />
+              <span>Found this? Scan to message the owner.</span>
+              <small>Local test · This Mac only</small>
             </div>
             <div className="workspace-actions">
               <a className="inline-link" href={tag.url} target="_blank" rel="noreferrer">Open finder page ↗</a>

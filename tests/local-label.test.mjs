@@ -36,6 +36,14 @@ test("local replacement keeps messages, retires old links and rejects stale acti
     assert.deepEqual(store.getFinderTag(token), { category: "Suitcase" });
     assert.equal(store.addMessage(token, nonce, "At reception"), "sent");
     assert.equal(store.addMessage(token, nonce, "At reception"), "sent");
+    assert.equal(store.getInbox(owner)[0].isRead, 0);
+    assert.equal(store.setMessageState("other", tag.id, nonce, "read", true), false);
+    assert.equal(store.setMessageState(owner, tag.id, nonce, "read", true), true);
+    assert.equal(store.setMessageState(owner, tag.id, nonce, "archive", true), true);
+    assert.equal(store.getInbox(owner)[0].archived, 1);
+    assert.equal(store.getInbox(owner)[0].isRead, 1);
+    assert.equal(store.setMessageState(owner, tag.id, nonce, "archive", false), true);
+    assert.equal(store.getInbox(owner)[0].archived, 0);
     assert.equal(store.replaceTag("other", tag.id, tag.digest, 1), false);
     assert.equal(store.replaceTag(owner, tag.id, tag.digest, 1), true);
     assert.equal(store.getFinderTag(token), null);

@@ -43,6 +43,12 @@ function db() {
       tag_id TEXT NOT NULL REFERENCES tags(id) ON DELETE CASCADE, nonce TEXT NOT NULL,
       body TEXT NOT NULL, created INTEGER NOT NULL, PRIMARY KEY(tag_id, nonce)
     );
+    CREATE TABLE IF NOT EXISTS message_state (
+      tag_id TEXT NOT NULL, nonce TEXT NOT NULL,
+      is_read INTEGER NOT NULL DEFAULT 0, archived INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY(tag_id, nonce),
+      FOREIGN KEY(tag_id, nonce) REFERENCES messages(tag_id, nonce) ON DELETE CASCADE
+    );
     CREATE INDEX IF NOT EXISTS tags_owner ON tags(owner);
     CREATE INDEX IF NOT EXISTS messages_time ON messages(tag_id, created);
   `);
@@ -126,10 +132,26 @@ export function replaceTag(owner: string, id: string, currentDigest: string, exp
 
 export function getInbox(owner: string) {
   return db().prepare(`
-    SELECT tags.nickname, messages.body, messages.created, messages.nonce
+    SELECT tags.nickname, messages.tag_id AS tagId, messages.body, messages.created, messages.nonce,
+           coalesce(state.is_read, 0) AS isRead, coalesce(state.archived, 0) AS archived
     FROM messages JOIN tags ON tags.id = messages.tag_id
-    WHERE tags.owner = ? ORDER BY messages.created DESC LIMIT 50
-  `).all(owner) as { nickname: string; body: string; created: number; nonce: string }[];
+    LEFT JOIN message_state state USING (tag_id, nonce)
+    WHERE tags.owner = ? ORDER BY messages.created DESC, messages.rowid DESC
+  `).all(owner) as {
+    tagId: string; nickname: string; body: string; created: number; nonce: string;
+    isRead: number; archived: number;
+  }[];
+}
+
+export function setMessageState(owner: string, tagId: string, nonce: string, field: "read" | "archive", value: boolean) {
+  const column = field === "read" ? "is_read" : "archived";
+  return db().prepare(`
+    INSERT INTO message_state (tag_id, nonce, ${column})
+    SELECT messages.tag_id, messages.nonce, ?
+    FROM messages JOIN tags ON tags.id = messages.tag_id
+    WHERE tags.owner = ? AND tags.id = ? AND messages.nonce = ?
+    ON CONFLICT(tag_id, nonce) DO UPDATE SET ${column} = excluded.${column}
+  `).run(Number(value), owner, tagId, nonce).changes === 1;
 }
 
 export function getFinderTag(token: string) {
