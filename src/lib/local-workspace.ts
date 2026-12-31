@@ -105,13 +105,23 @@ export function addTag(owner: string, nickname: string, category: string) {
 }
 
 export function getTags(owner: string) {
-  return db().prepare("SELECT id, nickname, category, sealed, active FROM tags WHERE owner = ? ORDER BY rowid DESC").all(owner) as {
-    id: string; nickname: string; category: Category; sealed: string; active: number;
+  return db().prepare("SELECT id, nickname, category, sealed, active, digest FROM tags WHERE owner = ? ORDER BY rowid DESC").all(owner) as {
+    id: string; nickname: string; category: Category; sealed: string; active: number; digest: string;
   }[];
 }
 
-export function disableTag(owner: string, id: string) {
-  db().prepare("UPDATE tags SET active = 0 WHERE id = ? AND owner = ?").run(id, owner);
+export function disableTag(owner: string, id: string, currentDigest: string) {
+  return db().prepare("UPDATE tags SET active = 0 WHERE id = ? AND owner = ? AND digest = ? AND active = 1")
+    .run(id, owner, currentDigest).changes === 1;
+}
+
+export function replaceTag(owner: string, id: string, currentDigest: string, expectedActive: number) {
+  const token = randomBytes(24).toString("base64url");
+  // A stale tab must never replace a newer label. Preserve the item and its inbox.
+  return db().prepare(`
+    UPDATE tags SET digest = ?, sealed = ?, active = 1
+    WHERE id = ? AND owner = ? AND digest = ? AND active = ?
+  `).run(digest(token), seal(token), id, owner, currentDigest, expectedActive).changes === 1;
 }
 
 export function getInbox(owner: string) {

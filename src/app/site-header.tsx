@@ -10,7 +10,7 @@ const destinations = [
   { href: "#use-cases", title: "Use cases", detail: "Carry-ons, backpacks, and labels", Icon: BriefcaseBusiness },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ local }: { local: boolean }) {
   const [open, setOpen] = useState(false);
   const disclosure = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -55,7 +55,7 @@ export function SiteHeader() {
             ))}
           </div>
         </div>
-        <a className="nav-cta" href="#demo">Try the demo <ArrowUpRight size={15} aria-hidden="true" /></a>
+        <a className="nav-cta" href={local ? "/workspace" : "#demo"}>{local ? "My tags" : "Try the demo"} <ArrowUpRight size={15} aria-hidden="true" /></a>
       </nav>
     </header>
   );

@@ -252,3 +252,13 @@ h1 { font-size:clamp(4.15rem,8.7vw,9rem); font-weight:670; line-height:.92; lett
   *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; }
   .button:hover:not(:disabled),.button:active:not(:disabled),.icon-button:hover,.use-card:hover .use-media img { transform:none; }
 }
+
+.inbox-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; }
+.inbox-heading button { cursor:pointer; background:transparent; }
+.inbox-heading button:hover { background:var(--ink); }
+.label-controls { margin-top:16px; border-top:1px solid var(--line); }
+.label-controls summary { cursor:pointer; padding:14px 0; font-weight:600; }
+.label-controls .button { margin:0; }
+.label-controls .workspace-actions { margin-top:14px; }
+.tag-card h3,.workspace-message strong { overflow-wrap:anywhere; }
+.tag-card { scroll-margin-top:18px; }

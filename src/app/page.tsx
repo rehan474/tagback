@@ -7,6 +7,8 @@ import returnTag from "../../public/tagback-hero.jpg";
 import { ScrollStory } from "./scroll-story";
 import { SiteHeader } from "./site-header";
 
+export const dynamic = "force-dynamic";
+
 export default function Home() {
   return (
     <>
@@ -15,7 +17,7 @@ export default function Home() {
       <main id="main">
         <div id="top" className="hero-showcase">
           <div className="hero-stage">
-            <SiteHeader />
+            <SiteHeader local={process.env.TAGBACK_LOCAL_WORKSPACE === "1"} />
             <section className="hero shell" aria-labelledby="hero-title">
               <figure className="hero-photo">
                 <Image className="hero-wide" src={returnTag} alt="Lime TagBack return tag with a black arrow and graphite attachment loop" sizes="100vw" preload />

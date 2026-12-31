@@ -47,3 +47,8 @@ Record timestamp, lifecycle stage, model, reasoning effort when shown, Codex cap
 - Work: Generated a standalone TagBack hero, removed the badge from the suitcase example, added restrained hover effects and a scroll-linked headline lift, then added opt-in Supabase email sign-in routes and a PostgreSQL ownership policy candidate.
 - Verification: The browser loaded the hero artwork, showed scroll changing the headline and image transforms, and fit the 390 px viewport. The embedded PostgreSQL policy test verified two-account separation, anonymous denial, blocked direct message creation, and one-way tag revocation.
 - Scope: No hosted resources were changed. Managed email delivery and the hosted database and finder integration are unverified.
+
+## Local tag lifecycle
+
+- Build and Test. Added My tags navigation, inbox refresh when returning to the tab, and explicit replacement of active or disabled labels.
+- The SQLite regression test uses disposable data to check owner isolation, repeat submissions, retained inbox history, stale browser actions and rejection of old finder URLs. The PostgreSQL policy test, production build and TypeScript checks also passed with npm run verify.

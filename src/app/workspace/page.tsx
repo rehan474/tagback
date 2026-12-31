@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import QRCode from "qrcode";
 import { ChevronDown } from "lucide-react";
-import { addTag, categories, disableTag, getInbox, getOwner, getTags, localEnabled, localOrigin, startOwner, unseal } from "../../lib/local-workspace";
+import { addTag, categories, disableTag, replaceTag, getInbox, getOwner, getTags, localEnabled, localOrigin, startOwner, unseal } from "../../lib/local-workspace";
+import { InboxRefresh } from "./inbox-refresh";
 import { PrintButton } from "./print-button";
 
 export const dynamic = "force-dynamic";
@@ -23,12 +24,15 @@ async function create(form: FormData) {
   redirect(addTag(owner, nickname, category) ? "/workspace" : "/workspace?error=tag");
 }
 
-async function disable(id: string) {
+async function changeLabel(action: "replace" | "disable", id: string, digest: string, active: number) {
   "use server";
   const owner = await getOwner();
   if (!owner) redirect("/workspace");
-  disableTag(owner, id);
-  redirect("/workspace");
+  const changed = action === "replace"
+    ? replaceTag(owner, id, digest, active)
+    : disableTag(owner, id, digest);
+  if (!changed) redirect("/workspace?error=stale");
+  redirect(`/workspace#tag-${id}`);
 }
 
 export default async function Workspace({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
@@ -50,6 +54,7 @@ export default async function Workspace({ searchParams }: { searchParams: Promis
       <Link href="/">← TagBack</Link>
       <h1>Local workspace</h1>
       <p>These tags and messages are stored on this Mac. Use sample data.</p>
+      {error === "stale" && <p role="alert">This tag changed in another tab. Check its current label before trying again.</p>}
       <div className="workspace-grid">
         <section className="demo-card">
           <h2>Create a tag</h2>
@@ -63,8 +68,8 @@ export default async function Workspace({ searchParams }: { searchParams: Promis
           </form>
         </section>
         <section className="demo-card">
-          <h2>Private inbox</h2>
-          {inbox.length === 0 && <p>No messages yet. Open a finder page and send a sample message, then refresh this inbox.</p>}
+          <div className="inbox-heading"><h2>Private inbox</h2><InboxRefresh /></div>
+          {inbox.length === 0 && <p>No messages yet. Open a finder page and send a sample message, then return to this tab.</p>}
           {inbox.map((message) => <article className="receipt workspace-message" key={message.nonce}><strong>{message.nickname}</strong><p>{message.body}</p><time dateTime={new Date(message.created).toISOString()}>{new Date(message.created).toISOString().slice(0, 16).replace("T", " ")} UTC</time></article>)}
         </section>
       </div>
@@ -82,9 +87,21 @@ export default async function Workspace({ searchParams }: { searchParams: Promis
             <div className="workspace-actions">
               <a className="inline-link" href={tag.url} target="_blank" rel="noreferrer">Open finder page ↗</a>
               <PrintButton cardId={`tag-${tag.id}`} />
-              <form action={disable.bind(null, tag.id)}><button className="reset">Disable tag</button></form>
+
             </div>
           </>}
+          <details className="label-controls" key={tag.digest + tag.active}>
+            <summary>{tag.active ? "Manage label" : "Get a new label"}</summary>
+            <p>Replacing the QR permanently stops all older copies. Your messages stay in the inbox.</p>
+            <div className="workspace-actions">
+              <form action={changeLabel.bind(null, "replace", tag.id, tag.digest, tag.active)}>
+                <button className="button primary">Generate replacement</button>
+              </form>
+              {tag.active === 1 && <form action={changeLabel.bind(null, "disable", tag.id, tag.digest, tag.active)}>
+                <button className="reset">Disable tag</button>
+              </form>}
+            </div>
+          </details>
         </article>)}
       </div>
     </main>
