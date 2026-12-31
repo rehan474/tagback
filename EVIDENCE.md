@@ -29,3 +29,9 @@ Record timestamp, lifecycle stage, model, reasoning effort when shown, Codex cap
 - Stages: Build and Test.
 - Work: Added a horizontal use-case gallery, accessible category and arrow controls, consistent icon buttons and project sharing links. Used product pages as visual references and kept original TagBack imagery.
 - Verification: Production build and typecheck pass. Browser verified Next, End and Home across the three gallery views, correct GitHub/LinkedIn/email destinations, and a 390 px layout with horizontal snapping and no page overflow. No share was sent.
+
+## Front-view design refresh
+
+- Stages: Build, Test, Document.
+- Work: Added the Explore disclosure and phone menu, a styled native message picker, refreshed feature and demo cards, and moved the two-photo zoom transition into the hero. Used Geist Sans for hierarchy and Geist Mono for section labels.
+- Verification: Production build and typecheck passed. Browser confirmed a 1280 px sticky hero, a 390 px menu with no horizontal overflow, a changing zoom transform and close-up opacity as the page scrolled, and keyboard Escape dismissal. The styled picker still delivered the selected sample message into the inbox.

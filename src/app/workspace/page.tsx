@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import QRCode from "qrcode";
+import { ChevronDown } from "lucide-react";
 import { addTag, categories, disableTag, getInbox, getOwner, getTags, localEnabled, localOrigin, startOwner, unseal } from "../../lib/local-workspace";
 import { PrintButton } from "./print-button";
 
@@ -56,7 +57,7 @@ export default async function Workspace({ searchParams }: { searchParams: Promis
             <label htmlFor="nickname">Private nickname</label>
             <input id="nickname" name="nickname" required maxLength={60} placeholder="Cabin carry-on" />
             <label htmlFor="category">Category shown to finders</label>
-            <select id="category" name="category">{categories.map((category) => <option key={category}>{category}</option>)}</select>
+            <div className="select-field"><select id="category" name="category">{categories.map((category) => <option key={category}>{category}</option>)}</select><ChevronDown size={16} aria-hidden="true" /></div>
             {error === "tag" && <p role="alert">Check your tag details. Each workspace holds up to 20 tags.</p>}
             <button className="button primary">Generate QR tag</button>
           </form>

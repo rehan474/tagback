@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, ChevronDown, Inbox, ScanLine } from "lucide-react";
 import { useState } from "react";
 
 const sampleMessages = [
@@ -30,14 +31,14 @@ export function ScanDemo() {
       </div>
       <div className="demo-grid">
         <article className="demo-card">
-          <p className="eyebrow">Finder view</p>
+          <div className="demo-card-label"><ScanLine size={18} aria-hidden="true" /><p className="eyebrow">Finder view</p></div>
           <h3>Found this suitcase?</h3>
           {opened ? (
             <form onSubmit={(event) => { event.preventDefault(); setReceived(sampleMessages[selected]); }}>
               <label htmlFor="sample-message">Choose a sample message</label>
-              <select id="sample-message" value={selected} onChange={(event) => setSelected(Number(event.target.value))}>
+              <div className="select-field"><select id="sample-message" value={selected} onChange={(event) => setSelected(Number(event.target.value))}>
                 {sampleMessages.map((message, index) => <option key={message} value={index}>{message}</option>)}
-              </select>
+              </select><ChevronDown size={16} aria-hidden="true" /></div>
               <button className="button primary" type="submit" disabled={received !== null}>Send sample message</button>
             </form>
           ) : (
@@ -48,12 +49,12 @@ export function ScanDemo() {
           )}
         </article>
         <article className="demo-card inbox">
-          <p className="eyebrow">Owner view</p>
+          <div className="demo-card-label"><Inbox size={18} aria-hidden="true" /><p className="eyebrow">Owner view</p></div>
           <h3>Private inbox</h3>
           <div aria-live="polite">
             {received ? (
               <div className="receipt">
-                <strong>Sample message received</strong>
+                <strong><Check size={17} aria-hidden="true" /> Sample message received</strong>
                 <p>{received}</p>
               </div>
             ) : <p>Messages about your suitcase appear here.</p>}

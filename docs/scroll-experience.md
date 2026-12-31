@@ -2,7 +2,7 @@
 
 The homepage opens with the full graphite rolling suitcase, the lime return tag and a small TagBack maker badge on the suitcase shell. Keep the return tag consistent with the backpack reference and reserve the real QR for the print screen.
 
-After the short how-it-works strip, a sticky desktop sequence moves through a tag close-up, a scan outline and a sample inbox notification. Scroll controls the pace in both directions. It uses light image motion and layered UI rather than forcing video playback. There is no sound. On phones, the image and notification reveal as you pass the section without pinning the page. The content works as a static section in browsers without scroll-timeline support and when reduced motion is enabled.
+The desktop hero briefly pins while the camera pushes from the full suitcase toward the tag. After the how-it-works strip, a separate panel shows the tag and a sample inbox notification. Scroll controls the pace in both directions. It uses light image motion and layered UI rather than forcing video playback. There is no sound. On phones, the image and notification reveal as you pass the section without pinning the page. The content works as a static section in browsers without scroll-timeline support and when reduced motion is enabled.
 
 ## View sequence
 
@@ -23,3 +23,11 @@ Place the use-case gallery after the interactive demo. Use three horizontal snap
 Use compact footer icons for GitHub, LinkedIn sharing and email sharing. The latter two open an unsent share composer using the public repository URL. No personal profile or email address is embedded.
 
 Design references: [Apple AirTag](https://www.apple.com/airtag/) for showing a tag in context, [Linear](https://linear.app/) for restrained product UI, and [Away](https://www.awaytravel.com/) for luggage presentation. Use TagBack artwork and interface assets throughout.
+
+## Hero and visual refresh
+
+The hero now contains the primary scroll effect. The full suitcase image scales up, then a second photo fades into the same frame to reveal the lime tag. On wide screens the two-column hero pins briefly. On a phone it can animate within the normal scroll flow. The hero still shows the wide shot with motion disabled. The lower scan panel continues the product story with an illustrative notification.
+
+The navigation is a disclosure with contextual shortcuts and a separate demo action. It uses a compact mobile trigger, closes on outside clicks, and returns focus on Escape. The selection controls use the native select model with a styled picker where supported. Geist Sans handles headings and body copy, with Geist Mono reserved for section labels. The demo uses light finder and inbox cards on a cobalt-tinted dark surface.
+
+References: [Envato](https://elements.envato.com/) for grouped navigation, [ElevenLabs](https://elevenlabs.io/) for separating navigation from the main action, [Vercel](https://vercel.com/) for typography and borders, and [Framer](https://www.framer.com/) for image-led interaction patterns.

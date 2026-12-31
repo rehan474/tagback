@@ -1,10 +1,12 @@
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, MessageSquareText, ScanLine, Tags } from "lucide-react";
+import { ArrowDown, MessageSquareText, ScanLine, Tags } from "lucide-react";
 import { UseCases } from "./use-cases";
 import { ProjectLinks } from "./project-links";
 import { ScanDemo } from "./scan-demo";
 import suitcase from "../../public/tagback-suitcase.jpg";
 import { ScrollStory } from "./scroll-story";
+import { SiteHeader } from "./site-header";
+import suitcaseDetail from "../../public/tagback-suitcase-detail.jpg";
 
 const steps = [
   { Icon: Tags, title: "Attach a tag", body: "Print a QR label and put it on a bag or anything you carry." },
@@ -15,17 +17,9 @@ const steps = [
 export default function Home() {
   return (
     <main className="shell" id="top">
-      <header className="masthead">
-        <a className="brand" href="#top" aria-label="TagBack home">
-          <Image src="/tagback-icon.svg" alt="" width={38} height={36} />
-          TagBack
-        </a>
-        <nav aria-label="Main navigation">
-          <a href="#how-it-works">How it works</a>
-          <a className="nav-demo" href="#demo">Try the demo <ArrowUpRight size={15} aria-hidden="true" /></a>
-        </nav>
-      </header>
+      <SiteHeader />
 
+      <div className="hero-showcase">
       <section className="hero" aria-labelledby="hero-title">
         <div className="pitch">
           <p className="eyebrow">Private QR return tags</p>
@@ -34,10 +28,11 @@ export default function Home() {
           <a className="button primary" href="#demo">Try the scan demo <ArrowDown size={18} aria-hidden="true" /></a>
         </div>
         <div className="hero-photo">
-          <Image src={suitcase} alt="Lime return tag on a graphite rolling suitcase with a small TagBack badge" preload sizes="(max-width: 760px) 100vw, 55vw" />
-          <span className="photo-caption">TagBack on a carry-on</span>
+          <Image className="hero-wide" src={suitcase} alt="Lime return tag on a graphite rolling suitcase with a small TagBack badge" preload sizes="(max-width: 760px) 100vw, 55vw" />
+          <Image className="hero-detail" src={suitcaseDetail} alt="" loading="eager" sizes="(max-width: 760px) 100vw, 55vw" />
         </div>
       </section>
+      </div>
 
       <section id="how-it-works" className="steps" aria-label="How TagBack works">
         {steps.map((step) => (
