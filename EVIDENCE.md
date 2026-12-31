@@ -35,3 +35,9 @@ Record timestamp, lifecycle stage, model, reasoning effort when shown, Codex cap
 - Stages: Build, Test, Document.
 - Work: Added the Explore disclosure and phone menu, a styled native message picker, refreshed feature and demo cards, and moved the two-photo zoom transition into the hero. Used Geist Sans for hierarchy and Geist Mono for section labels.
 - Verification: Production build and typecheck passed. Browser confirmed a 1280 px sticky hero, a 390 px menu with no horizontal overflow, a changing zoom transform and close-up opacity as the page scrolled, and keyboard Escape dismissal. The styled picker still delivered the selected sample message into the inbox.
+
+## Supplied template adaptation
+
+- Stages: Build, Test, Document.
+- Work: Reworked the homepage around the supplied editorial template. Kept TagBack artwork, colors, logo and functional demo. Removed the previous carousel and duplicate scan section, and omitted studio branding, portfolio content, placeholder contacts and continuous canvas motion.
+- Verification: Production build and typecheck passed. At 1280 px the hero pinned and the close-up changed from zero to full opacity while the wide image reached 1.22×. At 390 px the page had no horizontal overflow. Browser checks covered Explore dismissal, the single-open accordion and delivery of a specified sample message.

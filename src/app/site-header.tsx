@@ -34,7 +34,7 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="masthead">
+    <header className="masthead shell">
       <a className="brand" href="#top" aria-label="TagBack home">
         <Image src="/tagback-icon.svg" alt="" width={38} height={36} />
         TagBack
