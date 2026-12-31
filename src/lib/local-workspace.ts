@@ -1,0 +1,159 @@
+import "server-only";
+import { createCipheriv, createDecipheriv, createHash, randomBytes, randomUUID } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import { cookies } from "next/headers";
+
+const directory = join(process.cwd(), ".tagback-local");
+const sessionName = "tagback_local_owner";
+const sessionLifetime = 60 * 60 * 24 * 7;
+export const categories = ["Suitcase", "Backpack", "Other"] as const;
+type Category = (typeof categories)[number];
+const tokenPattern = /^[A-Za-z0-9_-]{32}$/;
+let database: DatabaseSync | undefined;
+
+export function localEnabled() {
+  return process.env.TAGBACK_LOCAL_WORKSPACE === "1";
+}
+
+export function localOrigin() {
+  const origin = new URL(process.env.TAGBACK_LOCAL_ORIGIN ?? "http://127.0.0.1:3017");
+  if (!["localhost", "127.0.0.1", "[::1]"].includes(origin.hostname) || !["http:", "https:"].includes(origin.protocol) || origin.username || origin.password) {
+    throw new Error("The local workspace accepts only a loopback origin.");
+  }
+  return origin.origin;
+}
+
+function db() {
+  if (!localEnabled()) throw new Error("The local workspace is disabled.");
+  if (database) return database;
+  mkdirSync(directory, { recursive: true, mode: 0o700 });
+  database = new DatabaseSync(join(directory, "workspace.sqlite"));
+  database.exec(`
+    PRAGMA foreign_keys = ON;
+    PRAGMA busy_timeout = 4000;
+    CREATE TABLE IF NOT EXISTS sessions (digest TEXT PRIMARY KEY, expires INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS tags (
+      id TEXT PRIMARY KEY, owner TEXT NOT NULL REFERENCES sessions(digest) ON DELETE CASCADE,
+      nickname TEXT NOT NULL, category TEXT NOT NULL, digest TEXT NOT NULL UNIQUE,
+      sealed TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1
+    );
+    CREATE TABLE IF NOT EXISTS messages (
+      tag_id TEXT NOT NULL REFERENCES tags(id) ON DELETE CASCADE, nonce TEXT NOT NULL,
+      body TEXT NOT NULL, created INTEGER NOT NULL, PRIMARY KEY(tag_id, nonce)
+    );
+    CREATE INDEX IF NOT EXISTS tags_owner ON tags(owner);
+    CREATE INDEX IF NOT EXISTS messages_time ON messages(tag_id, created);
+  `);
+  return database;
+}
+
+function digest(value: string) {
+  return createHash("sha256").update(value).digest("hex");
+}
+
+function encryptionKey() {
+  const keyPath = join(directory, "workspace.key");
+  try {
+    writeFileSync(keyPath, randomBytes(32), { flag: "wx", mode: 0o600 });
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+  }
+  return readFileSync(keyPath);
+}
+
+function seal(token: string) {
+  const iv = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", encryptionKey(), iv);
+  return Buffer.concat([iv, cipher.update(token, "utf8"), cipher.final(), cipher.getAuthTag()]).toString("base64url");
+}
+
+export function unseal(sealed: string) {
+  const value = Buffer.from(sealed, "base64url");
+  const decipher = createDecipheriv("aes-256-gcm", encryptionKey(), value.subarray(0, 12));
+  decipher.setAuthTag(value.subarray(-16));
+  return Buffer.concat([decipher.update(value.subarray(12, -16)), decipher.final()]).toString("utf8");
+}
+
+export async function getOwner() {
+  if (!localEnabled()) return null;
+  const token = (await cookies()).get(sessionName)?.value;
+  if (!token || !tokenPattern.test(token)) return null;
+  const owner = digest(token);
+  return db().prepare("SELECT digest FROM sessions WHERE digest = ? AND expires > ?").get(owner, Date.now()) ? owner : null;
+}
+
+export async function startOwner() {
+  const existing = await getOwner();
+  if (existing) return;
+  const token = randomBytes(24).toString("base64url");
+  const database = db();
+  database.prepare("DELETE FROM sessions WHERE expires <= ?").run(Date.now());
+  database.prepare("INSERT INTO sessions VALUES (?, ?)").run(digest(token), Date.now() + sessionLifetime * 1000);
+  (await cookies()).set(sessionName, token, { httpOnly: true, sameSite: "strict", path: "/", maxAge: sessionLifetime, secure: localOrigin().startsWith("https:") });
+}
+
+export function addTag(owner: string, nickname: string, category: string) {
+  if (!nickname || nickname.length > 60 || !categories.some((allowed) => allowed === category)) return false;
+  const token = randomBytes(24).toString("base64url");
+  const result = db().prepare(`
+    INSERT INTO tags (id, owner, nickname, category, digest, sealed)
+    SELECT ?, ?, ?, ?, ?, ? WHERE (SELECT count(*) FROM tags WHERE owner = ?) < 20
+  `).run(randomUUID(), owner, nickname, category, digest(token), seal(token), owner);
+  return result.changes === 1;
+}
+
+export function getTags(owner: string) {
+  return db().prepare("SELECT id, nickname, category, sealed, active FROM tags WHERE owner = ? ORDER BY rowid DESC").all(owner) as {
+    id: string; nickname: string; category: Category; sealed: string; active: number;
+  }[];
+}
+
+export function disableTag(owner: string, id: string) {
+  db().prepare("UPDATE tags SET active = 0 WHERE id = ? AND owner = ?").run(id, owner);
+}
+
+export function getInbox(owner: string) {
+  return db().prepare(`
+    SELECT tags.nickname, messages.body, messages.created, messages.nonce
+    FROM messages JOIN tags ON tags.id = messages.tag_id
+    WHERE tags.owner = ? ORDER BY messages.created DESC LIMIT 50
+  `).all(owner) as { nickname: string; body: string; created: number; nonce: string }[];
+}
+
+export function getFinderTag(token: string) {
+  if (!localEnabled() || !tokenPattern.test(token)) return null;
+  const row = db().prepare(`
+    SELECT category FROM tags JOIN sessions ON sessions.digest = tags.owner
+    WHERE tags.digest = ? AND active = 1 AND expires > ?
+  `).get(digest(token), Date.now());
+  return row ? { category: row.category as Category } : null;
+}
+
+export function addMessage(token: string, nonce: string, body: string) {
+  if (!localEnabled() || !tokenPattern.test(token) || !/^[a-f0-9-]{36}$/.test(nonce) || !body || body.length > 500) return "invalid";
+  const database = db();
+  const now = Date.now();
+  database.exec("BEGIN IMMEDIATE");
+  try {
+    const tag = database.prepare(`
+      SELECT tags.id FROM tags JOIN sessions ON sessions.digest = tags.owner
+      WHERE tags.digest = ? AND active = 1 AND expires > ?
+    `).get(digest(token), now);
+    if (!tag || typeof tag.id !== "string") return "unavailable";
+    if (database.prepare("SELECT 1 FROM messages WHERE tag_id = ? AND nonce = ?").get(tag.id, nonce)) return "sent";
+    const result = database.prepare(`
+      INSERT INTO messages (tag_id, nonce, body, created)
+      SELECT ?, ?, ?, ?
+      WHERE (SELECT count(*) FROM messages WHERE tag_id = ? AND created >= ?) < 8
+        AND (SELECT count(*) FROM messages WHERE tag_id = ?) < 100
+    `).run(tag.id, nonce, body, now, tag.id, now - 3_600_000, tag.id);
+    return result.changes === 1 ? "sent" : "limited";
+  } catch (error) {
+    database.exec("ROLLBACK");
+    throw error;
+  } finally {
+    if (database.isTransaction) database.exec("COMMIT");
+  }
+}

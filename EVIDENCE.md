@@ -16,3 +16,10 @@ Record timestamp, lifecycle stage, model, reasoning effort when shown, Codex cap
 - Work: Implemented the Next.js homepage, Geist typography, approved tag icon, and an isolated preset-message demo. Used ImageGen to create the backpack photo after choosing a bag as the lead use case.
 - Verification: Production build and TypeScript compilation succeeded. Browser check selected a sample message, confirmed the exact text in the demo inbox, and reset the demo. At 390 px, the page had no horizontal overflow.
 - Scope: This milestone does not provide accounts, production QR codes or real message delivery. Session model and effort metadata were not recorded for this entry.
+
+## Suitcase scroll experience and local return flow
+
+- Stages: Build, Test, Document.
+- Work: Generated two suitcase frames with a small maker badge, built a scroll-driven tag sequence, added a browser-scoped owner workspace with SQLite persistence, and generated printable QR images using the configured local origin.
+- Verification: Browser-generated a real QR, opened its finder URL, verified the owner's private nickname was absent, submitted a sample message, saw it in the owner inbox after reload, and confirmed a disabled tag no longer offered a submission form.
+- Scope: QR links currently point to loopback. The production auth and database model remain pending, as do a physical phone scan and print check. Session model and effort are unavailable for this entry.

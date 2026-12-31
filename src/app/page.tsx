@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ScanDemo } from "./scan-demo";
-import backpack from "../../public/tagback-backpack.jpg";
+import suitcase from "../../public/tagback-suitcase.jpg";
+import { ScrollStory } from "./scroll-story";
 
 const steps = [
   { title: "Attach a tag", body: "Print a QR label and put it on a bag or anything you carry." },
@@ -30,8 +31,8 @@ export default function Home() {
           <a className="button primary" href="#demo">Try the scan demo <span aria-hidden="true">↓</span></a>
         </div>
         <div className="hero-photo">
-          <Image src={backpack} alt="Lime TagBack tag attached to the handle of a charcoal commuter backpack" preload sizes="(max-width: 760px) 100vw, 55vw" />
-          <span className="photo-caption">TagBack on a commuter bag</span>
+          <Image src={suitcase} alt="Lime return tag on a graphite rolling suitcase with a small TagBack badge" preload sizes="(max-width: 760px) 100vw, 55vw" />
+          <span className="photo-caption">TagBack on a carry-on</span>
         </div>
       </section>
 
@@ -44,6 +45,7 @@ export default function Home() {
         ))}
       </section>
 
+      <ScrollStory />
       <ScanDemo />
 
       <footer className="footer">

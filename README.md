@@ -19,6 +19,18 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Next.js. The page includes a browser-only finder and inbox simulation with preset messages. Authentication, database storage, real QR tags, and external delivery are future milestones.
+Open the local URL printed by Next.js. The page includes a browser-only finder and inbox simulation with preset messages. The public homepage demo uses no personal data and performs no real delivery.
 
 Run `npm run build` to check the production build and `npm run typecheck` to check TypeScript.
+
+## Run the local QR workspace
+
+Use Node.js 26 (the current tested version) for the loopback-only workspace.
+
+```sh
+TAGBACK_LOCAL_WORKSPACE=1 npm run dev -- --hostname 127.0.0.1 --port 3017
+```
+
+Visit http://127.0.0.1:3017/workspace. Start a workspace, generate a tag, open its finder page, submit a sample message, and reload the owner workspace. Real QR links target the configured loopback origin and are usable on this machine. The local SQLite database and tag encryption key are kept in an ignored .tagback-local folder. The workspace expires after seven days.
+
+Keep the local mode disabled on deployed instances. Managed accounts, the production database and policies, externally scannable tags, and physical print testing remain release work.

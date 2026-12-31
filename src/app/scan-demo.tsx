@@ -3,9 +3,9 @@
 import { useState } from "react";
 
 const sampleMessages = [
-  "I found your backpack by the café counter.",
-  "I left your backpack with the station attendant.",
-  "Your backpack is at the reception desk.",
+  "I found your suitcase by baggage claim.",
+  "I left your suitcase with the arrivals attendant.",
+  "Your suitcase is at the reception desk.",
 ];
 
 export function ScanDemo() {
@@ -24,14 +24,14 @@ export function ScanDemo() {
       <div className="demo-heading">
         <div>
           <p className="eyebrow">Interactive demo</p>
-          <h2 id="demo-title">A backpack was left behind.</h2>
+          <h2 id="demo-title">A suitcase was left behind.</h2>
         </div>
         <p>Try the finder and owner views. This simulation uses sample messages in your browser.</p>
       </div>
       <div className="demo-grid">
         <article className="demo-card">
           <p className="eyebrow">Finder view</p>
-          <h3>Found this backpack?</h3>
+          <h3>Found this suitcase?</h3>
           {opened ? (
             <form onSubmit={(event) => { event.preventDefault(); setReceived(sampleMessages[selected]); }}>
               <label htmlFor="sample-message">Choose a sample message</label>
@@ -56,7 +56,7 @@ export function ScanDemo() {
                 <strong>Sample message received</strong>
                 <p>{received}</p>
               </div>
-            ) : <p>Messages about your backpack appear here.</p>}
+            ) : <p>Messages about your suitcase appear here.</p>}
           </div>
         </article>
       </div>
