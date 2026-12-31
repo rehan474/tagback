@@ -5,6 +5,7 @@ import { ProjectLinks } from "./project-links";
 import { ScanDemo } from "./scan-demo";
 import returnTag from "../../public/tagback-hero.jpg";
 import { ScrollStory } from "./scroll-story";
+import { TagPreview } from "./tag-preview";
 import { SiteHeader } from "./site-header";
 
 export const dynamic = "force-dynamic";
@@ -25,9 +26,10 @@ export default function Home() {
               <div className="pitch">
                 <p className="eyebrow"><i aria-hidden="true" />Private QR return tags</p>
                 <h1 id="hero-title"><span className="hero-line"><span>A small tag.</span></span><span className="hero-line"><span><em>A way back.</em></span></span></h1>
-                <p className="lead">Put a TagBack QR label on what you carry. If someone finds it, they can scan the tag and message you privately.</p>
-                <a className="button primary" href="#demo"><span className="motion-link-text">Try the demo</span> <ArrowDown size={17} aria-hidden="true" /></a>
+                <p className="lead">One scan lets a finder message you. Your phone number and email stay private.</p>
+                <a className="button primary" href="#demo">Try the demo <span className="cta-arrow"><ArrowDown size={17} aria-hidden="true" /></span></a>
               </div>
+              <TagPreview />
               <div className="hero-end"><a href="#use-cases"><ArrowDown size={16} aria-hidden="true" /> Explore TagBack</a></div>
             </section>
           </div>

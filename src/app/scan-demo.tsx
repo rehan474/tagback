@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronDown, Inbox, ScanLine } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, RotateCcw, Inbox, ScanLine } from "lucide-react";
 import { useState } from "react";
 
 const sampleMessages = [
@@ -23,26 +23,26 @@ export function ScanDemo() {
   return (
     <section className="demo" id="demo" aria-labelledby="demo-title">
       <div className="demo-inner shell">
-        <div className="demo-heading">
+        <div className="demo-heading editorial-reveal">
           <h2 id="demo-title">Try a tag return.</h2>
           <p>Send a sample message and see it arrive in the owner’s inbox.</p>
         </div>
-        <div className="demo-grid">
+        <div className="demo-grid editorial-reveal">
           <article className="demo-card">
             <div className="demo-card-label"><ScanLine size={18} aria-hidden="true" /><p className="eyebrow">Finder view</p></div>
             <h3>Found this suitcase?</h3>
             {opened ? (
               <form onSubmit={(event) => { event.preventDefault(); setReceived(sampleMessages[selected]); }}>
                 <label htmlFor="sample-message">Choose a sample message</label>
-                <div className="select-field"><select id="sample-message" value={selected} onChange={(event) => setSelected(Number(event.target.value))}>
+                <div className="select-field"><select disabled={received !== null} id="sample-message" value={selected} onChange={(event) => setSelected(Number(event.target.value))}>
                   {sampleMessages.map((message, index) => <option key={message} value={index}>{message}</option>)}
                 </select><ChevronDown size={16} aria-hidden="true" /></div>
-                <button className="button primary" type="submit" disabled={received !== null}>Send sample message</button>
+                <button className="button primary" type="submit" disabled={received !== null}>{received ? "Message sent" : "Send sample message"}</button>
               </form>
             ) : (
               <>
                 <p>Open the sample tag to see what a finder would see after a scan.</p>
-                <button className="button primary" type="button" onClick={() => setOpened(true)}>Open sample tag <span aria-hidden="true">↗</span></button>
+                <button className="button primary" type="button" onClick={() => setOpened(true)}>Open sample tag <ArrowUpRight size={18} aria-hidden="true" /></button>
               </>
             )}
           </article>
@@ -59,7 +59,7 @@ export function ScanDemo() {
             </div>
           </article>
         </div>
-        {opened && <button type="button" className="reset" onClick={reset}>Reset demo</button>}
+        {opened && <button type="button" className="reset" onClick={reset}><RotateCcw size={15} aria-hidden="true" />Reset demo</button>}
       </div>
     </section>
   );
