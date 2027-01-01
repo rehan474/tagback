@@ -80,3 +80,7 @@ Added workspace totals, privacy guidance for owners and finders, and a GitHub Ac
 Earlier stage settings were not captured in the project record. For the hover correction and competition packaging, the available identity was Codex based on GPT-6. The exact variant, effort setting and token counts were unavailable. Browser inspection was chosen to distinguish actual hover styles from source declarations. Git comparison established that the public plan and local implementation had separate histories.
 
 For each new stage record the session date, displayed model, displayed effort, selection rationale, capability used, observed result and commit. Use a focused pass for copy and CSS, and a separate deeper review for owner isolation or data loss risks. These are future choices. Recover historical settings only from verifiable session records.
+
+## Owner workspace preview
+
+Build, test and review. Reused the tag image and existing owner data for the welcome screen and dashboard shortcuts. Browser inspection at 639 px exposed hard edges in the image. Applied the Ponytail guidance to fix the crop with CSS alone. Checked homepage navigation to My tags and the revised banner. Both tests, build and type checking passed locally. The signed-out welcome view was not inspected. Codex based on GPT-6, exact variant and effort unavailable.
