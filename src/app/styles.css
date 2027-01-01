@@ -812,3 +812,10 @@ h1,h2,h3,.brand { font-family:"Manrope Variable",var(--font-geist-sans),sans-ser
   .session-access svg { transition:transform .35s var(--ease); }
   .session-access button:is(:hover,:focus-visible) svg { transform:rotate(90deg); }
 }
+
+.caption-picker { display:grid; gap:6px; width:100%; min-width:0; font-size:.85rem; font-weight:600; }
+.caption-picker select { width:100%; min-width:0; min-height:44px; padding:8px; color:var(--ink); background:white; border:1px solid #bac5b7; border-radius:12px; font:inherit; }
+.caption-picker select:is(:hover,:focus-visible) { border-color:var(--ink); box-shadow:0 0 0 3px var(--lime); }
+@media (prefers-reduced-motion:no-preference) {
+  .caption-picker select { transition:box-shadow .2s var(--ease),border-color .2s var(--ease); }
+}

@@ -132,3 +132,9 @@ Node 26.7.0 locally passed npm run verify (three tests, production build and typ
 Codex GPT-6, reasoning effort unavailable. Owner feedback requested continued backend work. No external review yet. Renew the current session in place to preserve printed links and inbox ownership. Only a valid browser cookie can renew before expiry.
 
 Node 26.7.0 passed npm run verify and git diff --check. A simulated clock verified the original and renewed deadlines, retained messages and labels, and rejection after expiry or without a cookie. Playwright checked horizontal overflow at 375, 639 and 1280 px, renewed a synthetic workspace and confirmed a later deadline after reload. No hosted account changes or physical device tests.
+
+## Scanner recovery and label wording | Build, test and review
+
+Codex GPT-6, effort unavailable. Preset wording keeps personal details out of printed labels. Photo reads now ignore stale results after page exit. No external review yet.
+
+Node 26.7.0 passed npm run verify and git diff --check. Playwright exercised all three verified PNG previews across 375, 639 and 1280 px with no horizontal overflow. Simulated denied, absent and busy cameras showed distinct guidance. Uploading the final exported PNG after those errors opened the matching synthetic finder page. Physical scans and printing remain unverified.
