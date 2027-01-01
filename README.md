@@ -40,3 +40,5 @@ Keep the local mode disabled on deployed instances. Managed accounts, the produc
 Run `npm run verify` for owner-policy tests, the production build and TypeScript checks. See the [managed sign-in notes](docs/managed-sign-in.md) for the opt-in integration. The public QR infrastructure is still pending.
 
 See the [component map](docs/components.md) for workspace structure and authentication boundaries.
+
+The optional [managed account overview](docs/managed-sign-in.md#managed-account-overview) reads recent tags and inbox messages using owner-scoped PostgreSQL policies. The default runnable demo continues to use SQLite.

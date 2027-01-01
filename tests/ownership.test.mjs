@@ -22,6 +22,9 @@ test("production ownership policy candidate isolates two accounts and denies ano
     await db.query("insert into auth.users values ($1), ($2)", [owner, otherOwner]);
     await db.exec(await readFile(new URL("../db/ownership-schema.sql", import.meta.url), "utf8"));
 
+    await db.exec(await readFile(new URL("../db/owner-dashboard.sql", import.meta.url), "utf8"));
+    const dashboard = async () => (await db.query("select public.tagback_dashboard() as result")).rows[0].result;
+
     async function useOwner(id) {
       await db.exec("reset role; set role authenticated");
       await db.query("select set_config('request.jwt.claim.sub', $1, false)", [id]);
@@ -51,7 +54,36 @@ test("production ownership policy candidate isolates two accounts and denies ano
     assert.equal((await db.query("update public.tagback_tags set revoked_at = now() where id = $1", [firstTag])).affectedRows, 1);
     assert.equal((await db.query("update public.tagback_tags set revoked_at = null where id = $1", [firstTag])).affectedRows, 0);
 
+    const first = await dashboard();
+    assert.deepEqual(first.tags.map(t => [t.nickname, t.active]), [["Owner bag", false]]);
+    assert.deepEqual(first.messages.map(m => m.body), ["Owner message"]);
+    assert.deepEqual(Object.keys(first.tags[0]).sort(), ["active", "category", "created_at", "id", "nickname"]);
+    assert.deepEqual(Object.keys(first.messages[0]).sort(), ["body", "created_at", "id", "nickname"]);
+    await useOwner(otherOwner);
+    const second = await dashboard();
+    assert.deepEqual(second.tags.map(t => [t.nickname, t.active]), [["Other owner bag", true]]);
+    assert.deepEqual(second.messages.map(m => m.body), ["Other message"]);
+    await db.exec("reset role");
+    await db.query(`
+      insert into public.tagback_messages(tag_id, nonce, body, created_at)
+      select $1, gen_random_uuid(), 'Sample ' || i, now() + i * interval '1 minute'
+      from generate_series(1, 26) i
+    `, [otherTag]);
+    await db.query(`
+      insert into public.tagback_tags(owner_id, private_nickname, category, token_digest, token_ciphertext, key_version, created_at)
+      select $1, 'Bag ' || i, 'Other', lpad(i::text, 64, '0'), $2, 1, now() + i * interval '1 minute'
+      from generate_series(1, 21) i
+    `, [otherOwner, cipherFixture]);
+    await useOwner(otherOwner);
+    const recent = await dashboard();
+    assert.equal(recent.tags.length, 20);
+    assert.equal(recent.tags[0].nickname, "Bag 21");
+    assert.equal(recent.messages.length, 25);
+    assert.equal(recent.messages[0].body, "Sample 26");
+    await useOwner("");
+    assert.deepEqual(await dashboard(), { tags: [], messages: [] });
     await db.exec("reset role; set role anon");
+    await assert.rejects(dashboard(), { code: "42501" });
     await assert.rejects(db.query("select * from public.tagback_tags"), { code: "42501" });
     await assert.rejects(db.query("select * from public.tagback_messages"), { code: "42501" });
   } finally {

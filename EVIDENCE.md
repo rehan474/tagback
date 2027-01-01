@@ -182,3 +182,7 @@ Codex GPT-6, effort unavailable. GitHub reported successful Verify TagBack runs 
 ## Full heading interaction | Review and test
 
 Codex GPT-6, effort unavailable. The owner flagged the first word of the demo title. Removed the marker on the two affected light sections. A short word sequence now responds to hover anywhere in each heading. Playwright verified first-word hover, stable heading height and horizontal fit at 320, 375, 639 and 1280 px. Reduced motion at 375 px preserved color without movement. Reviewed screenshots at 639 px. Eight tests, production build and typecheck passed. GitHub also reported success on PR 15.
+
+## Managed owner overview | Build and verify
+
+Codex GPT-6, effort unavailable. Added an authenticated read-only overview and a PostgreSQL function using caller privileges. Embedded PGlite checked two owners, missing identity, anonymous denial, disabled-tag history, projected fields, ordering and limits. Chrome with a loopback provider stub exercised sign-in, callback, populated, empty and unavailable states, logout and a protected revisit. Checked horizontal fit at 375, 639 and 1280 px. npm run verify passed eight tests, build and typecheck. Hosted Auth and PostgREST integration remain unverified. No cloud writes.
