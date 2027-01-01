@@ -5,7 +5,8 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-test("local replacement keeps messages, retires old links and rejects stale actions", async () => {
+test("local replacement keeps messages, retires old links and rejects stale actions", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.now() });
   const original = process.cwd();
   const temporary = mkdtempSync(join(tmpdir(), "tagback-test-"));
   const hooks = registerHooks({
@@ -66,6 +67,7 @@ test("local replacement keeps messages, retires old links and rejects stale acti
     assert.equal(store.replaceTag(owner, tag.id, newTag.digest, 0), true);
     assert.equal(store.getFinderTag(newToken), null);
     assert.deepEqual(store.getInbox(owner).map(message => message.body), ["At reception"]);
+    t.mock.timers.tick(1000);
     jar.clear();
     await store.startOwner();
     const second = await store.getOwner();
@@ -85,6 +87,32 @@ test("local replacement keeps messages, retires old links and rejects stale acti
     assert.equal(store.addMessage(limitToken, first, "Changed"), "conflict");
     assert.equal(store.getInbox(second).length, 8);
     assert.equal(store.getInbox(owner).length, 1);
+
+    const [current] = store.getTags(owner);
+    const currentToken = store.unseal(current.sealed);
+    assert.equal(store.disableTag(second, current.id, current.digest), false);
+    assert.equal(store.replaceTag(second, current.id, current.digest, 1), false);
+    t.mock.timers.tick(7 * 86400000 - 1001);
+    assert.equal(store.getTags(owner).length, 1);
+    assert.ok(store.getFinderTag(currentToken));
+    t.mock.timers.tick(1);
+    // A request may still hold an owner digest after the session expires.
+    assert.deepEqual(store.getTags(owner), []);
+    assert.deepEqual(store.getInbox(owner), []);
+    assert.equal(store.addTag(owner, "Late", "Other"), false);
+    assert.equal(store.disableTag(owner, current.id, current.digest), false);
+    assert.equal(store.replaceTag(owner, current.id, current.digest, 1), false);
+    assert.equal(store.setMessageState(owner, current.id, nonce, "read", false), false);
+    assert.equal(store.getFinderTag(currentToken), null);
+    assert.equal(store.addMessage(currentToken, nonce, "At reception"), "unavailable");
+    assert.equal(await store.getOwner(), second);
+    assert.equal(store.getInbox(second).length, 8);
+    t.mock.timers.tick(1000);
+    assert.equal(await store.getOwner(), null);
+    await store.startOwner();
+    const fresh = await store.getOwner();
+    assert.ok(fresh && fresh !== owner && fresh !== second);
+    assert.deepEqual(store.getTags(fresh), []);
   } finally {
     hooks.deregister();
     delete globalThis.testJar;
