@@ -1,3 +1,9 @@
+import { randomBytes, createHash } from "node:crypto";
+import { prepareManagedTag, unsealToken } from "../src/lib/tag-token.ts";
+import { finderPath, labelOptions } from "../src/lib/tag-qr.ts";
+import QRCode from "qrcode";
+import { PNG } from "pngjs";
+import decode from "jsqr";
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -80,6 +86,46 @@ test("production ownership policy candidate isolates two accounts and denies ano
     assert.equal(recent.tags[0].nickname, "Bag 21");
     assert.equal(recent.messages.length, 25);
     assert.equal(recent.messages[0].body, "Sample 26");
+    const capacity = await readFile(new URL("../db/tag-capacity.sql", import.meta.url), "utf8");
+    await db.exec("reset role");
+    // A migration on an oversized legacy workspace must preserve all rows.
+    await assert.rejects(db.exec(capacity), { code: "23514" });
+    await db.exec("rollback");
+    assert.equal((await db.query("select count(*)::int as total from public.tagback_tags")).rows[0].total, 23);
+    await db.query("delete from public.tagback_tags where owner_id = $1 and private_nickname in ('Bag 1','Bag 2')", [otherOwner]);
+    await useOwner(otherOwner);
+    const beforeMigration = await dashboard();
+    await db.exec("reset role");
+    await db.exec(capacity);
+    await useOwner(otherOwner);
+    assert.deepEqual(await dashboard(), beforeMigration);
+    await assert.rejects(insertTag(otherOwner, "c", "Over limit"), { code: "23514" });
+    await db.query("update public.tagback_tags set revoked_at = now() where id = $1", [otherTag]);
+    await assert.rejects(insertTag(otherOwner, "c", "Still full"), { code: "23514" });
+    await useOwner(owner);
+    const key = randomBytes(32);
+    const row = prepareManagedTag(owner, "  Second bag  ", "Backpack", key);
+    await db.query(
+      "insert into public.tagback_tags(owner_id, private_nickname, category, token_digest, token_ciphertext, key_version) values ($1,$2,$3,$4,$5,$6)",
+      [row.owner_id, row.private_nickname, row.category, row.token_digest, row.token_ciphertext, row.key_version],
+    );
+    const saved = (await db.query("select token_ciphertext, token_digest from public.tagback_tags where private_nickname = 'Second bag'")).rows[0];
+    const token = unsealToken(saved.token_ciphertext, key);
+    assert.equal(createHash("sha256").update(token).digest("hex"), saved.token_digest);
+    const origin = "http://127.0.0.1:3017";
+    const png = PNG.sync.read(await QRCode.toBuffer(origin + "/t/" + token, labelOptions));
+    const scanned = decode(new Uint8ClampedArray(png.data), png.width, png.height);
+    assert.ok(scanned && finderPath(scanned.data, origin) === "/t/" + token);
+    assert.ok(!scanned.data.includes(owner) && !scanned.data.includes(row.private_nickname));
+    assert.throws(() => prepareManagedTag(owner, " ", "Other", key), /Invalid/);
+    assert.throws(() => prepareManagedTag(owner, "Bag", "Unknown", key), /Invalid/);
+    assert.equal((await dashboard()).tags.length, 2);
+    await assert.rejects(insertTag(otherOwner, "e", "Wrong owner"), { code: "42501" });
+    await useOwner(otherOwner);
+    await db.query("delete from public.tagback_tags where id = $1", [recent.tags[0].id]);
+    await insertTag(otherOwner, "c", "Slot reused");
+    assert.equal((await dashboard()).tags.length, 20);
+    assert.equal((await dashboard()).messages.length, 25);
     await useOwner("");
     assert.deepEqual(await dashboard(), { tags: [], messages: [] });
     await db.exec("reset role; set role anon");

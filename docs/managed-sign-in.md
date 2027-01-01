@@ -27,3 +27,9 @@ The callback accepts one nonblank code without provider error parameters. It red
 The signed-in /account route calls public.tagback_dashboard() after verifying the user. In a disposable development database, load db/ownership-schema.sql before db/owner-dashboard.sql. The function uses caller permissions and row-level security. It accepts no owner ID. It returns up to 20 recent tags and 25 messages, newest first, including history for disabled tags. Login never imports local browser records.
 
 Run node --test tests/ownership.test.mjs to exercise both SQL files in memory. The dashboard is read-only. Managed creation, label rotation, finder delivery, message updates and recovery still require implementation or provider verification. A missing function or failed query shows a retry action. No hosted schema was changed.
+
+## Managed tag capacity
+
+For a disposable development database, apply db/tag-capacity.sql once after db/ownership-schema.sql. It assigns each existing tag a slot and enforces 20 slots per owner including disabled labels. A deployment exceeding that cap rolls back the transaction. Inspect oversized accounts before retrying and preserve all records. Concurrent inserts selecting the same slot can conflict. Retry only a confirmed tagback_owner_slot_unique conflict. To revert a successful migration in development, drop the tagback_assign_slot trigger on public.tagback_tags, then the public.tagback_assign_slot() function and owner_slot column in a transaction.
+
+The managed tag preparation helper is exercised with a temporary key in tests. No persistent managed key or managed label issuance is configured. Wire verified owner identity, key custody and finder delivery before enabling printing.
