@@ -101,3 +101,7 @@ Build, test and review. Codex based on GPT-6, exact variant and effort unavailab
 - Local regression checks cover whitespace, invalid types, matching and conflicting retries, two owner sessions, eight accepted messages and a ninth rejection. All three test suites, production build and type check passed.
 - The initial download event was missing. Added a native preview dialog, full-label decoding against the expected destination and an explicit blob download. The browser saved the PNG and the scanner photo picker reopened the exact original finder URL.
 - Checked the scanner at 375, 639 and 1280 pixels and observed 3D transforms on the card and camera button. Physical camera and printed label tests are still pending.
+
+## Gallery and return demo
+
+The user requested matching card effects, a clearer privacy link and better gallery captions. Shared the scanner tilt component across cards. On desktop the demo finder card tilted independently and the real message form settled flat on focus. At 375 px the backpack card selected the correct prompt, the sample inbox showed the exact selected text, and reset restored the open-tag action. Checked the shield link and privacy page visually. Local tests, build and type checking passed. Codex based on GPT-6, variant and effort unavailable.

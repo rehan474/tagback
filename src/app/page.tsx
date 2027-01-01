@@ -2,7 +2,6 @@ import Image from "next/image";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { UseCases } from "./use-cases";
 import { ProjectLinks } from "./project-links";
-import { ScanDemo } from "./scan-demo";
 import returnTag from "../../public/tagback-hero.jpg";
 import { ScrollStory } from "./scroll-story";
 import { TagPreview } from "./tag-preview";
@@ -35,9 +34,7 @@ export default function Home() {
           </div>
         </div>
 
-        <UseCases />
-        <ScrollStory />
-        <ScanDemo />
+        <UseCases><ScrollStory /></UseCases>
       </main>
 
       <footer className="footer-stage">

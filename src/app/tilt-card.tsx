@@ -2,11 +2,11 @@
 
 import type { PointerEvent, ReactNode } from "react";
 
-export function ScanCard({ children }: { children: ReactNode }) {
+export function TiltCard({ children, className, as: Container = "section" }: { children: ReactNode; className: string; as?: "section" | "article" }) {
   function tilt(event: PointerEvent<HTMLElement>) {
     if (event.pointerType !== "mouse" || !window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
     const card = event.currentTarget;
-    if (card.querySelector("video")) return;
+    if (card.querySelector("video, textarea:focus, select:focus")) return;
     const bounds = card.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width;
     const y = (event.clientY - bounds.top) / bounds.height;
@@ -15,5 +15,5 @@ export function ScanCard({ children }: { children: ReactNode }) {
     card.style.setProperty("--light-x", x * 100 + "%");
     card.style.setProperty("--light-y", y * 100 + "%");
   }
-  return <section className="finder-panel scan-panel" onPointerMove={tilt}>{children}</section>;
+  return <Container className={`tilt-card ${className}`} onPointerMove={tilt}>{children}</Container>;
 }
