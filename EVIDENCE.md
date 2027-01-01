@@ -186,3 +186,7 @@ Codex GPT-6, effort unavailable. The owner flagged the first word of the demo ti
 ## Managed owner overview | Build and verify
 
 Codex GPT-6, effort unavailable. Added an authenticated read-only overview and a PostgreSQL function using caller privileges. Embedded PGlite checked two owners, missing identity, anonymous denial, disabled-tag history, projected fields, ordering and limits. Chrome with a loopback provider stub exercised sign-in, callback, populated, empty and unavailable states, logout and a protected revisit. Checked horizontal fit at 375, 639 and 1280 px. npm run verify passed eight tests, build and typecheck. Hosted Auth and PostgREST integration remain unverified. No cloud writes.
+
+## Managed capacity and QR preparation | Build and verify
+
+Codex GPT-6, effort unavailable. Review found that dashboard pagination alone did not enforce tag capacity. Added a bounded unique slot per owner. Embedded PostgreSQL verified failed migration rollback, preservation on upgrade, independent owner capacity, disabled labels and slot reuse. An authenticated synthetic insert was read back and rendered as a QR. The decoded URL matched the token without exposing the owner or nickname. npm run verify passed eight tests, build and typecheck. Concurrent transactions, hosted writes, production keys and managed finder delivery remain unverified.

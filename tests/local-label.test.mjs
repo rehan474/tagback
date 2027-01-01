@@ -14,6 +14,7 @@ test("local replacement keeps messages, retires old links and rejects stale acti
       if (specifier === "server-only" || specifier === "next/headers") {
         return { shortCircuit: true, url: "data:text/javascript,export const cookies=()=>globalThis.testJar" };
       }
+      if (specifier === "./tag-token") return next("./tag-token.ts", context);
       return next(specifier, context);
     },
   });

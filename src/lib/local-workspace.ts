@@ -1,5 +1,6 @@
 import "server-only";
-import { createCipheriv, createDecipheriv, createHash, randomBytes, randomUUID } from "node:crypto";
+import { sealToken, unsealToken } from "./tag-token";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -72,16 +73,11 @@ function encryptionKey() {
 }
 
 function seal(token: string) {
-  const iv = randomBytes(12);
-  const cipher = createCipheriv("aes-256-gcm", encryptionKey(), iv);
-  return Buffer.concat([iv, cipher.update(token, "utf8"), cipher.final(), cipher.getAuthTag()]).toString("base64url");
+  return sealToken(token, encryptionKey());
 }
 
 export function unseal(sealed: string) {
-  const value = Buffer.from(sealed, "base64url");
-  const decipher = createDecipheriv("aes-256-gcm", encryptionKey(), value.subarray(0, 12));
-  decipher.setAuthTag(value.subarray(-16));
-  return Buffer.concat([decipher.update(value.subarray(12, -16)), decipher.final()]).toString("utf8");
+  return unsealToken(sealed, encryptionKey());
 }
 
 export async function getSession() {
