@@ -29,6 +29,7 @@ test("production ownership policy candidate isolates two accounts and denies ano
     await db.exec(await readFile(new URL("../db/ownership-schema.sql", import.meta.url), "utf8"));
 
     await db.exec(await readFile(new URL("../db/owner-dashboard.sql", import.meta.url), "utf8"));
+    await db.exec(await readFile(new URL("../db/finder.sql", import.meta.url), "utf8"));
     const dashboard = async () => (await db.query("select public.tagback_dashboard() as result")).rows[0].result;
 
     async function useOwner(id) {
@@ -132,6 +133,37 @@ test("production ownership policy candidate isolates two accounts and denies ano
     await assert.rejects(dashboard(), { code: "42501" });
     await assert.rejects(db.query("select * from public.tagback_tags"), { code: "42501" });
     await assert.rejects(db.query("select * from public.tagback_messages"), { code: "42501" });
+
+    const find = async digest => (await db.query("select public.tagback_find($1) as category", [digest])).rows[0].category;
+    const send = async (body, nonce = crypto.randomUUID(), digest = saved.token_digest) =>
+      (await db.query("select public.tagback_deliver($1,$2,$3) as result", [digest, nonce, body])).rows[0].result;
+    assert.equal(await find(saved.token_digest), "Backpack");
+    assert.equal(await find("a".repeat(64)), null);
+    assert.equal(await send("Late", crypto.randomUUID(), "a".repeat(64)), "unavailable");
+    for (const value of [null, "  \n\t", "x".repeat(501)]) assert.equal(await send(value), "invalid");
+    const retry = crypto.randomUUID();
+    assert.equal(await send(" Desk 4 ", retry), "sent");
+    assert.equal(await send("Desk 4", retry), "sent");
+    assert.equal(await send("Desk 5", retry), "conflict");
+    for (let i = 1; i < 8; i++) assert.equal(await send("Sample"), "sent");
+    assert.equal(await send("Ninth"), "limited");
+    assert.equal(await send("Desk 4", retry), "sent");
+    await useOwner(owner);
+    assert.equal((await dashboard()).messages.filter(m => m.body === "Desk 4").length, 1);
+    await useOwner(otherOwner);
+    assert.ok(!(await dashboard()).messages.some(m => m.body === "Desk 4"));
+    await db.exec("reset role");
+    await db.query(`insert into public.tagback_messages(tag_id,nonce,body,created_at)
+      select t.id, gen_random_uuid(), 'Older', now() - interval '2 hours'
+      from public.tagback_tags t cross join generate_series(1,92) where t.token_digest = $1`, [saved.token_digest]);
+    await db.exec("set role anon");
+    assert.equal(await send("Extra"), "full");
+    assert.equal(await send("Desk 4", retry), "sent");
+    await useOwner(owner);
+    await db.query("update public.tagback_tags set revoked_at = now() where token_digest = $1", [saved.token_digest]);
+    await db.exec("reset role; set role anon");
+    assert.equal(await find(saved.token_digest), null);
+    assert.equal(await send("Desk 4", retry), "unavailable");
   } finally {
     await db.close();
   }

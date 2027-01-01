@@ -190,3 +190,7 @@ Codex GPT-6, effort unavailable. Added an authenticated read-only overview and a
 ## Managed capacity and QR preparation | Build and verify
 
 Codex GPT-6, effort unavailable. Review found that dashboard pagination alone did not enforce tag capacity. Added a bounded unique slot per owner. Embedded PostgreSQL verified failed migration rollback, preservation on upgrade, independent owner capacity, disabled labels and slot reuse. An authenticated synthetic insert was read back and rendered as a QR. The decoded URL matched the token without exposing the owner or nickname. npm run verify passed eight tests, build and typecheck. Concurrent transactions, hosted writes, production keys and managed finder delivery remain unverified.
+
+## Managed finder delivery | Build and test
+
+Codex GPT-6, effort unavailable. Added opt-in category lookup and message delivery. PGlite verified anonymous reads of category only, forbidden direct table access, malformed input, duplicate and conflicting retries, capacity, owner isolation and revoked labels. A temporary loopback HTTP adapter connected Chrome and Next.js to embedded PostgreSQL. A simulated 503 after the write followed by a retry produced one saved row. Checked nickname exclusion and absence of browser cookies, bearer authorization and raw QR token in adapter requests. Node 26 passed npm run verify (eight tests, build and typecheck). Hosted PostgREST and simultaneous writers remain unverified.
