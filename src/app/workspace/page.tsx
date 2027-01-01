@@ -45,7 +45,8 @@ async function changeLabel(action: "replace" | "disable", id: string, digest: st
     ? replaceTag(owner, id, digest, active)
     : disableTag(owner, id, digest);
   if (!changed) redirect("/workspace?error=stale");
-  redirect(`/workspace#tag-${id}`);
+  // A fragment-only navigation can leave the retired QR visible.
+  revalidatePath("/workspace");
 }
 
 async function updateMessage(tagId: string, nonce: string, field: "read" | "archive", value: boolean) {
