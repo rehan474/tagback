@@ -222,9 +222,9 @@ h1 { font-size:clamp(4.15rem,8.7vw,9rem); font-weight:670; line-height:.92; lett
 .workspace-message { border-top:1px solid var(--line); padding-top:14px; }
 .workspace-message strong a:hover { text-decoration:underline; }
 .workspace-message p { margin:6px 0; }
-.print-label { width:54mm; margin:16px 0; border:1px dashed #777; border-radius:8px; background:white; color:black; text-align:center; justify-items:center; padding:3mm; gap:1mm; }
+.print-label { width:54mm; margin:16px auto; border:1px solid var(--ink); border-radius:16px; background:white; color:black; text-align:center; justify-items:center; padding:3mm; gap:1mm; }
 .print-label strong { font-size:15pt; letter-spacing:-.06em; }
-.print-label img { width:40mm; height:40mm; }
+.print-label > img { width:40mm; height:40mm; }
 .print-label span { font-size:10pt; }
 .print-label small { font-size:8pt; }
 @media print {
@@ -468,3 +468,46 @@ h1,h2,h3,.brand { font-family:"Manrope Variable",var(--font-geist-sans),sans-ser
   .inbox-heading button:disabled svg { animation:refresh-turn .8s linear infinite; }
 }
 @keyframes refresh-turn { to { transform:rotate(360deg); } }
+
+.finder-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+.finder-head .eyebrow { color:var(--muted); }
+.finder-panel { padding:clamp(20px,5vw,38px); background:var(--night); color:var(--paper); border-radius:26px; }
+.finder-panel h1 { margin:0 0 16px; font-size:clamp(2.2rem,10vw,3.8rem); line-height:1.05; letter-spacing:-.05em; overflow-wrap:anywhere; }
+.finder-panel h1 span,.finder-panel [role=status] svg { color:var(--lime); display:block; }
+.finder-panel [role=status] svg { margin-bottom:20px; }
+.finder-panel p,.finder-panel small { color:#d4dbe7; line-height:1.5; }
+.finder-panel form { margin-top:24px; }
+.finder-panel textarea { resize:vertical; padding:14px; border-radius:14px; line-height:1.5; }
+.finder-panel :focus-visible { outline-color:var(--lime); }
+.finder-panel .button { justify-self:stretch; }
+.finder-panel [role=alert] { color:#ffc9ad; }
+.finder .finder-privacy { display:inline-flex; align-items:center; gap:6px; min-height:44px; margin-top:8px; }
+@media (prefers-reduced-motion:no-preference) {
+  .finder-panel { animation:copy-arrival .36s var(--ease); }
+  .finder-panel [role=status] svg { animation:message-pop .4s var(--ease) .15s backwards; }
+  .finder :is(button,a) svg { transition:translate .3s var(--ease); }
+  .finder :is(button,a):is(:hover,:focus-visible) svg { translate:2px -2px; }
+}
+.print-label strong { display:flex; align-items:center; gap:4px; font-family:"Manrope Variable",sans-serif; }
+.print-label span { font-weight:620; line-height:1.25; }
+.owner-nav { flex-wrap:wrap; gap:0 12px; }
+@media screen {
+  .print-label { box-shadow:0 8px 24px #11182012; border-top:6px solid var(--lime); }
+  .print-label > img { transition:scale .3s var(--ease); }
+}
+@media screen and (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .print-label:hover > img { scale:1.05; }
+}
+.scan-window { position:relative; aspect-ratio:1; border-radius:20px; overflow:hidden; background:#050a12; }
+.scan-window video { width:100%; height:100%; object-fit:cover; position:absolute; }
+.scan-guide { position:absolute; inset:12%; border:2px solid var(--lime); border-radius:18px; box-shadow:0 0 0 100vmax #0006; }
+.scan-controls { display:flex; gap:10px; }
+.scan-controls .button { flex:1; }
+.scanner .button:not(.primary) { background:#ffffff12; border-color:#ffffff36; }
+.scanner .button:not(.primary):hover { color:var(--lime); }
+@media (prefers-reduced-motion:no-preference) {
+  .scan-guide::after { content:""; position:absolute; inset:8% 5% auto; height:2px; background:var(--lime); box-shadow:0 0 16px var(--lime); animation:scan-sweep 2s ease-in-out infinite alternate; }
+  @keyframes scan-sweep { to { top:92%; } }
+}
+.tag-card .workspace-actions .button { margin:0; padding-inline:14px; gap:7px; }
+.tag-card .workspace-actions .button:not(.primary) { background:var(--paper); border-color:var(--line); }

@@ -84,3 +84,7 @@ For each new stage record the session date, displayed model, displayed effort, s
 ## Owner workspace preview
 
 Build, test and review. Reused the tag image and existing owner data for the welcome screen and dashboard shortcuts. Browser inspection at 639 px exposed hard edges in the image. Applied the Ponytail guidance to fix the crop with CSS alone. Checked homepage navigation to My tags and the revised banner. Both tests, build and type checking passed locally. The signed-out welcome view was not inspected. Codex based on GPT-6, exact variant and effort unavailable.
+
+## Scanner and label candidate
+
+Build and test on feature/finder-preview. Codex based on GPT-6, effort and exact variant unavailable. The owner requested a branded QR and advanced scanner. Kept the logo outside the QR, used high correction and added local photo and camera decoding. A generated PNG round-trip test checks the destination and rejection of foreign URLs. All three tests, build and type checking passed. Browser inspection confirmed scanner navigation and controls. Save PNG produced no observable browser download event, so the branded export remains unverified. Camera hardware, printed labels and the full new finder flow still need verification.

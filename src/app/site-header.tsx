@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const destinations = [
+  { href: "/scan", title: "Scan a tag", detail: "Read a QR photo on this device", Icon: ScanLine },
   { href: "#how-it-works", title: "How it works", detail: "From printed tag to private message", Icon: ScanLine },
   { href: "#demo", title: "Interactive demo", detail: "Try the finder and owner views", Icon: Play },
   { href: "#use-cases", title: "Use cases", detail: "Carry-ons, backpacks, and labels", Icon: BriefcaseBusiness },
@@ -46,7 +47,7 @@ export function SiteHeader({ local }: { local: boolean }) {
             <span className="mobile-nav-label">{open ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />} Menu</span>
           </button>
           <div id="explore-panel" className="explore-panel" hidden={!open}>
-            {destinations.map(({ href, title, detail, Icon }) => (
+            {destinations.filter(item => local || item.href !== "/scan").map(({ href, title, detail, Icon }) => (
               <a key={href} href={href} onClick={() => setOpen(false)}>
                 <span className="nav-tile-icon"><Icon size={19} aria-hidden="true" /></span>
                 <span><strong>{title}</strong><small>{detail}</small></span>
