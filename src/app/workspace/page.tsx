@@ -8,7 +8,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { labelOptions } from "../../lib/tag-qr";
 import QRCode from "qrcode";
-import { ArrowRight, Inbox, Tags, ChevronDown, ScanLine, ShieldCheck, Plus, Archive, Mail, MailOpen, ArchiveRestore } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Inbox, Tags, ChevronDown, ScanLine, ShieldCheck, Plus, Archive, Mail, MailOpen, ArchiveRestore } from "lucide-react";
 import { addTag, categories, disableTag, replaceTag, getInbox, setMessageState, getOwner, getSession, renewOwner, getTags, localEnabled, localOrigin, startOwner, unseal } from "../../lib/local-workspace";
 import { InboxRefresh } from "./inbox-refresh";
 import { PrintButton } from "./print-button";
@@ -139,7 +139,7 @@ export default async function Workspace({ searchParams }: { searchParams: Promis
             status: message.isRead ? "Read" : "Unread",
             card: (
               <article className="workspace-message" data-unread={!message.isRead} key={message.tagId + message.nonce}>
-                <strong><a href={`#tag-${message.tagId}`}>{message.nickname}</a>
+                <strong><a className="tag-jump" href={`#tag-${message.tagId}`}><span>{message.nickname}</span><ArrowDownRight size={16} aria-hidden="true" /></a>
                   {!message.isRead && <span className="unread-count">Unread</span>}
                 </strong>
                 <p>{message.body}</p>
