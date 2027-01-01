@@ -109,10 +109,27 @@ test("local replacement keeps messages, retires old links and rejects stale acti
     assert.equal(store.getInbox(second).length, 8);
     t.mock.timers.tick(1000);
     assert.equal(await store.getOwner(), null);
+    assert.equal(await store.renewOwner(), false);
     await store.startOwner();
     const fresh = await store.getOwner();
     assert.ok(fresh && fresh !== owner && fresh !== second);
     assert.deepEqual(store.getTags(fresh), []);
+    const deadline = (await store.getSession()).expires;
+    assert.ok(store.addTag(fresh, "Travel bag", "Other"));
+    const link = store.unseal(store.getTags(fresh)[0].sealed);
+    assert.equal(store.addMessage(link, crypto.randomUUID(), "Found"), "sent");
+    t.mock.timers.tick(86400000);
+    assert.equal(await store.renewOwner(), true);
+    assert.equal((await store.getSession()).expires, deadline + 86400000);
+    t.mock.timers.tick(6 * 86400000);
+    assert.equal(await store.getOwner(), fresh);
+    assert.ok(store.getFinderTag(link));
+    assert.equal(store.getInbox(fresh).length, 1);
+    t.mock.timers.tick(86400000);
+    assert.equal(await store.renewOwner(), false);
+    assert.equal(store.getFinderTag(link), null);
+    jar.clear();
+    assert.equal(await store.renewOwner(), false);
   } finally {
     hooks.deregister();
     delete globalThis.testJar;

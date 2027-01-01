@@ -805,3 +805,10 @@ h1,h2,h3,.brand { font-family:"Manrope Variable",var(--font-geist-sans),sans-ser
   .filter-options button,.filter-search { transition:background-color .22s,color .22s,box-shadow .22s; }
   .filter-empty { animation:copy-arrival .25s var(--ease); }
 }
+
+.session-access { margin-top:16px; display:grid; justify-items:start; gap:10px; }
+.session-access .button { min-height:44px; padding:10px 16px; font-size:.875rem; }
+@media (prefers-reduced-motion:no-preference) {
+  .session-access svg { transition:transform .35s var(--ease); }
+  .session-access button:is(:hover,:focus-visible) svg { transform:rotate(90deg); }
+}

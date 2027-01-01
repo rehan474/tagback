@@ -126,3 +126,9 @@ Codex GPT-6. Reasoning effort unavailable. No external review yet.
 Review found that a request could retain an owner digest past the cookie check. SQLite now checks the session deadline within each owner operation and finder lookup. A mocked clock in tests/local-label.test.mjs makes the seven-day boundary reproducible without touching real workspaces. Two staggered sessions showed that expiry blocked reads, label changes, inbox changes and finder retries while the second inbox remained available.
 
 Node 26.7.0 locally passed npm run verify (three tests, production build and typecheck) and git diff --check. Hosted authentication and simultaneous lock contention remain unverified.
+
+## Local renewal | Build, test and review
+
+Codex GPT-6, reasoning effort unavailable. Owner feedback requested continued backend work. No external review yet. Renew the current session in place to preserve printed links and inbox ownership. Only a valid browser cookie can renew before expiry.
+
+Node 26.7.0 passed npm run verify and git diff --check. A simulated clock verified the original and renewed deadlines, retained messages and labels, and rejection after expiry or without a cookie. Playwright checked horizontal overflow at 375, 639 and 1280 px, renewed a synthetic workspace and confirmed a later deadline after reload. No hosted account changes or physical device tests.

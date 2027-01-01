@@ -84,12 +84,32 @@ export function unseal(sealed: string) {
   return Buffer.concat([decipher.update(value.subarray(12, -16)), decipher.final()]).toString("utf8");
 }
 
-export async function getOwner() {
+export async function getSession() {
   if (!localEnabled()) return null;
   const token = (await cookies()).get(sessionName)?.value;
   if (!token || !tokenPattern.test(token)) return null;
   const owner = digest(token);
-  return db().prepare(activeOwner).get(owner) ? owner : null;
+  const row = db().prepare("SELECT expires FROM sessions WHERE digest = ? AND expires > now_ms()").get(owner);
+  return row ? { owner, expires: Number(row.expires) } : null;
+}
+
+export async function getOwner() {
+  return (await getSession())?.owner ?? null;
+}
+
+async function saveCookie(token: string) {
+  (await cookies()).set(sessionName, token, { httpOnly: true, sameSite: "strict", path: "/", maxAge: sessionLifetime, secure: localOrigin().startsWith("https:") });
+}
+
+export async function renewOwner() {
+  if (!localEnabled()) return false;
+  const token = (await cookies()).get(sessionName)?.value;
+  if (!token || !tokenPattern.test(token)) return false;
+  const result = db().prepare("UPDATE sessions SET expires = now_ms() + ? WHERE digest = ? AND expires > now_ms()")
+    .run(sessionLifetime * 1000, digest(token));
+  if (!result.changes) return false;
+  await saveCookie(token);
+  return true;
 }
 
 export async function startOwner() {
@@ -99,7 +119,7 @@ export async function startOwner() {
   const database = db();
   database.prepare("DELETE FROM sessions WHERE expires <= ?").run(Date.now());
   database.prepare("INSERT INTO sessions VALUES (?, ?)").run(digest(token), Date.now() + sessionLifetime * 1000);
-  (await cookies()).set(sessionName, token, { httpOnly: true, sameSite: "strict", path: "/", maxAge: sessionLifetime, secure: localOrigin().startsWith("https:") });
+  await saveCookie(token);
 }
 
 const activeOwner = "SELECT digest FROM sessions WHERE digest = ? AND expires > now_ms()";

@@ -1,3 +1,4 @@
+import { SessionAccess } from "./session-access";
 import { FilterList } from "./filter-list";
 import { Brand } from "../brand";
 import { DemoVideo } from "../demo-video";
@@ -9,7 +10,7 @@ import { labelOptions } from "../../lib/tag-qr";
 import QRCode from "qrcode";
 import Image from "next/image";
 import { ArrowRight, Inbox, Tags, ChevronDown, ScanLine, ShieldCheck, Plus, Archive, Mail, MailOpen, ArchiveRestore } from "lucide-react";
-import { addTag, categories, disableTag, replaceTag, getInbox, setMessageState, getOwner, getTags, localEnabled, localOrigin, startOwner, unseal } from "../../lib/local-workspace";
+import { addTag, categories, disableTag, replaceTag, getInbox, setMessageState, getOwner, getSession, renewOwner, getTags, localEnabled, localOrigin, startOwner, unseal } from "../../lib/local-workspace";
 import { InboxRefresh } from "./inbox-refresh";
 import { PrintButton } from "./print-button";
 
@@ -20,6 +21,12 @@ async function start() {
   if (!localEnabled()) notFound();
   await startOwner();
   redirect("/workspace");
+}
+
+async function renew() {
+  "use server";
+  if (!await renewOwner()) redirect("/workspace");
+  return "Access renewed";
 }
 
 async function create(form: FormData) {
@@ -52,7 +59,7 @@ async function updateMessage(tagId: string, nonce: string, field: "read" | "arch
 
 export default async function Workspace({ searchParams }: { searchParams: Promise<{ error?: string; view?: string }> }) {
   if (!localEnabled()) notFound();
-  const owner = await getOwner();
+  const session = await getSession();
   const { error, view } = await searchParams;
   const navigation = (
     <nav className="owner-nav">
@@ -63,7 +70,7 @@ export default async function Workspace({ searchParams }: { searchParams: Promis
       <Link href="/privacy" className="owner-tool"><ShieldCheck size={17} aria-hidden="true" />Privacy</Link>
     </nav>
   );
-  if (!owner) {
+  if (!session) {
     return <main className="workspace-shell">
       {navigation}
       <section className="owner-banner owner-start">
@@ -76,6 +83,7 @@ export default async function Workspace({ searchParams }: { searchParams: Promis
     </main>;
   }
 
+  const { owner } = session;
   const messages = getInbox(owner);
   const archived = view === "archive";
   const inbox = messages.filter(message => Boolean(message.archived) === archived);
@@ -100,6 +108,7 @@ export default async function Workspace({ searchParams }: { searchParams: Promis
           <Link href="/workspace#inbox"><Inbox size={16} aria-hidden="true" />{unread.length} unread</Link>
         </div>
         <small>Use sample data. QR links work on this computer only.</small>
+        <SessionAccess expires={session.expires} renew={renew} />
       </header>
       {error === "stale" && <p role="alert">This tag changed in another tab. Check its current label before trying again.</p>}
       <div className="workspace-grid">
