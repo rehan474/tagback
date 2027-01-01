@@ -1,9 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { Download, Printer } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Download, Printer, ImageIcon, X } from "lucide-react";
 
-export function PrintButton({ cardId }: { cardId: string }) {
+export function PrintButton({ cardId, finderUrl }: { cardId: string; finderUrl: string }) {
+  const preview = useRef<HTMLDialogElement>(null);
+  const [png, setPng] = useState("");
+  const [checking, setChecking] = useState(false);
+  useEffect(() => () => { if (png) URL.revokeObjectURL(png); }, [png]);
   const [failed, setFailed] = useState(false);
   function printLabel() {
     const card = document.getElementById(cardId);
@@ -13,7 +17,8 @@ export function PrintButton({ cardId }: { cardId: string }) {
     finally { card.classList.remove("printing-tag"); }
   }
 
-  async function download() {
+  async function showLabel() {
+    setChecking(true);
     setFailed(false);
     try {
       const label = document.getElementById(cardId)!.querySelector(".print-label")!;
@@ -39,16 +44,31 @@ export function PrintButton({ cardId }: { cardId: string }) {
       ctx.fillText("Found this? Scan to contact the owner.", center, size + 133, size);
       ctx.font = "20px sans-serif";
       ctx.fillText("Local test · This computer only", center, size + 174);
-      const link = document.createElement("a");
-      link.href = canvas.toDataURL("image/png");
-      link.download = "TagBack-label.png";
-      link.click();
+      const { default: decode } = await import("jsqr");
+      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const result = decode(pixels.data, pixels.width, pixels.height);
+      if (result?.data !== finderUrl) throw new Error("Label verification failed");
+      const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, "image/png"));
+      if (!blob || !preview.current) throw new Error("Label unavailable");
+      setPng(URL.createObjectURL(blob));
+      preview.current.showModal();
     } catch { setFailed(true); }
+    finally { setChecking(false); }
   }
 
   return <>
-    <button type="button" className="button primary" onClick={download}><Download size={16} aria-hidden="true" />Save PNG</button>
+    <button type="button" className="button primary" disabled={checking} onClick={showLabel}><ImageIcon size={16} aria-hidden="true" />{checking ? "Checking QR…" : "Preview PNG"}</button>
     <button type="button" className="button" onClick={printLabel}><Printer size={16} aria-hidden="true" />Print label</button>
-    {failed && <p role="alert">Couldn’t save the image. Try printing the label instead.</p>}
+    <dialog ref={preview} className="label-preview" aria-label="Label preview" onClose={() => setPng("")}>
+      <header><strong>Label preview</strong>
+        <button type="button" aria-label="Close preview" className="icon-button" onClick={() => preview.current?.close()}><X size={18} /></button>
+      </header>
+      {png && <>
+        <img src={png} alt="TagBack printable return label" />
+        <a className="button primary" href={png} download="TagBack-label.png"><Download size={18} aria-hidden="true" />Save PNG</a>
+        <p>QR verified for this tag. You can also save the image directly.</p>
+      </>}
+    </dialog>
+    {failed && <p role="alert">Couldn’t verify the label. Refresh the page and try again.</p>}
   </>;
 }

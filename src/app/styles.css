@@ -511,3 +511,63 @@ h1,h2,h3,.brand { font-family:"Manrope Variable",var(--font-geist-sans),sans-ser
 }
 .tag-card .workspace-actions .button { margin:0; padding-inline:14px; gap:7px; }
 .tag-card .workspace-actions .button:not(.primary) { background:var(--paper); border-color:var(--line); }
+
+@media screen {
+  .scan-panel { background:radial-gradient(ellipse at 98% 0%,#173b87,transparent 58%),var(--night); }
+  .workspace-grid .workspace-form :is(input,select) { border:1px solid var(--line); border-radius:14px; padding:13px 16px; background:#f6f7f2; }
+  .workspace-grid .workspace-form label { font-weight:550; margin-bottom:0; }
+  .workspace-grid .workspace-form .button { justify-self:stretch; }
+  .tag-meta { display:flex; gap:12px; align-items:center; }
+  .tag-meta span { padding:4px 12px; background:#efeee9; color:var(--ink); border-radius:99px; font-size:.8rem; font-weight:600; }
+  .tag-meta span[data-active=true] { background:#e4f4bd; }
+  .workspace-actions :is(.reset,.inline-link) { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:9px 14px; border-radius:99px; border:1px solid var(--line); margin:0; font-size:.9rem; font-weight:550; text-decoration:none; }
+  .workspace-actions :is(.reset,.inline-link):is(:hover,:focus-visible) { background:var(--night); color:var(--lime); }
+  .workspace-message strong a:hover { text-decoration:none; background:var(--lime); }
+  .tag-card > .workspace-actions { justify-content:center; gap:10px; }
+  .label-controls summary { display:flex; justify-content:space-between; align-items:center; list-style:none; }
+  .label-controls summary::-webkit-details-marker { display:none; }
+  .label-controls[open] summary svg { rotate:180deg; }
+}
+.label-preview { width:min(390px,92vw); padding:20px; border:0; border-radius:24px; color:var(--ink); background:var(--paper); }
+.label-preview::backdrop { background:#071120b3; backdrop-filter:blur(6px); }
+.label-preview header { display:flex; align-items:center; justify-content:space-between; font-size:1.2rem; }
+.label-preview img { display:block; margin:16px auto; width:auto; max-width:100%; max-height:52svh; border-radius:12px; }
+.label-preview .button { width:100%; }
+.label-preview p { font-size:.85rem; margin:10px 0 0; text-align:center; }
+.label-preview .icon-button { background:transparent; cursor:pointer; }
+.label-preview .icon-button:hover { background:var(--night); }
+@media (prefers-reduced-motion:no-preference) {
+  .label-preview[open] { animation:copy-arrival .3s var(--ease); }
+  .label-controls summary svg { transition:rotate .25s var(--ease); }
+  .workspace-actions :is(.reset,.inline-link) { transition:color .2s,background-color .2s; }
+}
+
+/* Depth stays decorative. Keep the live viewfinder flat and stable. */
+@media screen {
+  .scan-panel { position:relative; isolation:isolate; border:1px solid #ffffff24;
+    box-shadow:inset 0 1px #ffffff26,0 5px 0 #070d17,0 20px 42px #0c142226; }
+  .button:not(:disabled) {
+    --edge:#11182032;
+    box-shadow:inset 0 1px 0 #ffffff45,0 3px 0 var(--edge),0 5px 10px #0c142212;
+    transition-property:background-color,color,border-color,transform,box-shadow;
+  }
+  .button.primary:not(:disabled) { --edge:#91b93a; }
+  .scanner .button:not(.primary) { --edge:#040b16; }
+  .button:active:not(:disabled) { box-shadow:inset 0 2px 5px #11182026,0 1px 0 var(--edge); }
+}
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .scan-panel { transition:transform .42s var(--ease),box-shadow .35s; animation-fill-mode:backwards; }
+  .scan-panel::before { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background:radial-gradient(260px circle at var(--light-x,50%) var(--light-y,50%),#ffffff15,transparent);
+    opacity:0; transition:opacity .3s; z-index:-1; }
+  .scan-panel:hover:not(:has(video)) {
+    transform:perspective(1050px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));
+    transition-duration:.14s; box-shadow:inset 0 1px #ffffff38,0 6px 0 #070d17,0 26px 50px #0c142235;
+  }
+  .scan-panel:hover:not(:has(video))::before { opacity:1; }
+  .button:hover:not(:disabled):not(:active) {
+    transform:perspective(650px) translateY(-2px) rotateX(5deg);
+    box-shadow:inset 0 1px #ffffff65,0 5px 0 var(--edge),0 10px 18px #0c142220;
+  }
+  .button:active:not(:disabled) { transform:translateY(2px) scale(.99); }
+}

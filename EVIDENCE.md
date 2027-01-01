@@ -92,3 +92,12 @@ Build and test on feature/finder-preview. Codex based on GPT-6, effort and exact
 ## Review and next implementation plan
 
 Reviewed the finder confirmation, local message insert and export flow. The current UI reads success from the URL and the store treats a repeated nonce as success without comparing message text. These are open findings. The [next coding sequence](docs/next-build.md) defines regression checks and the release order. Updated AGENTS.md to apply the same interface and backend standards to future changes. This planning pass makes no runtime changes.
+
+## Delivery confirmation and scanner depth
+
+Build, test and review. Codex based on GPT-6, exact variant and effort unavailable. The user requested 3D scanner and button feedback. The scanner tilts with mouse position and stays flat during camera use. Motion respects reduced-motion preferences.
+
+- Commit fba2722 replaced URL-driven confirmation with a server action result. In a local browser, appending the former success query showed the input form. Sending a synthetic message produced one matching owner inbox entry.
+- Local regression checks cover whitespace, invalid types, matching and conflicting retries, two owner sessions, eight accepted messages and a ninth rejection. All three test suites, production build and type check passed.
+- The initial download event was missing. Added a native preview dialog, full-label decoding against the expected destination and an explicit blob download. The browser saved the PNG and the scanner photo picker reopened the exact original finder URL.
+- Checked the scanner at 375, 639 and 1280 pixels and observed 3D transforms on the card and camera button. Physical camera and printed label tests are still pending.

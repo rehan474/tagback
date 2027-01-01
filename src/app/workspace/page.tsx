@@ -139,7 +139,7 @@ export default async function Workspace({ searchParams }: { searchParams: Promis
       <div className="workspace-grid">
         {tags.map((tag) => <article className="demo-card tag-card" id={`tag-${tag.id}`} key={tag.id}>
           <h3>{tag.nickname}</h3>
-          <p>{tag.category} · {tag.active ? "Active" : "Disabled"}</p>
+          <p className="tag-meta">{tag.category}<span data-active={Boolean(tag.active)}>{tag.active ? "Active" : "Disabled"}</span></p>
           {tag.qr && tag.url && <>
             <div className="print-label">
               <strong><Image src="/tagback-icon.svg" alt="" width={26} height={24} />TagBack</strong>
@@ -150,12 +150,12 @@ export default async function Workspace({ searchParams }: { searchParams: Promis
             </div>
             <div className="workspace-actions">
               <a className="inline-link" href={tag.url} target="_blank" rel="noreferrer">Open finder page ↗</a>
-              <PrintButton cardId={`tag-${tag.id}`} />
+              <PrintButton key={tag.digest} finderUrl={tag.url} cardId={`tag-${tag.id}`} />
 
             </div>
           </>}
           <details className="label-controls" key={tag.digest + tag.active}>
-            <summary>{tag.active ? "Manage label" : "Get a new label"}</summary>
+            <summary>{tag.active ? "Manage label" : "Get a new label"}<ChevronDown size={18} aria-hidden="true" /></summary>
             <p>Replacing the QR permanently stops all older copies. Your messages stay in the inbox.</p>
             <div className="workspace-actions">
               <form action={changeLabel.bind(null, "replace", tag.id, tag.digest, tag.active)}>
