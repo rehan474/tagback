@@ -21,3 +21,9 @@ When configured, /sign-in requests a link for an existing account with shouldCre
 Run node --test tests/owner-link.test.mjs to inspect SDK requests using simulated responses. Real email delivery, verified callback sessions and access to managed tags still require separate integration tests.
 
 The callback accepts one nonblank code without provider error parameters. It redirects to the account only when the SDK returns a session. Run node --test tests/auth-lifecycle.test.mjs to exercise the route and SDK with synthetic cookies and a simulated HTTP transport. This covers invalid and expired callbacks, a successful exchange, isolated browser cookies and local sign-out. The provider simulation cannot verify real delivery, link reuse enforcement or hosted token validation.
+
+## Managed account overview
+
+The signed-in /account route calls public.tagback_dashboard() after verifying the user. In a disposable development database, load db/ownership-schema.sql before db/owner-dashboard.sql. The function uses caller permissions and row-level security. It accepts no owner ID. It returns up to 20 recent tags and 25 messages, newest first, including history for disabled tags. Login never imports local browser records.
+
+Run node --test tests/ownership.test.mjs to exercise both SQL files in memory. The dashboard is read-only. Managed creation, label rotation, finder delivery, message updates and recovery still require implementation or provider verification. A missing function or failed query shows a retry action. No hosted schema was changed.

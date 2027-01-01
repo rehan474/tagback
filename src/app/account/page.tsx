@@ -1,3 +1,5 @@
+import { OwnerOverview } from "./owner-overview";
+import { InboxRefresh } from "../workspace/inbox-refresh";
 import { PageHeader } from "../page-header";
 import { redirect } from "next/navigation";
 import { managedAuthClient } from "../../lib/managed-auth";
@@ -21,13 +23,25 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   if (error || !data.user) redirect("/sign-in");
   const { status } = await searchParams;
 
-  return <main className="workspace-shell finder">
-    <PageHeader page="Account" />
-    <section className="finder-panel scan-panel account-panel">
-    <h1>Owner <span>account</span></h1>
-    <p>Signed in as <strong>{data.user.email}</strong>. The hosted tag workspace is still being prepared.</p>
-    {status === "sign-out-failed" && <p role="alert">Sign-out could not complete. Please retry.</p>}
-    <form action={signOut}><button className="button primary">Sign out</button></form>
-    </section>
-  </main>;
+  const result = await client.rpc("tagback_dashboard");
+  const dashboard = result.data;
+  return (
+    <main className="workspace-shell">
+      <PageHeader page="Account" />
+      <header className="owner-banner account-panel">
+        <p className="eyebrow"><i aria-hidden="true" />Owner account</p>
+        <h1>My tags</h1>
+        <p>Signed in as <strong>{data.user.email}</strong></p>
+        <small>Read-only preview · Latest 20 tags and 25 messages</small>
+        {status === "sign-out-failed" && <p role="alert">Sign-out could not complete. Please retry.</p>}
+        <form action={signOut}><button className="button primary">Sign out</button></form>
+      </header>
+      {result.error || !Array.isArray(dashboard?.tags) || !Array.isArray(dashboard?.messages) ? (
+        <section className="demo-card inbox-heading">
+          <p role="alert">Couldn’t load your tags and messages. Try refreshing.</p>
+          <InboxRefresh />
+        </section>
+      ) : <OwnerOverview tags={dashboard.tags} messages={dashboard.messages} />}
+    </main>
+  );
 }
