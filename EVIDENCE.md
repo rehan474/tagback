@@ -166,3 +166,7 @@ Codex GPT-6, effort unavailable. The owner asked about signup and login. The SDK
 ## Homepage motion review | Build and test
 
 Codex GPT-6, effort unavailable. Five browser annotations informed a shared arrow component, gallery action, scroll and hover emphasis for both section titles and a distinct play control. Removed the duplicate image arrow. npm run verify passed seven tests, build and typecheck. Chrome screenshots at 639 px covered all five targets. Playwright checked horizontal overflow, Enter to open, Escape to pause and focus restoration at 375, 639 and 1280 px. Reduced motion at 375 px disabled arrow transitions.
+
+## Demo typography and handoff | Review and test
+
+Codex GPT-6, effort unavailable. Owner feedback identified the marker crossing the demo heading. Moved the accent below the final word and adjusted gallery descender clearance. Removed the decorative button-like connector and moved feedback to the receipt. Seven tests, production build, typecheck and git diff --check passed. Playwright verified send, receipt, reset and horizontal fit at 320, 375, 639 and 1280 px with reduced motion at 375 px. Reviewed heading screenshots at 375 and 639 px.

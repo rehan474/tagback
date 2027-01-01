@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Check, ChevronDown, RotateCcw, Inbox, ScanLine, Send, LockKeyhole, ArrowRight } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, RotateCcw, Inbox, ScanLine, Send, LockKeyhole } from "lucide-react";
 import { DemoVideo } from "./demo-video";
 import { TiltCard } from "./tilt-card";
 import { useState } from "react";
@@ -33,7 +33,7 @@ export function ScanDemo({ item }: { item: "suitcase" | "backpack" }) {
     <section className="demo" id="demo" aria-labelledby="demo-title">
       <div className="demo-inner shell">
         <div className="demo-heading editorial-reveal">
-          <h2 className="motion-title" id="demo-title">Try a <span className="copy-accent">tag return.</span></h2>
+          <h2 className="motion-title" id="demo-title">Try a tag <span className="copy-accent">return.</span></h2>
           <div><p>Play both sides of a return. This demo stays in your browser.</p><DemoVideo /></div>
         </div>
         <div className="demo-grid editorial-reveal" data-sent={Boolean(received)}>
@@ -55,7 +55,6 @@ export function ScanDemo({ item }: { item: "suitcase" | "backpack" }) {
               </>
             )}
           </TiltCard>
-          <span className="demo-transfer" aria-hidden="true">{received ? <Check size={22} /> : <ArrowRight size={22} />}</span>
           <TiltCard as="article" className="demo-card inbox">
             <div className="demo-card-label"><Inbox size={18} aria-hidden="true" /><p className="eyebrow">Owner view</p></div>
             <h3>Private inbox</h3>
