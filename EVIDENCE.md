@@ -61,3 +61,22 @@ Record timestamp, lifecycle stage, model, reasoning effort when shown, Codex cap
 ## Dashboard, privacy and automation
 
 Added workspace totals, privacy guidance for owners and finders, and a GitHub Actions workflow for pull requests and main. The two local tests, production build and typecheck passed. Hosted workflow execution is pending publication.
+
+## Competition evidence index
+
+| Stage | Codex contribution and evidence | Boundary or next check |
+|---|---|---|
+| Understand | Identified two different audiences in the [scenario](JUDGING.md) and separated public category from private nickname. | Validate with a real owner and finder. |
+| Plan | 27482d6 and a685831 document the security plan and visual blueprint. ImageGen explored layout before implementation. | Concept images are design references. |
+| Build | f99bb9a added local QR handling. 83c4486 and d2fe612 added replacement and reversible inbox state. | Local SQLite only for the walkthrough. |
+| Test | 897fdb3 added verification automation. After the CSS correction both automated tests, production compilation and type checking passed locally. | Physical label scan pending. |
+| Review | Browser inspection found overlap at 639 px. 2f06e87 reserved image space. User feedback led to c45f1f5. Hover inspection of “Tag what you carry” returned RGB(17,24,32), no decoration and no background image. | Independent security review pending. |
+| Document | The [walkthrough](JUDGING.md) specifies expected results for separate owner and finder sessions. | Confirm on a clean machine. |
+| Ship | Local runnable source candidate with locked dependencies. Git history preserves both the public plan and local build. | Check public commit and archive before submission. |
+| Automate | [GitHub Actions](.github/workflows/verify.yml) runs the same verification command on pull requests and main. | Hosted result and retention automation unverified. |
+
+## Model record
+
+Earlier stage settings were not captured in the project record. For the hover correction and competition packaging, the available identity was Codex based on GPT-6. The exact variant, effort setting and token counts were unavailable. Browser inspection was chosen to distinguish actual hover styles from source declarations. Git comparison established that the public plan and local implementation had separate histories.
+
+For each new stage record the session date, displayed model, displayed effort, selection rationale, capability used, observed result and commit. Use a focused pass for copy and CSS, and a separate deeper review for owner isolation or data loss risks. These are future choices. Recover historical settings only from verifiable session records.

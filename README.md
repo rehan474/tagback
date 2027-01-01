@@ -2,7 +2,7 @@
 
 Printable QR return tags for belongings. Finders can send a private message to the owner without seeing the owner's contact details.
 
-This repository starts with the product and design plans for a solo Build with Codex entry.
+Solo Build with Codex entry. **[Start the local judging walkthrough](JUDGING.md)** · [Codex Evidence Pack](EVIDENCE.md) · [Agent instructions](AGENTS.md)
 
 - [Front-page concept and motion spec](docs/design.md)
 - [Full build, security and release plan](docs/build-plan.md)
