@@ -118,3 +118,11 @@ Build, review, test and documentation. Codex based on GPT-6, exact variant and e
 ## Private dashboard search
 
 Build and test. Codex based on GPT-6, effort and exact variant unavailable. Added in-memory tag and message filters. Search text is excluded from URLs. In a separate Playwright Chrome profile a synthetic finder message reached its inbox. Confirmed case-insensitive matching, an empty result, opening a hidden tag from a message, previewing the filtered PNG, removing a read message from Unread and clearing filters. Measured no horizontal overflow at 375, 639 and 1280 pixels. Local npm run verify passed. Physical print was not tested.
+
+## Local session expiry | Build, review and test
+
+Codex GPT-6. Reasoning effort unavailable. No external review yet.
+
+Review found that a request could retain an owner digest past the cookie check. SQLite now checks the session deadline within each owner operation and finder lookup. A mocked clock in tests/local-label.test.mjs makes the seven-day boundary reproducible without touching real workspaces. Two staggered sessions showed that expiry blocked reads, label changes, inbox changes and finder retries while the second inbox remained available.
+
+Node 26.7.0 locally passed npm run verify (three tests, production build and typecheck) and git diff --check. Hosted authentication and simultaneous lock contention remain unverified.
