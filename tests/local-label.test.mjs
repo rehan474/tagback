@@ -36,6 +36,12 @@ test("local replacement keeps messages, retires old links and rejects stale acti
     assert.deepEqual(store.getFinderTag(token), { category: "Suitcase" });
     assert.equal(store.addMessage(token, nonce, "At reception"), "sent");
     assert.equal(store.addMessage(token, nonce, "At reception"), "sent");
+    assert.equal(store.addMessage(token, nonce, "Changed location"), "conflict");
+    assert.equal(store.addMessage(token, nonce, "  At reception  "), "sent");
+    assert.deepEqual(store.getInbox(owner).map(row => row.body), ["At reception"]);
+    for (const body of [null, 42, {}, "   ", "a".repeat(501)]) {
+      assert.equal(store.addMessage(token, crypto.randomUUID(), body), "invalid");
+    }
     assert.equal(store.getInbox(owner)[0].isRead, 0);
     assert.equal(store.setMessageState("other", tag.id, nonce, "read", true), false);
     assert.equal(store.setMessageState(owner, tag.id, nonce, "read", true), true);
@@ -60,6 +66,25 @@ test("local replacement keeps messages, retires old links and rejects stale acti
     assert.equal(store.replaceTag(owner, tag.id, newTag.digest, 0), true);
     assert.equal(store.getFinderTag(newToken), null);
     assert.deepEqual(store.getInbox(owner).map(message => message.body), ["At reception"]);
+    jar.clear();
+    await store.startOwner();
+    const second = await store.getOwner();
+    assert.ok(second && second !== owner);
+    assert.deepEqual(store.getInbox(second), []);
+    assert.deepEqual(store.getTags(second), []);
+    assert.equal(store.setMessageState(second, tag.id, nonce, "archive", true), false);
+    assert.equal(store.addTag(second, "Daily bag", "Backpack"), true);
+    const limitToken = store.unseal(store.getTags(second)[0].sealed);
+    const first = crypto.randomUUID();
+    assert.equal(store.addMessage(limitToken, first, "a".repeat(500)), "sent");
+    for (let i = 2; i <= 8; i++) {
+      assert.equal(store.addMessage(limitToken, crypto.randomUUID(), "Sample " + i), "sent");
+    }
+    assert.equal(store.addMessage(limitToken, crypto.randomUUID(), "Ninth"), "limited");
+    assert.equal(store.addMessage(limitToken, first, "a".repeat(500)), "sent");
+    assert.equal(store.addMessage(limitToken, first, "Changed"), "conflict");
+    assert.equal(store.getInbox(second).length, 8);
+    assert.equal(store.getInbox(owner).length, 1);
   } finally {
     hooks.deregister();
     delete globalThis.testJar;

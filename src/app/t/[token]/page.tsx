@@ -1,40 +1,34 @@
+import { PageHeader } from "../../page-header";
+import { TiltCard } from "../../tilt-card";
 import { randomUUID } from "node:crypto";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { MessageForm } from "./message-form";
+import { notFound } from "next/navigation";
 import { addMessage, getFinderTag } from "../../../lib/local-workspace";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Found an item? | TagBack", robots: { index: false, follow: false }, referrer: "no-referrer" };
 
-async function send(token: string, nonce: string, form: FormData) {
-  "use server";
-  const body = String(form.get("message") ?? "").trim();
-  const result = addMessage(token, nonce, body);
-  if (result === "unavailable") notFound();
-  redirect(`/t/${token}?status=${result}`);
-}
-
-export default async function FinderPage({ params, searchParams }: { params: Promise<{ token: string }>; searchParams: Promise<{ status?: string }> }) {
+export default async function FinderPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
   const tag = getFinderTag(token);
   if (!tag) notFound();
-  const { status } = await searchParams;
+  const nonce = randomUUID();
+
+  async function send(_previous: unknown, form: FormData) {
+    "use server";
+    const values = form.getAll("message");
+    return addMessage(token, nonce, values.length === 1 ? values[0] : null);
+  }
 
   return (
     <main className="workspace-shell finder">
-      <p className="brand">TagBack</p>
-      <h1>Found this {tag.category === "Other" ? "item" : tag.category.toLowerCase()}?</h1>
-      <p>Leave a message for the owner. This local preview is for sample data only.</p>
-      {status === "sent"
-        ? <div className="receipt" role="status"><strong>Message received</strong><p>Your message is in the owner’s inbox.</p></div>
-        : <form className="workspace-form" action={send.bind(null, token, randomUUID())}>
-            <label htmlFor="message">Your message</label>
-            <textarea id="message" name="message" rows={5} maxLength={500} required />
-            {status === "invalid" && <p role="alert">Enter a message of up to 500 characters.</p>}
-            {status === "limited" && <p role="alert">This tag has reached its message limit. Please try later.</p>}
-            <button className="button primary">Send message</button>
-          </form>}
-      <a className="finder-privacy inline-link" href="/privacy" target="_blank" rel="noreferrer">How your message is stored ↗</a>
+      <PageHeader page="Finder" />
+      <TiltCard className="finder-panel scan-panel">
+        <MessageForm key={token} action={send} item={tag.category === "Other" ? "item" : tag.category.toLowerCase()} />
+      </TiltCard>
+      <a className="finder-privacy" href="/privacy" referrerPolicy="no-referrer"><ShieldCheck size={19} aria-hidden="true" />How your message is stored <ArrowUpRight size={16} aria-hidden="true" /></a>
     </main>
   );
 }

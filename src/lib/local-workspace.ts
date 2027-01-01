@@ -163,8 +163,10 @@ export function getFinderTag(token: string) {
   return row ? { category: row.category as Category } : null;
 }
 
-export function addMessage(token: string, nonce: string, body: string) {
-  if (!localEnabled() || !tokenPattern.test(token) || !/^[a-f0-9-]{36}$/.test(nonce) || !body || body.length > 500) return "invalid";
+export function addMessage(token: string, nonce: string, input: unknown) {
+  if (typeof input !== "string" || input.length > 500) return "invalid";
+  const body = input.trim();
+  if (!localEnabled() || !tokenPattern.test(token) || !/^[a-f0-9-]{36}$/.test(nonce) || !body) return "invalid";
   const database = db();
   const now = Date.now();
   database.exec("BEGIN IMMEDIATE");
@@ -174,7 +176,8 @@ export function addMessage(token: string, nonce: string, body: string) {
       WHERE tags.digest = ? AND active = 1 AND expires > ?
     `).get(digest(token), now);
     if (!tag || typeof tag.id !== "string") return "unavailable";
-    if (database.prepare("SELECT 1 FROM messages WHERE tag_id = ? AND nonce = ?").get(tag.id, nonce)) return "sent";
+    const previous = database.prepare("SELECT body FROM messages WHERE tag_id = ? AND nonce = ?").get(tag.id, nonce);
+    if (previous) return previous.body === body ? "sent" : "conflict";
     const result = database.prepare(`
       INSERT INTO messages (tag_id, nonce, body, created)
       SELECT ?, ?, ?, ?

@@ -1,3 +1,4 @@
+import { PageHeader } from "../page-header";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { authSettings, managedAuthClient } from "../../lib/managed-auth";
@@ -24,8 +25,9 @@ export default async function SignIn({ searchParams }: { searchParams: Promise<{
   const { status } = await searchParams;
   const configured = authSettings() !== null;
   return <main className="workspace-shell finder">
-    <Link href="/">← TagBack</Link>
-    <h1>Owner sign-in</h1>
+    <PageHeader page="Sign in" />
+    <section className="finder-panel scan-panel account-panel">
+    <h1>Owner <span>sign-in</span></h1>
     {configured ? <>
       <p>Request an email link and open it in this same browser.</p>
       {status === "requested" && <p className="receipt" role="status">If the request was accepted, a sign-in link will arrive shortly.</p>}
@@ -40,5 +42,6 @@ export default async function SignIn({ searchParams }: { searchParams: Promise<{
       <p>Managed sign-in is off in this local preview.</p>
       {process.env.TAGBACK_LOCAL_WORKSPACE === "1" && <Link className="button primary" href="/workspace">Open local workspace</Link>}
     </>}
+    </section>
   </main>;
 }

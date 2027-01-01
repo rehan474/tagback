@@ -20,7 +20,7 @@ export function ScrollStory() {
           <div className="story-steps">
             {steps.map(({ title, body }, index) => (
               <details key={title} name="tagback-steps" open={index === 0}>
-                <summary>{title}<Plus size={22} aria-hidden="true" /></summary>
+                <summary><span className="step-index" aria-hidden="true">0{index + 1}</span>{title}<Plus size={22} aria-hidden="true" /></summary>
                 <p>{body}</p>
               </details>
             ))}

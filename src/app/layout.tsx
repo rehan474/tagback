@@ -1,3 +1,4 @@
+import "@fontsource-variable/fredoka";
 import "@fontsource-variable/manrope";
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";

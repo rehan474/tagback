@@ -84,3 +84,33 @@ For each new stage record the session date, displayed model, displayed effort, s
 ## Owner workspace preview
 
 Build, test and review. Reused the tag image and existing owner data for the welcome screen and dashboard shortcuts. Browser inspection at 639 px exposed hard edges in the image. Applied the Ponytail guidance to fix the crop with CSS alone. Checked homepage navigation to My tags and the revised banner. Both tests, build and type checking passed locally. The signed-out welcome view was not inspected. Codex based on GPT-6, exact variant and effort unavailable.
+
+## Scanner and label candidate
+
+Build and test on feature/finder-preview. Codex based on GPT-6, effort and exact variant unavailable. The owner requested a branded QR and advanced scanner. Kept the logo outside the QR, used high correction and added local photo and camera decoding. A generated PNG round-trip test checks the destination and rejection of foreign URLs. All three tests, build and type checking passed. Browser inspection confirmed scanner navigation and controls. Save PNG produced no observable browser download event, so the branded export remains unverified. Camera hardware, printed labels and the full new finder flow still need verification.
+
+## Review and next implementation plan
+
+Reviewed the finder confirmation, local message insert and export flow. The current UI reads success from the URL and the store treats a repeated nonce as success without comparing message text. These are open findings. The [next coding sequence](docs/next-build.md) defines regression checks and the release order. Updated AGENTS.md to apply the same interface and backend standards to future changes. This planning pass makes no runtime changes.
+
+## Delivery confirmation and scanner depth
+
+Build, test and review. Codex based on GPT-6, exact variant and effort unavailable. The user requested 3D scanner and button feedback. The scanner tilts with mouse position and stays flat during camera use. Motion respects reduced-motion preferences.
+
+- Commit fba2722 replaced URL-driven confirmation with a server action result. In a local browser, appending the former success query showed the input form. Sending a synthetic message produced one matching owner inbox entry.
+- Local regression checks cover whitespace, invalid types, matching and conflicting retries, two owner sessions, eight accepted messages and a ninth rejection. All three test suites, production build and type check passed.
+- The initial download event was missing. Added a native preview dialog, full-label decoding against the expected destination and an explicit blob download. The browser saved the PNG and the scanner photo picker reopened the exact original finder URL.
+- Checked the scanner at 375, 639 and 1280 pixels and observed 3D transforms on the card and camera button. Physical camera and printed label tests are still pending.
+
+## Gallery and return demo
+
+The user requested matching card effects, a clearer privacy link and better gallery captions. Shared the scanner tilt component across cards. On desktop the demo finder card tilted independently and the real message form settled flat on focus. At 375 px the backpack card selected the correct prompt, the sample inbox showed the exact selected text, and reset restored the open-tag action. Checked the shield link and privacy page visually. Local tests, build and type checking passed. Codex based on GPT-6, variant and effort unavailable.
+
+## Navigation, label motion and walkthrough
+
+Build, review, test and documentation. Codex based on GPT-6, exact variant and effort unavailable. The owner requested a two-color rounded wordmark, motion across secondary headers, a walkthrough, clearer navigation and animated label cards.
+
+- Browser checks confirmed three active QR previews decoded correctly and the cards remained in normal document flow at 375, 639 and 1280 px. Motion surrounds the stationary code. Tag unread totals reflect inbox data on render or refresh.
+- An original 18-second silent animation illustrates the local return flow using synthetic examples. The illustrative QR opens the project repository. Verified playback and pause after Escape.
+- Checked local sign-in, scanner, workspace, privacy and inactive tag screens at phone width. Verified the two-color header and seven staggered letter animations at 320 px, keyboard focus in the footer and Back navigation from privacy. The signed-in managed account and physical printing remain untested.
+- Local npm run verify passed. Updated the repository instructions with shared design, data, validation and release expectations.
