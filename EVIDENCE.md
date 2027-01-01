@@ -154,3 +154,7 @@ Codex GPT-6, effort unavailable. Playwright used separate owner and finder conte
 ## Inbox nickname feedback | Build and test
 
 Codex GPT-6, effort unavailable. The owner flagged the nickname hover. Removed conflicting underline and background rules. Added a rounded lime target, diagonal arrow and matching focus treatment. Playwright verified lime, no underline, stable width and no horizontal overflow at 375, 639 and 1280 px. Reduced motion suppressed arrow movement and Enter reached the matching card. npm run verify passed all four tests, build and typecheck. The isolated b0d74cf rehearsal also confirmed replacement refreshed the link, the old page lost its message form and history remained available.
+
+## Workspace component refactor | Build, test and document
+
+Codex GPT-6, effort unavailable. The owner requested component-based development. Extracted server actions and focused UI components. A pure inbox summary allows direct tests of order and unread counts across folders. Node 26 passed five tests, production build and typecheck. Playwright verified a synthetic two-browser return, archive and restore, replacement and old link retirement. No horizontal overflow at 375, 639 and 1280 px. Managed sign-in remains disabled and separate from local owner sessions.
