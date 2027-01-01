@@ -138,3 +138,7 @@ Node 26.7.0 passed npm run verify and git diff --check. A simulated clock verifi
 Codex GPT-6, effort unavailable. Preset wording keeps personal details out of printed labels. Photo reads now ignore stale results after page exit. No external review yet.
 
 Node 26.7.0 passed npm run verify and git diff --check. Playwright exercised all three verified PNG previews across 375, 639 and 1280 px with no horizontal overflow. Simulated denied, absent and busy cameras showed distinct guidance. Uploading the final exported PNG after those errors opened the matching synthetic finder page. Physical scans and printing remain unverified.
+
+## Message limits | Review, build and test
+
+Codex GPT-6, effort unavailable. The finder previously received retry advice even when waiting could never free capacity. Separate hourly limits from a full tag. Node 26.7.0 passed npm run verify and git diff --check. An isolated SQLite fixture crossed twelve hourly windows, verified rejection one millisecond early and acceptance at the boundary, then checked capacity, identical retries and conflicts at 100 messages. External review and hosted load testing remain pending.
