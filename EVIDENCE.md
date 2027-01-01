@@ -162,3 +162,7 @@ Codex GPT-6, effort unavailable. The owner requested component-based development
 ## Explicit owner registration | Build and test
 
 Codex GPT-6, effort unavailable. The owner asked about signup and login. The SDK defaults to allowing registration. Split the two intents and inspect actual SDK requests using a simulated transport. Node 26 passed seven tests, production build and typecheck after adding the signup header icon. Playwright exercised both forms at 375, 639 and 1280 px with a local HTTP stub. All three login requests disabled account creation and all three signup requests permitted it. No emails were sent. Provider sessions, delivery and managed dashboard access remain unverified.
+
+## Homepage motion review | Build and test
+
+Codex GPT-6, effort unavailable. Five browser annotations informed a shared arrow component, gallery action, scroll and hover emphasis for both section titles and a distinct play control. Removed the duplicate image arrow. npm run verify passed seven tests, build and typecheck. Chrome screenshots at 639 px covered all five targets. Playwright checked horizontal overflow, Enter to open, Escape to pause and focus restoration at 375, 639 and 1280 px. Reduced motion at 375 px disabled arrow transitions.
