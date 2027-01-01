@@ -1,8 +1,8 @@
 import { Brand } from "./brand";
-import { CircleUserRound, ScanLine, ShieldCheck, Tag, KeyRound, CircleHelp } from "lucide-react";
+import { CircleUserRound, ScanLine, ShieldCheck, Tag, KeyRound, UserPlus, CircleHelp } from "lucide-react";
 import { BackLink } from "./back-link";
 
-const icons = { Privacy: ShieldCheck, Scanner: ScanLine, Finder: Tag, Account: CircleUserRound, "Sign in": KeyRound, Help: CircleHelp };
+const icons = { Privacy: ShieldCheck, Scanner: ScanLine, Finder: Tag, Account: CircleUserRound, "Sign in": KeyRound, "Sign up": UserPlus, Help: CircleHelp };
 
 export function PageHeader({ page }: { page: keyof typeof icons }) {
   const Icon = icons[page];
