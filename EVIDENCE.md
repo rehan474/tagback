@@ -88,3 +88,7 @@ Build, test and review. Reused the tag image and existing owner data for the wel
 ## Scanner and label candidate
 
 Build and test on feature/finder-preview. Codex based on GPT-6, effort and exact variant unavailable. The owner requested a branded QR and advanced scanner. Kept the logo outside the QR, used high correction and added local photo and camera decoding. A generated PNG round-trip test checks the destination and rejection of foreign URLs. All three tests, build and type checking passed. Browser inspection confirmed scanner navigation and controls. Save PNG produced no observable browser download event, so the branded export remains unverified. Camera hardware, printed labels and the full new finder flow still need verification.
+
+## Review and next implementation plan
+
+Reviewed the finder confirmation, local message insert and export flow. The current UI reads success from the URL and the store treats a repeated nonce as success without comparing message text. These are open findings. The [next coding sequence](docs/next-build.md) defines regression checks and the release order. Updated AGENTS.md to apply the same interface and backend standards to future changes. This planning pass makes no runtime changes.
