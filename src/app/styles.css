@@ -435,3 +435,36 @@ h1,h2,h3,.brand { font-family:"Manrope Variable",var(--font-geist-sans),sans-ser
   .brand,.footer .inline-link,.hero-line:first-child,
   :is(.section-heading,.demo-heading) h2,.use-caption h3 { transition-property:color,translate,background-color,box-shadow; transition-duration:.28s; }
 }
+
+@media screen {
+  .owner-banner {
+    background:linear-gradient(90deg,var(--night) 12%,#0c1422eb 37%,transparent 73%),
+      url('/tagback-hero.jpg') 60% 54% / cover;
+    border-radius:26px;
+  }
+  .owner-start { padding-block:clamp(44px,7vw,90px); }
+  .owner-start h1 { line-height:1.04; margin:24px 0; }
+  .owner-start h1 span { color:var(--lime); }
+  .owner-start p:not(.eyebrow),.owner-start small { max-width:36ch; line-height:1.55; }
+  .owner-start form { margin:28px 0 16px; }
+  .owner-stats { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .owner-stats a,.inbox-tabs a { display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border:0; border-radius:99px; font-size:.9rem; font-weight:560; }
+  .owner-stats a { background:#ffffff21; }
+  .owner-stats a:is(:hover,:focus-visible),.inbox-tabs [aria-current],.inbox-tabs a:hover { color:var(--ink); background:var(--lime); }
+  .owner-banner :focus-visible { outline-color:var(--lime); }
+  .owner-nav a:hover { text-decoration:none; }
+  .inbox-tabs { gap:4px; }
+  .workspace-grid .demo-card { box-shadow:0 8px 30px #11182006; }
+}
+@media screen and (max-width:760px) {
+  .owner-banner { background:linear-gradient(0deg,var(--night) 52%,transparent 96%),url('/tagback-hero.jpg') 66% top / cover no-repeat var(--night); padding-top:155px; }
+  .owner-start { padding-top:225px; }
+  .workspace-shell { margin-block:16px; }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .owner-banner { animation:copy-arrival .45s var(--ease); }
+  .owner-stats a,.inbox-tabs a,.owner-start button svg { transition:background-color .22s,color .22s,translate .3s var(--ease); }
+  .owner-start button:hover svg { translate:3px 0; }
+  .inbox-heading button:disabled svg { animation:refresh-turn .8s linear infinite; }
+}
+@keyframes refresh-turn { to { transform:rotate(360deg); } }

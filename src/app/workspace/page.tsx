@@ -2,7 +2,8 @@ import { revalidatePath } from "next/cache";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import QRCode from "qrcode";
-import { ChevronDown } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Inbox, Tags, ChevronDown } from "lucide-react";
 import { addTag, categories, disableTag, replaceTag, getInbox, setMessageState, getOwner, getTags, localEnabled, localOrigin, startOwner, unseal } from "../../lib/local-workspace";
 import { InboxRefresh } from "./inbox-refresh";
 import { PrintButton } from "./print-button";
@@ -48,8 +49,23 @@ export default async function Workspace({ searchParams }: { searchParams: Promis
   if (!localEnabled()) notFound();
   const owner = await getOwner();
   const { error, view } = await searchParams;
+  const navigation = (
+    <nav className="owner-nav">
+      <Link className="brand" href="/"><Image src="/tagback-icon.svg" width={30} height={28} alt="" />TagBack</Link>
+      <Link href="/privacy">Privacy</Link>
+    </nav>
+  );
   if (!owner) {
-    return <main className="workspace-shell"><Link href="/">← TagBack</Link><h1>Local workspace</h1><p>This test inbox belongs to this browser for seven days. QR links use this Mac’s local address. Use sample data.</p><form action={start}><button className="button primary">Start local workspace</button></form></main>;
+    return <main className="workspace-shell">
+      {navigation}
+      <section className="owner-banner owner-start">
+        <p className="eyebrow"><i aria-hidden="true" />Local preview</p>
+        <h1>Give your things<br />a <span>way back.</span></h1>
+        <p>Create a printable QR tag and receive finder messages in your private inbox.</p>
+        <form action={start}><button className="button primary">Start local workspace <ArrowRight size={18} aria-hidden="true" /></button></form>
+        <small>Use sample data. Links work only on this computer. This browser keeps access for seven days.</small>
+      </section>
+    </main>;
   }
 
   const messages = getInbox(owner);
@@ -63,12 +79,15 @@ export default async function Workspace({ searchParams }: { searchParams: Promis
 
   return (
     <main className="workspace-shell">
-      <nav className="owner-nav"><Link href="/">← TagBack</Link><Link href="/privacy">Privacy</Link></nav>
+      {navigation}
       <header className="owner-banner">
         <p className="eyebrow"><i aria-hidden="true" />Local workspace</p>
         <h1>My tags</h1>
-        <p>{tags.filter(tag => tag.active).length} active · {unread.length} unread</p>
-        <small>Use sample data. QR links work on this Mac only.</small>
+        <div className="owner-stats">
+          <a href={tags.length ? "#labels" : "#nickname"}><Tags size={16} aria-hidden="true" />{tags.filter(tag => tag.active).length} active</a>
+          <Link href="/workspace#inbox"><Inbox size={16} aria-hidden="true" />{unread.length} unread</Link>
+        </div>
+        <small>Use sample data. QR links work on this computer only.</small>
       </header>
       {error === "stale" && <p role="alert">This tag changed in another tab. Check its current label before trying again.</p>}
       <div className="workspace-grid">
@@ -114,7 +133,7 @@ export default async function Workspace({ searchParams }: { searchParams: Promis
           </div>
         </section>
       </div>
-      {tags.length > 0 && <h2 className="workspace-title">Your tags</h2>}
+      {tags.length > 0 && <h2 id="labels" className="workspace-title">Your tags</h2>}
       <div className="workspace-grid">
         {tags.map((tag) => <article className="demo-card tag-card" id={`tag-${tag.id}`} key={tag.id}>
           <h3>{tag.nickname}</h3>
