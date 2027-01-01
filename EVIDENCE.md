@@ -146,3 +146,11 @@ Codex GPT-6, effort unavailable. The finder previously received retry advice eve
 ## Submission rules | Document and automate
 
 Codex GPT-6, reasoning effort unavailable. The participant requested repository rules aligned with the judging checklist. Added feature acceptance criteria to AGENTS.md and a reproducible archive rehearsal to JUDGING.md. The existing CI test command discovers tests/submission.test.mjs, which checks the required local documents, evidence sections and walkthrough paths. Node 26 passed npm run verify (four tests, build and typecheck) and git diff --check. File checks cannot confirm public visibility, hosted CI, independent review or organizer acceptance.
+
+## Clean release rehearsal | Browser regression
+
+Codex GPT-6, effort unavailable. Playwright used separate owner and finder contexts against a fresh extraction of 35c28cb. Private nickname checks, delivery, archiving and restoration passed. The dashboard kept showing the retired label after replacement until reload. Reload confirmed the write succeeded. Revalidate the workspace after successful label changes. Require the link to change without manual reload before accepting the release. See the follow-up PR for the final rehearsal result.
+
+## Inbox nickname feedback | Build and test
+
+Codex GPT-6, effort unavailable. The owner flagged the nickname hover. Removed conflicting underline and background rules. Added a rounded lime target, diagonal arrow and matching focus treatment. Playwright verified lime, no underline, stable width and no horizontal overflow at 375, 639 and 1280 px. Reduced motion suppressed arrow movement and Enter reached the matching card. npm run verify passed all four tests, build and typecheck. The isolated b0d74cf rehearsal also confirmed replacement refreshed the link, the old page lost its message form and history remained available.
