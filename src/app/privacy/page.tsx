@@ -5,7 +5,7 @@ import { Inbox, Camera, Clock, ShieldCheck, ArrowRight } from "lucide-react";
 const sections = [
   [Inbox, "Who sees my message?", "Anyone with an active finder link can see the item category and send a message. The owner sees everything you type. Use sample details and leave out personal contact information."],
   [Camera, "What happens to my photo?", "The scanner reads images on this device. It opens the matching local finder page without uploading the photo. Stop the camera or leave the page to end the scan."],
-  [Clock, "How long is it stored?", "This computer stores nicknames, tags, messages, timestamps and inbox status in SQLite. This browser profile has access for seven days. Expired workspaces are removed when a new workspace starts."],
+  [Clock, "How long is it stored?", "This computer stores nicknames, tags, messages, timestamps and inbox status in SQLite. Access lasts seven days from creation or your latest renewal. Renew before expiry in My tags to keep your labels and messages. Expired workspaces are removed when a new workspace starts."],
   [ShieldCheck, "How can I stop messages?", "Disable a tag or replace its label to retire old copies. Archiving keeps messages available. Clearing cookies ends your access but leaves records until cleanup."],
 ] as const;
 
