@@ -2,10 +2,10 @@
 
 import { useActionState, useState } from "react";
 import { CheckCircle2, Send } from "lucide-react";
-import type { addMessage } from "../../../lib/local-workspace";
+import type { DeliveryResult as Result } from "../../../lib/finder";
 
-type Result = ReturnType<typeof addMessage>;
 const errors = {
+  unconfirmed: "Delivery couldn’t be confirmed. Retry the same message here to avoid sending a duplicate.",
   invalid: "Enter a message of up to 500 characters.",
   limited: "Too many messages recently. Try again in an hour.",
   full: "This inbox is full. Your message wasn’t sent. If possible, leave the item with lost and found.",
@@ -38,7 +38,7 @@ export function MessageForm({ item, action }: {
         placeholder="I left it at the front desk." aria-describedby="message-limit" />
       <small id="message-limit">{500 - draft.length} characters remaining</small>
       {status && <p role="alert">{errors[status]}</p>}
-      <button className="button primary" disabled={pending || status === "unavailable" || status === "conflict"}>
+      <button className="button primary" disabled={pending || status === "unavailable" || status === "conflict" || status === "full"}>
         {pending ? "Sending…" : "Send message"} <Send size={17} aria-hidden="true" />
       </button>
     </form>

@@ -33,3 +33,11 @@ Run node --test tests/ownership.test.mjs to exercise both SQL files in memory. T
 For a disposable development database, apply db/tag-capacity.sql once after db/ownership-schema.sql. It assigns each existing tag a slot and enforces 20 slots per owner including disabled labels. A deployment exceeding that cap rolls back the transaction. Inspect oversized accounts before retrying and preserve all records. Concurrent inserts selecting the same slot can conflict. Retry only a confirmed tagback_owner_slot_unique conflict. To revert a successful migration in development, drop the tagback_assign_slot trigger on public.tagback_tags, then the public.tagback_assign_slot() function and owner_slot column in a transaction.
 
 The managed tag preparation helper is exercised with a temporary key in tests. No persistent managed key or managed label issuance is configured. Wire verified owner identity, key custody and finder delivery before enabling printing.
+
+## Managed finder preview
+
+For isolated development apply db/finder.sql after db/ownership-schema.sql. Keep tagback_private outside exposed API schemas. The public invoker functions delegate narrow operations to private functions with fixed search paths. The anonymous role gets no table grants. Applying the SQL enables the two RPCs independently of the UI flag. Treat digests as sensitive and exclude request bodies from logs.
+
+Set TAGBACK_LOCAL_WORKSPACE=0 and TAGBACK_MANAGED_FINDER=1 with the managed settings to route finder requests through the publishable key. SQLite always takes precedence when enabled. A transaction locks the active tag before checking retries and capacity. Only an acknowledged write or matching retry displays success. The managed preview has no automatic retention schedule.
+
+Before hosted use verify provider permissions, apply request throttling outside the database, review retention, test concurrent submissions and connect owner creation and revocation. To roll back the disposable setup, disable the route, drop public.tagback_find(text) and public.tagback_deliver(text,uuid,text), then remove the two private functions and empty tagback_private schema. Preserve the tables.
