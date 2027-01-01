@@ -28,6 +28,11 @@ test("local replacement keeps messages, retires old links and rejects stale acti
     process.chdir(temporary);
     process.env.TAGBACK_LOCAL_WORKSPACE = "1";
     const store = await import("../src/lib/local-workspace.ts");
+    const previousVercel = process.env.VERCEL;
+    process.env.VERCEL = "1";
+    assert.equal(store.localEnabled(), false);
+    if (previousVercel === undefined) delete process.env.VERCEL;
+    else process.env.VERCEL = previousVercel;
     await store.startOwner();
     const owner = await store.getOwner();
     assert.ok(owner);

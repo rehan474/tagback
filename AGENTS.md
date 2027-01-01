@@ -17,6 +17,7 @@ Use the weighted criteria in [the judging guide](JUDGING.md) for every milestone
 ## Architecture and local setup
 
 - The app uses Next.js App Router, React and TypeScript. Check the installed Next.js guides under `node_modules/next/dist/docs` before changing framework behavior. Treat planning documents as proposals where they differ from shipped routes.
+- Before committing, verify both Git author and committer match the owner’s configured rehan474 GitHub identity. Never commit as Codex. Record AI assistance in EVIDENCE.md.
 - Work from the repository root. Use Node 26, the npm lockfile and `npm ci` for clean checkouts. For development run `TAGBACK_LOCAL_WORKSPACE=1 npm run dev -- --hostname 127.0.0.1 --port 3017`. For production-like local verification use the commands in [JUDGING.md](JUDGING.md). Never expose the local workspace on the network.
 - Keep browser interactions in small client components. Keep server actions, cookie reads, database operations and signing material server-side. Treat all browser-supplied values, including bound action arguments, as untrusted.
 - Check `src/app` for route behavior, `src/lib` for shared domain logic, `db` for managed database policy candidates and `tests` for regression coverage. Preserve the separation between the isolated demo, local SQLite and optional managed authentication.
@@ -53,7 +54,7 @@ Use the weighted criteria in [the judging guide](JUDGING.md) for every milestone
 - Validate input types, allowed categories, trimmed lengths and request bounds on the server. Render plain text, parameterize SQL and validate redirect destinations. Use maintained authentication and QR libraries. Keep secrets and local databases out of Git.
 - A success screen must represent a confirmed server write or identical retry. Keep writes atomic, reject stale changes and preserve inbox history on rotation. Cover duplicate submissions, conflicting retries, disabled links and rate limits with regression tests.
 - Keep logs and evidence free of QR tokens, session data, personal messages and credentials. Use temporary databases and synthetic fixtures. Test retention, migration and rollback on isolated data before production changes.
-- Keep production local until the owner explicitly authorizes deployment. Do not provision paid services or change hosted data without approval.
+- The owner approved the [Vercel demo](https://tagback-rehan474.vercel.app). Keep SQLite and managed data off the public demo. Do not provision paid services or change hosted data without approval.
 
 ## Delivery and competition checklist
 
@@ -86,7 +87,7 @@ These are TagBack engineering checks. The submission deliverables and judging we
 
 ## Evidence and release procedure
 
-1. Start each milestone with the user problem and a testable outcome. Work through implementation, regression checks, review and documentation in order. Continue independent work without routine approval pauses. Keep production local.
+1. Start each milestone with the user problem and a testable outcome. Work through implementation, regression checks, review and documentation in order. Continue independent work without routine approval pauses. Keep real data local.
 2. For each material decision record the lifecycle stage, Codex task, tool choice, observed model and effort settings, result and remaining uncertainty. Link the relevant test or commit. Record unavailable settings explicitly. Separate reviewer feedback from self-review.
 3. Run the automated checks in the judging guide. The submission test checks local files and evidence headings only. Verify repository visibility, public commit history and hosted checks independently for the candidate SHA.
 4. Follow the release rehearsal in JUDGING.md. Use the same SHA for the public source link and ZIP. Exclude local data and configuration secrets. Rebuild the archive after any source or evidence change.

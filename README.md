@@ -1,5 +1,9 @@
 # TagBack
 
+[Live TagBack demo](https://tagback-rehan474.vercel.app/#demo) · [Privacy](https://tagback-rehan474.vercel.app/privacy)
+
+The public demo uses sample messages in your browser. Use the local release for real SQLite writes and printable tags.
+
 Printable QR return tags for belongings. Finders can send a private message to the owner without seeing the owner's contact details.
 
 Solo Build with Codex entry. **[Start the local judging walkthrough](JUDGING.md)** · [Codex Evidence Pack](EVIDENCE.md) · [Agent instructions](AGENTS.md)
@@ -12,7 +16,7 @@ Solo Build with Codex entry. **[Start the local judging walkthrough](JUDGING.md)
 
 ## Run the homepage preview
 
-Use Node.js 22 or newer, then run:
+Use Node.js 26, then run:
 
 ```sh
 npm ci

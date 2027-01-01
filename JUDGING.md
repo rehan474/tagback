@@ -1,5 +1,9 @@
 # TagBack | Judge walkthrough
 
+[Live TagBack demo](https://tagback-rehan474.vercel.app/#demo) · [Privacy](https://tagback-rehan474.vercel.app/privacy)
+
+The public demo uses sample messages in your browser. Use the local release for real SQLite writes and printable tags.
+
 A finder at baggage claim needs a way to report a bag without learning the owner's phone number. The owner also needs a way to retire a copied tag without losing earlier messages. This is a design scenario. Real-world recovery rates have not been measured.
 
 ## Run the candidate
