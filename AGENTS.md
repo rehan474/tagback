@@ -91,3 +91,7 @@ These are TagBack engineering checks. The submission deliverables and judging we
 3. Run the automated checks in the judging guide. The submission test checks local files and evidence headings only. Verify repository visibility, public commit history and hosted checks independently for the candidate SHA.
 4. Follow the release rehearsal in JUDGING.md. Use the same SHA for the public source link and ZIP. Exclude local data and configuration secrets. Rebuild the archive after any source or evidence change.
 5. Hand off the public repository and revision, evidence pack and verified runnable archive or approved live URL. Identify pending reviews and hardware checks. Only mark submission complete after the organizer confirms receipt.
+
+## Component ownership
+
+Follow [the component map](docs/components.md). Keep route composition, server actions, pure calculations and browser interactions separate. Preserve the local and managed authentication boundaries when adding account features.
