@@ -1,6 +1,6 @@
+import { PageHeader } from "../../page-header";
 import { TiltCard } from "../../tilt-card";
 import { randomUUID } from "node:crypto";
-import Image from "next/image";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import { MessageForm } from "./message-form";
@@ -24,14 +24,11 @@ export default async function FinderPage({ params }: { params: Promise<{ token: 
 
   return (
     <main className="workspace-shell finder">
-      <header className="finder-head">
-        <div className="brand"><Image src="/tagback-icon.svg" width={30} height={28} alt="" />TagBack</div>
-        <span className="eyebrow">Local preview</span>
-      </header>
+      <PageHeader page="Finder" />
       <TiltCard className="finder-panel scan-panel">
         <MessageForm key={token} action={send} item={tag.category === "Other" ? "item" : tag.category.toLowerCase()} />
       </TiltCard>
-      <a className="finder-privacy" href="/privacy" target="_blank" rel="noreferrer"><ShieldCheck size={19} aria-hidden="true" />How your message is stored <ArrowUpRight size={16} aria-hidden="true" /></a>
+      <a className="finder-privacy" href="/privacy" referrerPolicy="no-referrer"><ShieldCheck size={19} aria-hidden="true" />How your message is stored <ArrowUpRight size={16} aria-hidden="true" /></a>
     </main>
   );
 }

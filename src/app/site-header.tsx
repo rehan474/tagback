@@ -1,7 +1,7 @@
 "use client";
 
+import { Brand } from "./brand";
 import { ArrowUpRight, BriefcaseBusiness, ChevronDown, Menu, Play, ScanLine, X } from "lucide-react";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const destinations = [
@@ -36,10 +36,7 @@ export function SiteHeader({ local }: { local: boolean }) {
 
   return (
     <header className="masthead shell">
-      <a className="brand" href="#top" aria-label="TagBack home">
-        <Image src="/tagback-icon.svg" alt="" width={38} height={36} />
-        TagBack
-      </a>
+      <Brand home />
       <nav className="masthead-nav" aria-label="Main navigation">
         <div className="nav-disclosure" ref={disclosure}>
           <button type="button" ref={trigger} className="nav-trigger" aria-expanded={open} aria-controls="explore-panel" onClick={() => setOpen(!open)}>

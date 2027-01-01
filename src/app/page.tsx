@@ -1,5 +1,6 @@
+import { Brand } from "./brand";
 import Image from "next/image";
-import { ArrowDown, ArrowUp } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { UseCases } from "./use-cases";
 import { ProjectLinks } from "./project-links";
 import returnTag from "../../public/tagback-hero.jpg";
@@ -39,11 +40,13 @@ export default function Home() {
 
       <footer className="footer-stage">
         <div className="footer shell">
-          <a className="brand" href="#top"><Image src="/tagback-icon.svg" alt="" width={30} height={28} />TagBack</a>
+          <Brand home />
           <ProjectLinks />
           <p>Built by Rehan for GeeksforGeeks Build with Codex.</p>
-          <a className="inline-link" href="https://github.com/rehan474/tagback">Source code</a>
-          <a className="inline-link" href="/privacy">Privacy</a>
+          <nav className="footer-nav" aria-label="Project information">
+            <a href="https://github.com/rehan474/tagback">Source code <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <a href="/privacy">Privacy <ShieldCheck size={16} aria-hidden="true" /></a>
+          </nav>
           <a className="back-top icon-button" href="#top" aria-label="Back to top"><ArrowUp size={19} aria-hidden="true" /></a>
         </div>
       </footer>

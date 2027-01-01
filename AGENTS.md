@@ -1,4 +1,8 @@
-# Working on TagBack
+# TagBack engineering guide
+
+Applies to this repository, including the app, assets, database, tests, automation and public evidence. These are project conventions. Record any approved change to a convention alongside the implementation.
+
+## Before editing
 
 Read docs/design.md and docs/build-plan.md before implementing a feature. Preserve the owner and finder trust boundaries. Authorize every owner operation on the server. Verify database policies independently and keep public responses limited to explicit public fields.
 
@@ -10,14 +14,30 @@ Record Codex use and actual verification in EVIDENCE.md. Mark work incomplete un
 
 Use the weighted criteria in [the judging guide](JUDGING.md) for every milestone. Update EVIDENCE.md with stage, actual model and effort if visible, why the tool fit, the observed result, reviewer feedback and a commit or test. Distinguish planned checks from verified outcomes. Never infer past settings. Preserve both planning and implementation history. Verify the runnable archive and public revision before submission.
 
+## Architecture and local setup
+
+- The app uses Next.js App Router, React and TypeScript. Check the installed Next.js guides under `node_modules/next/dist/docs` before changing framework behavior. Treat planning documents as proposals where they differ from shipped routes.
+- Work from the repository root. Use Node 26, the npm lockfile and `npm ci` for clean checkouts. For development run `TAGBACK_LOCAL_WORKSPACE=1 npm run dev -- --hostname 127.0.0.1 --port 3017`. For production-like local verification use the commands in [JUDGING.md](JUDGING.md). Never expose the local workspace on the network.
+- Keep browser interactions in small client components. Keep server actions, cookie reads, database operations and signing material server-side. Treat all browser-supplied values, including bound action arguments, as untrusted.
+- Check `src/app` for route behavior, `src/lib` for shared domain logic, `db` for managed database policy candidates and `tests` for regression coverage. Preserve the separation between the isolated demo, local SQLite and optional managed authentication.
+- Review the diff, affected callers, test fixtures and migration impact before editing. Preserve unrelated user changes. Avoid broad rewrites, generated-file edits and unrelated dependency upgrades.
+
 ## Product and design rules for every change
 
 - Keep TagBack focused on returning lost belongings privately. Show the tag and the return flow first. Luggage is one example. Keep the interface in English.
-- Apply the [design guide](docs/design.md) and these rules to every new page, component, dialog, error, empty state and printable asset. Current choices override older mockups. Use the approved return-tag mark, Manrope display type, Geist body text and Geist Mono for short labels.
+- Apply the [design guide](docs/design.md) and these rules to every new page, component, dialog, error, empty state and printable asset. Current choices override older mockups. Use the approved return-tag mark, Fredoka for the interactive wordmark, Manrope display type, Geist body text and Geist Mono for short labels.
 - Reuse the CSS variables and shared buttons, fields, cards and navigation in src/app/styles.css. Use ink on porcelain, lime on dark surfaces and ink on lime. Keep cobalt for product imagery and intentional focus indicators. No blue hover text or decorative underlines. Keep links identifiable with icons or clear controls.
 - Give interactive elements visible hover, keyboard focus, pressed, pending and disabled states where applicable. Use brief motion to clarify changes. Respect reduced motion, avoid layout shifts and never rely on hover or color alone.
 - Check phone, tablet and desktop widths, including 375, 639 and 1280 px. Check long names, wrapping, contrast, touch targets, keyboard order and zoom. Keep the local preview accessible and verify the changed flow in a browser.
 - Keep the homepage demo synthetic and separate from real inbox writes. Label local-only screens accurately. Never imply cross-device delivery from loopback.
+
+## Navigation, motion and demo media
+
+- Every new secondary screen needs an obvious Back route. Reuse BackLink, prefer same-origin history and provide a safe home fallback for direct entry. Never place finder tokens or arbitrary return URLs in query strings. Dialogs must support Escape, visible close controls and return focus to the trigger.
+- Use Brand for the logo link. Set Tag in paper on dark backgrounds and ink on light ones. Keep Back lime with an ink capsule on light surfaces. Keep its bubble animation brief, on hover or focus only, and keep printed wordmarks motionless. Reuse TiltCard for decorative depth. Keep QR data, camera feeds, focused forms, text entry and print layouts stable. Active tag cards scroll in normal flow. Animate only the surrounding frame. Never suggest a scan or delivery occurred without a real event.
+- Footer links need distinct padded targets, visible focus, stable spacing and matching hover colors. Preserve the separate profile, project, privacy and back-to-top actions. Test narrow widths and long labels.
+- Keep a user-initiated demo video reachable from the homepage demo and workspace. Maintain playback controls, a poster, a text alternative and pause on dismissal. Update the walkthrough when the return flow changes. Use original or authorized assets and synthetic examples. Never embed active personal QR codes in public media.
+- After UI work provide working local preview links. Test on a running build and report what was actually observed.
 
 ## Scanner and print
 
@@ -42,3 +62,13 @@ Use the weighted criteria in [the judging guide](JUDGING.md) for every milestone
 - Use Node 26 and npm ci for clean installs. Run npm run verify and git diff --check before handoff. Report the actual checks run and any unverified cases. Distinguish local results from hosted CI.
 - Track Understand, Plan, Build, Test, Review, Document, Ship and Automate in EVIDENCE.md. Use the supplied weights for lifecycle (30), Codex use (25), model and effort discipline (20), engineering craft (15) and originality (10). Record verifiable model details only.
 - Maintain a public repository with commit history and AGENTS.md, a Codex Evidence Pack and either a runnable release or an approved live URL. Check the release from a clean checkout against JUDGING.md. Do not claim completion based on a mockup or an older ZIP.
+
+
+## Review and release responsibilities
+
+- Before opening a PR, describe the problem, relevant constraints, implementation, evidence, known gaps and rollback path. Check the staged file list for accidental local data, personal details, export artifacts and secrets. Reference the correct base branch and dependent reviews.
+- Use least privilege for CI and hosted integrations. Review workflow changes and lockfile diffs. Separate local, preview and production configuration. Publish only authorized changes and never rewrite shared branch history.
+- For security-sensitive changes, review the whole flow from UI through server authorization to storage. Track findings by severity and location. Resolve or explicitly block release on high-impact privacy, access, token, abuse or data-loss findings.
+- For migrations, preserve existing records, test upgrades with synthetic data and document recovery. Validate hosted sign-in, allowed redirects, origin settings, rate limits and retention before enabling production.
+- Record exact commands, environment, observed outcomes and outstanding checks in the PR or evidence log. Report limitations such as missing hardware separately. Never claim hosted CI, physical scans, review approval, deployment or competition submission without confirmation.
+- Keep [README.md](README.md), [JUDGING.md](JUDGING.md), [EVIDENCE.md](EVIDENCE.md) and [the coding plan](docs/next-build.md) consistent with the current revision. Review the organizer’s latest requirements before final submission. Avoid publishing private workshop links, credentials or session transcripts.

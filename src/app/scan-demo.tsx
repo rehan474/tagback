@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpRight, Check, ChevronDown, RotateCcw, Inbox, ScanLine, Send, LockKeyhole, ArrowRight } from "lucide-react";
+import { DemoVideo } from "./demo-video";
 import { TiltCard } from "./tilt-card";
 import { useState } from "react";
 
@@ -33,7 +34,7 @@ export function ScanDemo({ item }: { item: "suitcase" | "backpack" }) {
       <div className="demo-inner shell">
         <div className="demo-heading editorial-reveal">
           <h2 id="demo-title">Try a <span className="copy-accent">tag return.</span></h2>
-          <p>Play both sides of a return. This demo stays in your browser.</p>
+          <div><p>Play both sides of a return. This demo stays in your browser.</p><DemoVideo /></div>
         </div>
         <div className="demo-grid editorial-reveal" data-sent={Boolean(received)}>
           <TiltCard as="article" className="demo-card finder-sample">

@@ -1,5 +1,5 @@
+import { PageHeader } from "../page-header";
 import Link from "next/link";
-import Image from "next/image";
 import { Inbox, Camera, Clock, ShieldCheck, ArrowRight } from "lucide-react";
 
 const sections = [
@@ -11,7 +11,7 @@ const sections = [
 
 export default function Privacy() {
   return <main className="workspace-shell finder privacy">
-    <header className="finder-head"><Link className="brand" href="/"><Image src="/tagback-icon.svg" width={30} height={28} alt="" />TagBack</Link><span className="eyebrow">Local preview</span></header>
+    <PageHeader page="Privacy" />
     <section className="finder-panel scan-panel">
       <h1>Your messages.<span>Your privacy.</span></h1>
       <p>The homepage demo uses sample messages that disappear when you reload. A local QR tag sends messages to the owner’s inbox.</p>

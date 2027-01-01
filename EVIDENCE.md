@@ -105,3 +105,12 @@ Build, test and review. Codex based on GPT-6, exact variant and effort unavailab
 ## Gallery and return demo
 
 The user requested matching card effects, a clearer privacy link and better gallery captions. Shared the scanner tilt component across cards. On desktop the demo finder card tilted independently and the real message form settled flat on focus. At 375 px the backpack card selected the correct prompt, the sample inbox showed the exact selected text, and reset restored the open-tag action. Checked the shield link and privacy page visually. Local tests, build and type checking passed. Codex based on GPT-6, variant and effort unavailable.
+
+## Navigation, label motion and walkthrough
+
+Build, review, test and documentation. Codex based on GPT-6, exact variant and effort unavailable. The owner requested a two-color rounded wordmark, motion across secondary headers, a walkthrough, clearer navigation and animated label cards.
+
+- Browser checks confirmed three active QR previews decoded correctly and the cards remained in normal document flow at 375, 639 and 1280 px. Motion surrounds the stationary code. Tag unread totals reflect inbox data on render or refresh.
+- An original 18-second silent animation illustrates the local return flow using synthetic examples. The illustrative QR opens the project repository. Verified playback and pause after Escape.
+- Checked local sign-in, scanner, workspace, privacy and inactive tag screens at phone width. Verified the two-color header and seven staggered letter animations at 320 px, keyboard focus in the footer and Back navigation from privacy. The signed-in managed account and physical printing remain untested.
+- Local npm run verify passed. Updated the repository instructions with shared design, data, validation and release expectations.
