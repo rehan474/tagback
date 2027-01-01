@@ -72,3 +72,22 @@ Use the weighted criteria in [the judging guide](JUDGING.md) for every milestone
 - For migrations, preserve existing records, test upgrades with synthetic data and document recovery. Validate hosted sign-in, allowed redirects, origin settings, rate limits and retention before enabling production.
 - Record exact commands, environment, observed outcomes and outstanding checks in the PR or evidence log. Report limitations such as missing hardware separately. Never claim hosted CI, physical scans, review approval, deployment or competition submission without confirmation.
 - Keep [README.md](README.md), [JUDGING.md](JUDGING.md), [EVIDENCE.md](EVIDENCE.md) and [the coding plan](docs/next-build.md) consistent with the current revision. Review the organizer’s latest requirements before final submission. Avoid publishing private workshop links, credentials or session transcripts.
+
+## Local return flow acceptance criteria
+
+These are TagBack engineering checks. The submission deliverables and judging weights above come from the participant’s checklist.
+
+| Change | Required regression checks |
+|---|---|
+| Session or owner query | Check expiry inside the database operation. Use two synthetic browser profiles with different deadlines. Verify access immediately before expiry and rejection at expiry. Renewal requires the current valid cookie and resets access to seven days from renewal. Preserve labels and messages. Expiry blocks access immediately. Cleanup happens when a new workspace starts. |
+| Finder or inbox | Keep nicknames and message history private. Verify matching retries, conflicting retries, archive and restore. Check the ninth message within one hour, the exact hour boundary and the 100-message capacity per tag. Explain when waiting can help. |
+| Label or export | Keep wording limited to approved presets. Match the card, PNG and printed wording. Decode the complete export against the selected tag. Verify only one label prints and a replacement retires the previous URL without losing messages. |
+| Camera or photo | Exercise denied, missing and busy devices. Test switching cameras, stopping during a pending request and leaving during photo decoding. An abandoned scan must never navigate. Confirm the photo fallback accepts only the exact local finder path. |
+
+## Evidence and release procedure
+
+1. Start each milestone with the user problem and a testable outcome. Work through implementation, regression checks, review and documentation in order. Continue independent work without routine approval pauses. Keep production local.
+2. For each material decision record the lifecycle stage, Codex task, tool choice, observed model and effort settings, result and remaining uncertainty. Link the relevant test or commit. Record unavailable settings explicitly. Separate reviewer feedback from self-review.
+3. Run the automated checks in the judging guide. The submission test checks local files and evidence headings only. Verify repository visibility, public commit history and hosted checks independently for the candidate SHA.
+4. Follow the release rehearsal in JUDGING.md. Use the same SHA for the public source link and ZIP. Exclude local data and configuration secrets. Rebuild the archive after any source or evidence change.
+5. Hand off the public repository and revision, evidence pack and verified runnable archive or approved live URL. Identify pending reviews and hardware checks. Only mark submission complete after the organizer confirms receipt.

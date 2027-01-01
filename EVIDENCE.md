@@ -142,3 +142,7 @@ Node 26.7.0 passed npm run verify and git diff --check. Playwright exercised all
 ## Message limits | Review, build and test
 
 Codex GPT-6, effort unavailable. The finder previously received retry advice even when waiting could never free capacity. Separate hourly limits from a full tag. Node 26.7.0 passed npm run verify and git diff --check. An isolated SQLite fixture crossed twelve hourly windows, verified rejection one millisecond early and acceptance at the boundary, then checked capacity, identical retries and conflicts at 100 messages. External review and hosted load testing remain pending.
+
+## Submission rules | Document and automate
+
+Codex GPT-6, reasoning effort unavailable. The participant requested repository rules aligned with the judging checklist. Added feature acceptance criteria to AGENTS.md and a reproducible archive rehearsal to JUDGING.md. The existing CI test command discovers tests/submission.test.mjs, which checks the required local documents, evidence sections and walkthrough paths. Node 26 passed npm run verify (four tests, build and typecheck) and git diff --check. File checks cannot confirm public visibility, hosted CI, independent review or organizer acceptance.

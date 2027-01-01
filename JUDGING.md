@@ -35,3 +35,24 @@ The local SQLite workspace is for a single machine. A separate phone cannot reac
 ## Before submission
 
 Verify the public GitHub revision contains the implementation, history, AGENTS.md and evidence. Attach the evidence and runnable archive. Record a clean-machine run and hosted CI result. Keep physical scanning, managed authentication and production deployment claims separate from local results.
+
+## Release rehearsal for maintainers
+
+From a clean repository root on macOS or Linux, run the following commands in a shell with Node 26, Git and unzip. The ZIP contains committed files only. Keep the public repository link alongside it for commit history.
+
+```sh
+(
+  set -eu
+  test -z "$(git status --porcelain)"
+  revision=$(git rev-parse HEAD)
+  release=$(mktemp -d)
+  echo "$release/tagback-$revision.zip"
+  git archive --prefix=tagback/ --format=zip -o "$release/tagback-$revision.zip" "$revision"
+  unzip -q "$release/tagback-$revision.zip" -d "$release"
+  cd "$release/tagback"
+  npm ci
+  npm run verify
+)
+```
+
+Run the walkthrough above from the extracted folder. Check the exported PNG for each wording option. Try the scanner photo fallback with the exported label. Record the revision, environment and actual results in the PR. Distinguish a clean directory on the development computer from a separate machine.
