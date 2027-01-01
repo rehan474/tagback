@@ -178,3 +178,7 @@ Codex GPT-6, effort unavailable. Owner requested clearer hover feedback. Screens
 ## Managed callback lifecycle | Review, build and test
 
 Codex GPT-6, effort unavailable. GitHub reported successful Verify TagBack runs for PRs 10 through 14. Review found the callback previously selected the first of multiple code parameters. Reject ambiguous inputs and require a returned session. Node 26 passed npm run verify (eight tests, build and typecheck) and git diff --check. The new regression uses the installed Supabase SDK and real route with simulated HTTP and cookies. It checks failed and successful exchange, fixed redirects, no-store, browser isolation and local logout. Live provider behavior, email delivery and managed workspace access remain outstanding.
+
+## Full heading interaction | Review and test
+
+Codex GPT-6, effort unavailable. The owner flagged the first word of the demo title. Removed the marker on the two affected light sections. A short word sequence now responds to hover anywhere in each heading. Playwright verified first-word hover, stable heading height and horizontal fit at 320, 375, 639 and 1280 px. Reduced motion at 375 px preserved color without movement. Reviewed screenshots at 639 px. Eight tests, production build and typecheck passed. GitHub also reported success on PR 15.

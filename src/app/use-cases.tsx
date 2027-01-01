@@ -19,7 +19,7 @@ export function UseCases({ children }: { children: ReactNode }) {
     <>
     <section className="use-cases shell" id="use-cases" aria-labelledby="use-cases-title">
       <div className="section-heading editorial-reveal">
-        <h2 className="motion-title" id="use-cases-title">Tag what<br /><span className="copy-accent">you carry.</span></h2>
+        <h2 className="motion-title" id="use-cases-title"><span>Tag</span> <span>what</span><br /><span>you</span> <span>carry.</span></h2>
         <p>Choose an item to try a return. See what the finder sees and what stays private.</p>
       </div>
       <div className="use-grid">

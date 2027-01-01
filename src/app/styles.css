@@ -845,37 +845,27 @@ h1,h2,h3,.brand { font-family:"Manrope Variable",var(--font-geist-sans),sans-ser
 }
 .use-caption .action-arrow { background:var(--night); }
 .use-card a:is(:hover,:focus-visible) .use-caption > span { background:var(--lime); border-color:var(--lime); }
-.motion-title .copy-accent {
-  display:inline-block; position:relative; isolation:isolate; color:var(--ink);
+/* Keep the heading hit area fixed as the words move. */
+.motion-title > span { display:inline-block; }
+.section-heading .motion-title,.demo-heading .motion-title {
+  line-height:1.12; letter-spacing:-.04em; word-spacing:.035em; text-wrap:balance;
 }
-.demo-heading .motion-title {
-  font-size:clamp(2rem,10vw,2.65rem); letter-spacing:-.045em;
-  word-spacing:.035em; text-wrap:balance; padding-bottom:.15em;
-}
+.demo-heading .motion-title { font-size:clamp(2rem,10vw,2.65rem); }
 @media (min-width:761px) {
   .demo-heading .motion-title { font-size:clamp(2.65rem,5.8vw,5.75rem); }
 }
-.motion-title .copy-accent::before {
-  content:""; position:absolute; top:100%; left:1%; width:96%; height:.14em;
-  border-top:.085em solid var(--lime); border-radius:50%; pointer-events:none;
-  transform:rotate(-1deg) scaleX(.9); transform-origin:left center;
-}
-#use-cases-title .copy-accent::before { top:121%; }
-#use-cases-title { padding-bottom:.27em; }
 @media (hover:hover) {
-  .motion-title:hover .copy-accent { color:#31551c; }
-  .motion-title:hover .copy-accent::before { transform:rotate(-1deg) scale(1.04,1.35); }
+  .motion-title:hover { color:#31551c; }
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .motion-title .copy-accent { transition:color .22s, transform .32s var(--ease); }
-  .motion-title:hover .copy-accent { transform:translateY(-.065em) rotate(-1deg); }
-  .motion-title:hover .copy-accent::before { animation:accent-sweep .55s var(--ease); }
+  .motion-title:hover > span { animation:word-lift .48s var(--ease) both; }
+  .motion-title:hover > span:nth-of-type(2) { animation-delay:45ms; }
+  .motion-title:hover > span:nth-of-type(3) { animation-delay:90ms; }
+  .motion-title:hover > span:nth-of-type(4) { animation-delay:135ms; }
 }
-@keyframes accent-sweep {
-  0% { clip-path:inset(0); }
-  35% { clip-path:inset(0 0 0 100%); }
-  36% { clip-path:inset(0 100% 0 0); }
-  100% { clip-path:inset(0); }
+@keyframes word-lift {
+  0%,100% { transform:translateY(0); }
+  42% { transform:translateY(-.09em); }
 }
 .play-disc { display:grid; place-items:center; }
 .demo-heading .watch-demo {
@@ -892,11 +882,11 @@ h1,h2,h3,.brand { font-family:"Manrope Variable",var(--font-geist-sans),sans-ser
   .action-arrow,.use-caption > span,.demo-heading .watch-demo,.play-disc,.demo-heading .watch-demo span {
     transition:background-color .24s,color .24s,border-color .24s,box-shadow .24s;
   }
-  .action-arrow svg,.motion-title .copy-accent::before { transition:transform .42s var(--ease); }
+  .action-arrow svg { transition:transform .42s var(--ease); }
   :is(.explore-panel,.use-card) a:is(:hover,:focus-visible) .action-arrow svg:first-child { transform:translate(140%,-140%); }
   :is(.explore-panel,.use-card) a:is(:hover,:focus-visible) .action-arrow svg + svg { transform:translate(0); }
   @supports (animation-timeline:view()) {
-    .motion-title .copy-accent { animation:title-arrive linear both; animation-timeline:view(); animation-range:entry 0% cover 25%; }
+    .motion-title { animation:title-arrive linear both; animation-timeline:view(); animation-range:entry 0% cover 25%; }
   }
 }
-@keyframes title-arrive { from { opacity:.55; translate:0 .22em; } to { opacity:1; translate:0 0; } }
+@keyframes title-arrive { from { opacity:.75; transform:translateY(.15em); } to { opacity:1; translate:0 0; } }
