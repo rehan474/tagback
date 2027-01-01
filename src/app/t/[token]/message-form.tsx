@@ -7,7 +7,8 @@ import type { addMessage } from "../../../lib/local-workspace";
 type Result = ReturnType<typeof addMessage>;
 const errors = {
   invalid: "Enter a message of up to 500 characters.",
-  limited: "This tag has reached its message limit. Please try later.",
+  limited: "Too many messages recently. Try again in an hour.",
+  full: "This inbox is full. Your message wasn’t sent. If possible, leave the item with lost and found.",
   unavailable: "This label is no longer active. Your message wasn’t sent.",
   conflict: "A different message was already sent from this form. Reload to start a new message.",
 };

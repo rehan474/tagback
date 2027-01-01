@@ -128,6 +128,24 @@ test("local replacement keeps messages, retires old links and rejects stale acti
     t.mock.timers.tick(86400000);
     assert.equal(await store.renewOwner(), false);
     assert.equal(store.getFinderTag(link), null);
+    await store.startOwner();
+    const capacityOwner = await store.getOwner();
+    assert.ok(store.addTag(capacityOwner, "Sample", "Other"));
+    const capacityLink = store.unseal(store.getTags(capacityOwner)[0].sealed);
+    const retry = crypto.randomUUID();
+    for (let i = 0; i < 100; i++) {
+      if (i && i % 8 === 0) {
+        t.mock.timers.tick(3599999);
+        assert.equal(store.addMessage(capacityLink, crypto.randomUUID(), "Early"), "limited");
+        t.mock.timers.tick(1);
+      }
+      assert.equal(store.addMessage(capacityLink, i ? crypto.randomUUID() : retry, "Found"), "sent");
+    }
+    t.mock.timers.tick(3600000);
+    assert.equal(store.addMessage(capacityLink, crypto.randomUUID(), "Extra"), "full");
+    assert.equal(store.addMessage(capacityLink, retry, "Found"), "sent");
+    assert.equal(store.addMessage(capacityLink, retry, "Changed"), "conflict");
+    assert.equal(store.getInbox(capacityOwner).length, 100);
     jar.clear();
     assert.equal(await store.renewOwner(), false);
   } finally {

@@ -206,10 +206,12 @@ export function addMessage(token: string, nonce: string, input: unknown) {
     const result = database.prepare(`
       INSERT INTO messages (tag_id, nonce, body, created)
       SELECT ?, ?, ?, ?
-      WHERE (SELECT count(*) FROM messages WHERE tag_id = ? AND created >= ?) < 8
+      WHERE (SELECT count(*) FROM messages WHERE tag_id = ? AND created > ?) < 8
         AND (SELECT count(*) FROM messages WHERE tag_id = ?) < 100
     `).run(tag.id, nonce, body, now, tag.id, now - 3_600_000, tag.id);
-    return result.changes === 1 ? "sent" : "limited";
+    if (result.changes === 1) return "sent";
+    const count = database.prepare("SELECT count(*) AS total FROM messages WHERE tag_id = ?").get(tag.id);
+    return Number(count?.total) >= 100 ? "full" : "limited";
   } catch (error) {
     database.exec("ROLLBACK");
     throw error;
