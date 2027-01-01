@@ -22,12 +22,25 @@ function readPixels(source: ImageBitmap | HTMLVideoElement, canvas: HTMLCanvasEl
 }
 
 export function ScanPhoto() {
+  const photoRequest = useRef(0);
   const input = useRef<HTMLInputElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [facing, setFacing] = useState<Facing | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    function cancelPhoto() {
+      photoRequest.current++;
+      setBusy(false);
+    }
+    window.addEventListener("pagehide", cancelPhoto);
+    return () => {
+      photoRequest.current++;
+      window.removeEventListener("pagehide", cancelPhoto);
+    };
+  }, []);
 
   function openTag(data: string) {
     const path = finderPath(data, window.location.origin);
@@ -58,10 +71,14 @@ export function ScanPhoto() {
     function onVisibility() {
       if (document.hidden) close();
     }
-    function fail() {
+    function fail(reason?: unknown) {
       if (cancelled) return;
       close();
-      setError("Camera unavailable. Check camera permission or choose a photo instead.");
+      const name = reason instanceof DOMException ? reason.name : "";
+      setError(name === "NotAllowedError" ? "Camera access blocked. Allow camera access in site settings or choose a QR photo."
+        : name === "NotFoundError" ? "No camera found. Choose a QR photo instead."
+        : name === "NotReadableError" ? "Camera busy. Close other camera apps and try again, or choose a photo."
+        : "Camera unavailable. Try again or choose a QR photo.");
     }
     async function start() {
       try {
@@ -89,7 +106,7 @@ export function ScanPhoto() {
           } catch { fail(); }
         }
         scanFrame();
-      } catch { fail(); }
+      } catch (reason) { fail(reason); }
     }
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("pagehide", close);
@@ -105,20 +122,22 @@ export function ScanPhoto() {
     setFacing(null);
     setError("");
     if (file.size > 12 * 1024 * 1024) return setError("Choose an image smaller than 12 MB.");
+    const request = ++photoRequest.current;
     setBusy(true);
     let image: ImageBitmap | undefined;
     try {
       image = await createImageBitmap(file);
       const { default: decode } = await import("jsqr");
+      if (request !== photoRequest.current) return;
       const pixels = readPixels(image, document.createElement("canvas"), 1800);
       const code = decode(pixels.data, pixels.width, pixels.height);
       if (code) openTag(code.data);
       else setError("No QR found. Try a closer, sharper photo.");
     } catch {
-      setError("Couldn’t read that image. Try a PNG or JPEG.");
+      if (request === photoRequest.current) setError("Couldn’t read that image. Try a PNG or JPEG.");
     } finally {
       image?.close();
-      setBusy(false);
+      if (request === photoRequest.current) setBusy(false);
     }
   }
 
