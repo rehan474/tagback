@@ -158,3 +158,7 @@ Codex GPT-6, effort unavailable. The owner flagged the nickname hover. Removed c
 ## Workspace component refactor | Build, test and document
 
 Codex GPT-6, effort unavailable. The owner requested component-based development. Extracted server actions and focused UI components. A pure inbox summary allows direct tests of order and unread counts across folders. Node 26 passed five tests, production build and typecheck. Playwright verified a synthetic two-browser return, archive and restore, replacement and old link retirement. No horizontal overflow at 375, 639 and 1280 px. Managed sign-in remains disabled and separate from local owner sessions.
+
+## Explicit owner registration | Build and test
+
+Codex GPT-6, effort unavailable. The owner asked about signup and login. The SDK defaults to allowing registration. Split the two intents and inspect actual SDK requests using a simulated transport. Node 26 passed seven tests, production build and typecheck after adding the signup header icon. Playwright exercised both forms at 375, 639 and 1280 px with a local HTTP stub. All three login requests disabled account creation and all three signup requests permitted it. No emails were sent. Provider sessions, delivery and managed dashboard access remain unverified.

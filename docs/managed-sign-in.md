@@ -13,3 +13,9 @@ The SQL in db/ownership-schema.sql is a development candidate. The PGlite test u
 Run npm test for the PostgreSQL policy checks. Before deployment, integrate the owner pages with the managed database, add a restricted, rate-limited finder write path, generate a provider migration, validate policies and permissions against the target Supabase project, verify real sign-in, and scan a printed tag using the final HTTPS origin.
 
 [Supabase SSR documentation](https://supabase.com/docs/guides/auth/server-side/nextjs) · [Passwordless email](https://supabase.com/docs/guides/auth/auth-email-passwordless)
+
+## Registration and returning owners
+
+When configured, /sign-in requests a link for an existing account with shouldCreateUser disabled. /sign-in?mode=signup explicitly permits registration. Both show the same generic receipt for accepted form input. The server rejects ambiguous fields and fixes the callback to the configured app origin. See [Supabase passwordless email guidance](https://supabase.com/docs/guides/auth/auth-email-passwordless).
+
+Run node --test tests/owner-link.test.mjs to inspect SDK requests using simulated responses. Real email delivery, verified callback sessions and access to managed tags still require separate integration tests.
