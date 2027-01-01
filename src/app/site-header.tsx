@@ -1,6 +1,7 @@
 "use client";
 
 import { Brand } from "./brand";
+import { ActionArrow } from "./action-arrow";
 import { ArrowUpRight, BriefcaseBusiness, ChevronDown, Menu, Play, ScanLine, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -48,7 +49,7 @@ export function SiteHeader({ local }: { local: boolean }) {
               <a key={href} href={href} onClick={() => setOpen(false)}>
                 <span className="nav-tile-icon"><Icon size={19} aria-hidden="true" /></span>
                 <span><strong>{title}</strong><small>{detail}</small></span>
-                <ArrowUpRight className="nav-panel-arrow" size={15} aria-hidden="true" />
+                <ActionArrow />
               </a>
             ))}
           </div>

@@ -11,7 +11,7 @@ export function DemoVideo() {
     <button className="watch-demo" type="button" aria-haspopup="dialog" onClick={() => {
       dialog.current?.showModal();
       video.current?.play().catch(() => {});
-    }}><Play size={16} aria-hidden="true" />Watch demo <span>0:18</span></button>
+    }}><i className="play-disc" aria-hidden="true"><Play size={15} fill="currentColor" /></i>Watch demo <span>0:18</span></button>
     <dialog ref={dialog} className="video-dialog" aria-labelledby={title} onClose={() => video.current?.pause()}>
       <header><strong id={title}>How TagBack works</strong>
         <button className="icon-button" aria-label="Close video" onClick={() => dialog.current?.close()}><X size={18} /></button>

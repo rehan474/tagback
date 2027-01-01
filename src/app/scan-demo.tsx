@@ -33,7 +33,7 @@ export function ScanDemo({ item }: { item: "suitcase" | "backpack" }) {
     <section className="demo" id="demo" aria-labelledby="demo-title">
       <div className="demo-inner shell">
         <div className="demo-heading editorial-reveal">
-          <h2 id="demo-title">Try a <span className="copy-accent">tag return.</span></h2>
+          <h2 className="motion-title" id="demo-title">Try a <span className="copy-accent">tag return.</span></h2>
           <div><p>Play both sides of a return. This demo stays in your browser.</p><DemoVideo /></div>
         </div>
         <div className="demo-grid editorial-reveal" data-sent={Boolean(received)}>
