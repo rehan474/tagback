@@ -1,3 +1,4 @@
+import { FilterList } from "./filter-list";
 import { Brand } from "../brand";
 import { DemoVideo } from "../demo-video";
 import { BackLink } from "../back-link";
@@ -122,9 +123,12 @@ export default async function Workspace({ searchParams }: { searchParams: Promis
             <Link aria-current={!archived ? "page" : undefined} href="/workspace#inbox"><Inbox size={16} aria-hidden="true" />Inbox</Link>
             <Link aria-current={archived ? "page" : undefined} href="/workspace?view=archive#inbox"><Archive size={16} aria-hidden="true" />Archive</Link>
           </nav>
-          <div className="message-list">
             {inbox.length === 0 && <p className="inbox-placeholder"><MailOpen size={24} aria-hidden="true" />{archived ? "Archived messages will appear here." : "Your inbox is clear. Send a message from a finder page to try it."}</p>}
-            {inbox.map(message => (
+          <FilterList kind="messages" key={archived ? "archive" : "inbox"} rows={inbox.map(message => ({
+            id: message.tagId + message.nonce,
+            text: message.nickname + " " + message.body,
+            status: message.isRead ? "Read" : "Unread",
+            card: (
               <article className="workspace-message" data-unread={!message.isRead} key={message.tagId + message.nonce}>
                 <strong><a href={`#tag-${message.tagId}`}>{message.nickname}</a>
                   {!message.isRead && <span className="unread-count">Unread</span>}
@@ -140,13 +144,16 @@ export default async function Workspace({ searchParams }: { searchParams: Promis
                   </form>
                 </div>
               </article>
-            ))}
-          </div>
+            )
+          }))} />
         </section>
       </div>
       {tags.length > 0 && <h2 id="labels" className="workspace-title">Your tags</h2>}
-      <div className="workspace-grid">
-        {tags.map((tag) => <article className="demo-card tag-card" id={`tag-${tag.id}`} key={tag.id}>
+      <FilterList kind="tags" key={tags.map(tag => tag.id + tag.active).join(",")} rows={tags.map(tag => ({
+        id: tag.id,
+        text: tag.nickname + " " + tag.category,
+        status: tag.active ? "Active" : "Disabled",
+        card: <article className="demo-card tag-card" id={`tag-${tag.id}`} key={tag.id}>
           <h3>{tag.nickname}</h3>
           <p className="tag-meta">{tag.category}<span data-active={Boolean(tag.active)}>{tag.active ? "Active" : "Disabled"}</span></p>
           {tag.qr && tag.url && <>
@@ -181,8 +188,8 @@ export default async function Workspace({ searchParams }: { searchParams: Promis
               </form>}
             </div>
           </details>
-        </article>)}
-      </div>
+        </article>
+      }))} />
     </main>
   );
 }
