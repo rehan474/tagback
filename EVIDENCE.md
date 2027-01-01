@@ -170,3 +170,7 @@ Codex GPT-6, effort unavailable. Five browser annotations informed a shared arro
 ## Demo typography and handoff | Review and test
 
 Codex GPT-6, effort unavailable. Owner feedback identified the marker crossing the demo heading. Moved the accent below the final word and adjusted gallery descender clearance. Removed the decorative button-like connector and moved feedback to the receipt. Seven tests, production build, typecheck and git diff --check passed. Playwright verified send, receipt, reset and horizontal fit at 320, 375, 639 and 1280 px with reduced motion at 375 px. Reviewed heading screenshots at 375 and 639 px.
+
+## Heading hover | Design and test
+
+Codex GPT-6, effort unavailable. Owner requested clearer hover feedback. Screenshot review led to extra clearance under the gallery lettering. Chrome verified stable heading heights, color and sweep at 639 and 1280 px, with motion suppressed at 375 px under reduced motion. npm run verify passed seven tests, build and typecheck.
