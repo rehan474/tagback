@@ -114,3 +114,7 @@ Build, review, test and documentation. Codex based on GPT-6, exact variant and e
 - An original 18-second silent animation illustrates the local return flow using synthetic examples. The illustrative QR opens the project repository. Verified playback and pause after Escape.
 - Checked local sign-in, scanner, workspace, privacy and inactive tag screens at phone width. Verified the two-color header and seven staggered letter animations at 320 px, keyboard focus in the footer and Back navigation from privacy. The signed-in managed account and physical printing remain untested.
 - Local npm run verify passed. Updated the repository instructions with shared design, data, validation and release expectations.
+
+## Private dashboard search
+
+Build and test. Codex based on GPT-6, effort and exact variant unavailable. Added in-memory tag and message filters. Search text is excluded from URLs. In a separate Playwright Chrome profile a synthetic finder message reached its inbox. Confirmed case-insensitive matching, an empty result, opening a hidden tag from a message, previewing the filtered PNG, removing a read message from Unread and clearing filters. Measured no horizontal overflow at 375, 639 and 1280 pixels. Local npm run verify passed. Physical print was not tested.
