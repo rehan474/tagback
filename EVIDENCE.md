@@ -174,3 +174,7 @@ Codex GPT-6, effort unavailable. Owner feedback identified the marker crossing t
 ## Heading hover | Design and test
 
 Codex GPT-6, effort unavailable. Owner requested clearer hover feedback. Screenshot review led to extra clearance under the gallery lettering. Chrome verified stable heading heights, color and sweep at 639 and 1280 px, with motion suppressed at 375 px under reduced motion. npm run verify passed seven tests, build and typecheck.
+
+## Managed callback lifecycle | Review, build and test
+
+Codex GPT-6, effort unavailable. GitHub reported successful Verify TagBack runs for PRs 10 through 14. Review found the callback previously selected the first of multiple code parameters. Reject ambiguous inputs and require a returned session. Node 26 passed npm run verify (eight tests, build and typecheck) and git diff --check. The new regression uses the installed Supabase SDK and real route with simulated HTTP and cookies. It checks failed and successful exchange, fixed redirects, no-store, browser isolation and local logout. Live provider behavior, email delivery and managed workspace access remain outstanding.
