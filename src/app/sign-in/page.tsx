@@ -1,3 +1,4 @@
+import { localEnabled } from "../../lib/local-workspace";
 import { ownerLinkRequest } from "../../lib/owner-link";
 import { LinkButton } from "./link-button";
 import { PageHeader } from "../page-header";
@@ -44,7 +45,7 @@ export default async function SignIn({ searchParams }: { searchParams: Promise<{
       </Link>
     </> : <>
       <p>Managed sign-in is off in this local preview.</p>
-      {process.env.TAGBACK_LOCAL_WORKSPACE === "1" && <Link className="button primary" href="/workspace">Open local workspace</Link>}
+      {localEnabled() && <Link className="button primary" href="/workspace">Open local workspace</Link>}
     </>}
     </section>
   </main>;

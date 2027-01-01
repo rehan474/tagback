@@ -194,3 +194,9 @@ Codex GPT-6, effort unavailable. Review found that dashboard pagination alone di
 ## Managed finder delivery | Build and test
 
 Codex GPT-6, effort unavailable. Added opt-in category lookup and message delivery. PGlite verified anonymous reads of category only, forbidden direct table access, malformed input, duplicate and conflicting retries, capacity, owner isolation and revoked labels. A temporary loopback HTTP adapter connected Chrome and Next.js to embedded PostgreSQL. A simulated 503 after the write followed by a retry produced one saved row. Checked nickname exclusion and absence of browser cookies, bearer authorization and raw QR token in adapter requests. Node 26 passed npm run verify (eight tests, build and typecheck). Hosted PostgREST and simultaneous writers remain unverified.
+
+## Public demo | Ship and verify
+
+The owner authorized the [Vercel demo](https://tagback-rehan474.vercel.app/#demo) and GitHub integration. Codex GPT-6, effort unavailable. A signed-out Chrome session verified the homepage, sample return receipt and privacy page at 26b3460. SQLite workspace and scanner returned 404. No database was provisioned. Added a Vercel guard and regression assertion so the local workspace stays off even if its flag is accidentally enabled.
+
+GitHub pushes to main update production. Other branches receive preview deployments. The current public candidate was deployed from a review branch. Keep the production source revision in mind before merging older branches. Use the Vercel dashboard to restore the last verified deployment if a rollout fails.

@@ -15,7 +15,7 @@ const tokenPattern = /^[A-Za-z0-9_-]{32}$/;
 let database: DatabaseSync | undefined;
 
 export function localEnabled() {
-  return process.env.TAGBACK_LOCAL_WORKSPACE === "1";
+  return process.env.VERCEL !== "1" && process.env.TAGBACK_LOCAL_WORKSPACE === "1";
 }
 
 export function localOrigin() {

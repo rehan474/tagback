@@ -1,5 +1,9 @@
 # TagBack build and release plan
 
+[Live TagBack demo](https://tagback-rehan474.vercel.app/#demo) · [Privacy](https://tagback-rehan474.vercel.app/privacy)
+
+The public demo uses sample messages in your browser. Use the local release for real SQLite writes and printable tags.
+
 ## Scope and success
 
 TagBack gives owners a printable QR label for lost belongings. A finder scans it on any phone and sends a message. The owner reads it privately. Target under one minute to create a tag, and under 30 seconds to submit the finder message. Validate on a real phone and record measured times.

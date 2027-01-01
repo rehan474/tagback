@@ -1,3 +1,4 @@
+import { localEnabled } from "../lib/local-workspace";
 import { Brand } from "./brand";
 import Image from "next/image";
 import { ArrowDown, ArrowUp, ArrowUpRight, ShieldCheck } from "lucide-react";
@@ -10,6 +11,17 @@ import { SiteHeader } from "./site-header";
 
 export const dynamic = "force-dynamic";
 
+const site = "https://tagback-rehan474.vercel.app";
+export const metadata = {
+  alternates: { canonical: site },
+  openGraph: {
+    title: "TagBack | Give lost things a way back",
+    description: "Try a private QR tag return as both the finder and the owner.",
+    url: site,
+    images: [{ url: site + "/tagback-hero.jpg", alt: "Lime TagBack return tag" }],
+  },
+};
+
 export default function Home() {
   return (
     <>
@@ -18,7 +30,7 @@ export default function Home() {
       <main id="main">
         <div id="top" className="hero-showcase">
           <div className="hero-stage">
-            <SiteHeader local={process.env.TAGBACK_LOCAL_WORKSPACE === "1"} />
+            <SiteHeader local={localEnabled()} />
             <section className="hero shell" aria-labelledby="hero-title">
               <figure className="hero-photo">
                 <Image className="hero-wide" src={returnTag} alt="Lime TagBack return tag with a black arrow and graphite attachment loop" sizes="100vw" preload />

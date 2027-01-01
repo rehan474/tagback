@@ -1,5 +1,9 @@
 # TagBack next coding sequence
 
+[Live TagBack demo](https://tagback-rehan474.vercel.app/#demo) · [Privacy](https://tagback-rehan474.vercel.app/privacy)
+
+The public demo uses sample messages in your browser. Use the local release for real SQLite writes and printable tags.
+
 This is a plan. Each row includes the checks required to close it.
 
 | Order | Change | Acceptance check |
@@ -10,4 +14,4 @@ This is a plan. Each row includes the checks required to close it.
 | 4 | Review owner data access and session expiry. Test two isolated owner sessions, old links after replacement, archive and restore, and cleanup on a temporary database. | No cross-owner reads or writes. Expired sessions cannot use the workspace. Rotation preserves history. Document actual cleanup timing. |
 | 5 | Rehearse the full return flow from a clean checkout. Review stacked PRs in dependency order, starting with the base branch. Refresh evidence, release archive and walkthrough after integration. | Clean install, tests, build, typecheck, hosted CI and browser walkthrough recorded against the same revision. Report device and deployment gaps separately. |
 
-The local preview remains the target. Public hosting and managed data changes require a separate decision.
+Vercel serves the public simulation. Managed data changes still require separate approval.

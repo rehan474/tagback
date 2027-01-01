@@ -1,5 +1,9 @@
 # TagBack brand and frontend blueprint
 
+[Live TagBack demo](https://tagback-rehan474.vercel.app/#demo) · [Privacy](https://tagback-rehan474.vercel.app/privacy)
+
+The public demo uses sample messages in your browser. Use the local release for real SQLite writes and printable tags.
+
 ## Logo direction
 
 Use a simple rounded tag silhouette with its hole at the upper left. Cut a single return arrow into the lower half using negative space. Pair it with a Geist Bold “TagBack” wordmark, with both words sharing the same ink color. The tag shape communicates the object and the arrow communicates the return. Keep the black-and-white QR visibly distinct from the brand mark.
