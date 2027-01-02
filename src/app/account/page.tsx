@@ -1,3 +1,6 @@
+import { CreateTag } from "../workspace/create-tag";
+import { createManagedTag } from "./labels/actions";
+import { labelSettings } from "./labels/settings";
 import { OwnerOverview } from "./owner-overview";
 import { InboxRefresh } from "../workspace/inbox-refresh";
 import { PageHeader } from "../page-header";
@@ -24,6 +27,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   const { status } = await searchParams;
 
   const result = await client.rpc("tagback_dashboard");
+  const labels = Boolean(labelSettings());
   const dashboard = result.data;
   return (
     <main className="workspace-shell">
@@ -32,7 +36,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
         <p className="eyebrow"><i aria-hidden="true" />Owner account</p>
         <h1>My tags</h1>
         <p>Signed in as <strong>{data.user.email}</strong></p>
-        <small>Read-only preview · Latest 20 tags and 25 messages</small>
+        <small>{!labels && "Read-only preview · "}Latest 20 tags and 25 messages</small>
         {status === "sign-out-failed" && <p role="alert">Sign-out could not complete. Please retry.</p>}
         <form action={signOut}><button className="button primary">Sign out</button></form>
       </header>
@@ -41,7 +45,15 @@ export default async function Account({ searchParams }: { searchParams: Promise<
           <p role="alert">Couldn’t load your tags and messages. Try refreshing.</p>
           <InboxRefresh />
         </section>
-      ) : <OwnerOverview tags={dashboard.tags} messages={dashboard.messages} />}
+      ) : <>
+        {status === "disabled" && <p role="status">Label disabled. Previous messages are still available.</p>}
+        {status === "check-label" && <p role="alert">Couldn’t confirm the change. Refresh to check the current label.</p>}
+        {status === "check-tags" && <p role="alert">Creation could not be confirmed. Check your tags before trying again.</p>}
+        {status === "label-unavailable" && <p role="alert">This label could not be verified. Check your tags and try again later.</p>}
+        {labels && dashboard.tags.length < 20 && <CreateTag invalid={status === "invalid-tag"} action={createManagedTag} />}
+        {labels && dashboard.tags.length >= 20 && <p>All 20 tag slots are in use.</p>}
+        <OwnerOverview tags={dashboard.tags} messages={dashboard.messages} labels={labels} />
+      </>}
     </main>
   );
 }

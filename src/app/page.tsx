@@ -1,3 +1,4 @@
+import { PrivacyBadge } from "./privacy-badge";
 import { localEnabled } from "../lib/local-workspace";
 import { Brand } from "./brand";
 import Image from "next/image";
@@ -36,7 +37,7 @@ export default function Home() {
                 <Image className="hero-wide" src={returnTag} alt="Lime TagBack return tag with a black arrow and graphite attachment loop" sizes="100vw" preload />
               </figure>
               <div className="pitch">
-                <p className="eyebrow"><i aria-hidden="true" />Private QR return tags</p>
+                <PrivacyBadge />
                 <h1 id="hero-title"><span className="hero-line"><span>A small tag.</span></span><span className="hero-line"><span><em>A way back.</em></span></span></h1>
                 <p className="lead">One scan lets a finder message you. Your phone number and email <span className="copy-accent">stay private.</span></p>
                 <a className="button primary" href="#demo">Try the demo <span className="cta-arrow"><ArrowDown size={17} aria-hidden="true" /></span></a>

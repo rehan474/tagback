@@ -1,7 +1,7 @@
 import { PageHeader } from "../../page-header";
 import { TiltCard } from "../../tilt-card";
 import { randomUUID } from "node:crypto";
-import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { PrivacyBadge } from "../../privacy-badge";
 import type { Metadata } from "next";
 import { MessageForm } from "./message-form";
 import { notFound } from "next/navigation";
@@ -37,7 +37,7 @@ export default async function FinderPage({ params }: { params: Promise<{ token: 
       <TiltCard className="finder-panel scan-panel">
         <MessageForm key={token} action={send} item={tag.category === "Other" ? "item" : tag.category.toLowerCase()} />
       </TiltCard>
-      <a className="finder-privacy" href="/privacy" referrerPolicy="no-referrer"><ShieldCheck size={19} aria-hidden="true" />How your message is stored <ArrowUpRight size={16} aria-hidden="true" /></a>
+      <PrivacyBadge finder />
     </main>
   );
 }
