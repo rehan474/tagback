@@ -1,4 +1,4 @@
-# Managed sign-in groundwork
+# Managed sign-in and owner controls
 
 TagBack defaults to the local SQLite workspace. The managed account routes are disabled unless all three settings in .env.example are present. No cloud project is required to build the app or test the owner policies.
 
@@ -10,7 +10,7 @@ When a Supabase environment is available, configure its project URL and publisha
 
 The SQL in db/ownership-schema.sql is a development candidate. The PGlite test uses two authenticated owner roles and an anonymous role to verify the grants and ownership boundaries in embedded PostgreSQL. It does not exercise hosted Supabase Auth, API configuration or an actual email delivery.
 
-Run npm test for the PostgreSQL policy checks. Before deployment, integrate the owner pages with the managed database, add a restricted, rate-limited finder write path, generate a provider migration, validate policies and permissions against the target Supabase project, verify real sign-in, and scan a printed tag using the final HTTPS origin.
+For a new database apply db/ownership-schema.sql, db/tag-capacity.sql, db/finder.sql, db/owner-controls.sql and db/owner-dashboard.sql in that order. Never replay the initial schema on an existing project. Verify redirect URLs, email delivery and physical scanning before public use.
 
 [Supabase SSR documentation](https://supabase.com/docs/guides/auth/server-side/nextjs) · [Passwordless email](https://supabase.com/docs/guides/auth/auth-email-passwordless)
 
@@ -24,15 +24,15 @@ The callback accepts one nonblank code without provider error parameters. It red
 
 ## Managed account overview
 
-The signed-in /account route calls public.tagback_dashboard() after verifying the user. In a disposable development database, load db/ownership-schema.sql before db/owner-dashboard.sql. The function uses caller permissions and row-level security. It accepts no owner ID. It returns up to 20 recent tags and 25 messages, newest first, including history for disabled tags. Login never imports local browser records.
+The signed-in /account route calls public.tagback_dashboard after verifying the user. The function uses caller permissions and row-level security. It accepts a folder flag and returns up to 20 tags and 25 messages per folder. The database only allows owners to edit message read and archive flags. Login never imports local browser records.
 
-Run node --test tests/ownership.test.mjs to exercise both SQL files in memory. The dashboard defaults to read-only. Label rotation, message updates and recovery still require implementation or provider verification. A missing function or failed query shows a retry action. No hosted schema was changed.
+Run node --test tests/ownership.test.mjs to exercise the SQL in memory. Label replacement requires a matching prior digest, active state and owner. It rotates the token on the existing item so earlier messages remain accessible. Stale tabs cannot overwrite a newer label.
 
 ## Managed tag capacity
 
 For a disposable development database, apply db/tag-capacity.sql once after db/ownership-schema.sql. It assigns each existing tag a slot and enforces 20 slots per owner including disabled labels. A deployment exceeding that cap rolls back the transaction. Inspect oversized accounts before retrying and preserve all records. Concurrent inserts selecting the same slot can conflict. Retry only a confirmed tagback_owner_slot_unique conflict. To revert a successful migration in development, drop the tagback_assign_slot trigger on public.tagback_tags, then the public.tagback_assign_slot() function and owner_slot column in a transaction.
 
-The managed tag preparation helper is exercised with a temporary key in tests. No persistent managed key or managed label issuance is configured. Review key custody and verify finder delivery before enabling hosted printing.
+The managed tag preparation helper is tested with a temporary key. Keep the production key separate from source and preview environments.
 
 ## Managed finder preview
 

@@ -40,6 +40,10 @@ export default async function SignIn({ searchParams }: { searchParams: Promise<{
         <input id="email" type="email" name="email" maxLength={254} autoComplete="email" required />
         <LinkButton signup={signup} />
       </form>
+      {!signup && <details className="label-controls">
+        <summary>Recover account access</summary>
+        <p>Enter your registered email above and request a fresh link. Open it in this browser. No password is needed. If you lost access to the mailbox, recover it with your email provider first.</p>
+      </details>}
       <Link className="button" href={signup ? "/sign-in" : "/sign-in?mode=signup"}>
         {signup ? "Already registered? Sign in" : "Create an account"}
       </Link>

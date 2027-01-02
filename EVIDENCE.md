@@ -204,3 +204,9 @@ GitHub pushes to main update production. Other branches receive preview deployme
 ## Owner labels and privacy badge | Build, review and test
 
 Codex GPT-6, effort unavailable. The owner requested a branded trust cue. A shield with the return arrow links to the actual disclosure boundaries. No third-party certification is claimed. Node 26 passed npm run verify (eight tests, production build and typecheck). Chrome checked badge hover and horizontal fit at 375, 639 and 1280 px, reduced motion at 375 px and keyboard navigation to privacy. With synthetic provider responses, separate contexts verified creation, PNG decoding, protected reprinting, delivery, confirmed disable, old link retirement and retained history. Real provider delivery and physical scanning remain pending.
+
+## Managed owner controls and database rehearsal
+
+Codex GPT-6, effort unavailable. The owner authorized a separate free Supabase project. The Mumbai project received the owner and finder schema. A hosted transaction used synthetic records and switched database roles to verify creation, finder delivery, duplicate retry, archive and replacement. Rollback left zero accounts, tags and messages. The security advisor returned no findings at review time. Anonymous dashboard and table reads were denied by grants.
+
+Node 26 passed npm run verify with eight tests, production build and typecheck. Two Chrome contexts with a synthetic HTTP provider exercised read, archive, restore, reprint, replacement, retirement and disable. Hosted email, full browser-to-provider integration and physical scanning remain unverified. The public demo stays independent of sign-in.

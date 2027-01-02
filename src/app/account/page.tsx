@@ -19,14 +19,15 @@ async function signOut() {
   redirect("/sign-in");
 }
 
-export default async function Account({ searchParams }: { searchParams: Promise<{status?: string}> }) {
+export default async function Account({ searchParams }: { searchParams: Promise<{status?: string; view?: string}> }) {
   const client = await managedAuthClient();
   if (!client) redirect("/sign-in");
   const { data, error } = await client.auth.getUser();
   if (error || !data.user) redirect("/sign-in");
-  const { status } = await searchParams;
+  const { status, view } = await searchParams;
+  const archived = view === "archive";
 
-  const result = await client.rpc("tagback_dashboard");
+  const result = await client.rpc("tagback_dashboard", { p_archived: archived });
   const labels = Boolean(labelSettings());
   const dashboard = result.data;
   return (
@@ -36,7 +37,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
         <p className="eyebrow"><i aria-hidden="true" />Owner account</p>
         <h1>My tags</h1>
         <p>Signed in as <strong>{data.user.email}</strong></p>
-        <small>{!labels && "Read-only preview · "}Latest 20 tags and 25 messages</small>
+        <small>{!labels && "Label creation off · "}Latest 20 tags and 25 messages</small>
         {status === "sign-out-failed" && <p role="alert">Sign-out could not complete. Please retry.</p>}
         <form action={signOut}><button className="button primary">Sign out</button></form>
       </header>
@@ -52,7 +53,8 @@ export default async function Account({ searchParams }: { searchParams: Promise<
         {status === "label-unavailable" && <p role="alert">This label could not be verified. Check your tags and try again later.</p>}
         {labels && dashboard.tags.length < 20 && <CreateTag invalid={status === "invalid-tag"} action={createManagedTag} />}
         {labels && dashboard.tags.length >= 20 && <p>All 20 tag slots are in use.</p>}
-        <OwnerOverview tags={dashboard.tags} messages={dashboard.messages} labels={labels} />
+        {status === "message-stale" && <p role="alert">Message changed or unavailable. Refresh to check its status.</p>}
+        <OwnerOverview archived={archived} tags={dashboard.tags} messages={dashboard.messages} labels={labels} />
       </>}
     </main>
   );

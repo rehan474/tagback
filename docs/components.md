@@ -15,7 +15,7 @@ Keep each feature beside its route. Move shared UI to the parent directory when 
 
 ## Authentication boundary
 
-The local workspace uses a seven-day browser session. It has no email recovery. Never treat a local session as proof of a managed account. The optional [managed sign-in routes](managed-sign-in.md) are separate. Before cross-device use, connect the dashboard to authorized managed storage and verify first-time registration, returning login, expired links, logout and two-owner isolation. Keep the finder route anonymous and expose only the public item category.
+The local workspace uses a seven-day browser session. It has no email recovery. Never treat a local session as proof of a managed account. The optional [managed sign-in routes](managed-sign-in.md) are separate. The dashboard reads authorized managed storage. Before cross-device use, verify first-time registration, returning login, expired links, logout and two-owner isolation. Keep the finder route anonymous and expose only the public item category.
 
 ## Example change
 
