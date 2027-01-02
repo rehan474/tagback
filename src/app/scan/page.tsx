@@ -1,13 +1,12 @@
 import { PageHeader } from "../page-header";
 import { TiltCard } from "../tilt-card";
-import { managedFinderEnabled } from "../../lib/finder";
-import { localEnabled } from "../../lib/local-workspace";
+import { finderMode } from "../../lib/finder";
 import { ScanPhoto } from "./scan-photo";
 
 export const dynamic = "force-dynamic";
 
 export default function ScanPage() {
-  const sampleOnly = !localEnabled() && !managedFinderEnabled();
+  const sampleOnly = finderMode() === "sample";
   return <main className="workspace-shell finder">
     <PageHeader page="Scanner" />
     <TiltCard className="finder-panel scan-panel">

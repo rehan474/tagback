@@ -214,3 +214,9 @@ Node 26 passed npm run verify with eight tests, production build and typecheck. 
 ## Public scanner rehearsal
 
 Codex GPT-6, reasoning effort unavailable. The hosted scanner returned 404 with managed accounts off. Added an isolated public mode that accepts only the exact same-origin demo URL. The real finder still requires an exact tag path. Node 26 npm run verify passed nine tests, build and typecheck. Headless Chrome via Playwright at 375 and 1280 CSS pixels downloaded the sample PNG, rejected a corrupt file, decoded the PNG and reached the simulated inbox receipt. Real camera, print and hosted email remain unverified.
+
+## Public privacy and camera review
+
+Codex GPT-6, effort unavailable. On revision 4a8de4c, headless Chrome with a simulated media device verified permission denial, busy and missing cameras, flipping, stopping, and releasing a late stream after cancellation. Signed-out /account redirected to /sign-in and /workspace returned 404. Physical camera testing remains open.
+
+The public demo showed local SQLite retention text. Scanner and privacy now share a mode check. Node 26 npm run verify passed nine tests, the production build and typecheck. Run node scripts/check-finder-modes.mjs after building on a machine with loopback port 3068 free. The four checks passed for demo, incomplete setup, local and synthetic managed configuration. These checks do not send email or verify hosted retention.
