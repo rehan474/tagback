@@ -890,3 +890,29 @@ h1,h2,h3,.brand { font-family:"Manrope Variable",var(--font-geist-sans),sans-ser
   }
 }
 @keyframes title-arrive { from { opacity:.75; transform:translateY(.15em); } to { opacity:1; translate:0 0; } }
+
+/* The shield carries the same return arrow as the physical tag. */
+.privacy-badge {
+  display:inline-flex; align-items:center; gap:9px; max-width:100%;
+  padding:5px 13px 5px 6px; min-height:44px; border-radius:99px;
+  color:var(--paper); background:var(--night); border:1px solid #c9f35b61;
+  font:600 .83rem/1.35 var(--font-geist-sans),sans-serif; text-decoration:none;
+}
+.privacy-mark {
+  flex:none; display:grid; place-items:center; width:32px; height:32px;
+  color:var(--lime); background:#c9f35b15; border-radius:50%;
+}
+.privacy-mark svg { grid-area:1/1; }
+.privacy-badge > svg { flex:none; color:var(--lime); }
+.finder-badge { margin-top:18px; }
+.privacy-badge:is(:hover,:focus-visible,:active) { color:var(--night); background:var(--lime); text-decoration:none; }
+.privacy-badge:is(:hover,:focus-visible,:active) .privacy-mark { background:var(--night); }
+.privacy-badge:is(:hover,:focus-visible,:active) > svg { color:var(--night); }
+.privacy-badge:focus-visible { outline:3px solid currentColor; outline-offset:4px; }
+.pitch .privacy-badge:focus-visible { outline-color:var(--lime); }
+@media (prefers-reduced-motion:no-preference) {
+  .privacy-badge,.privacy-mark,.privacy-badge > svg { transition:transform .24s var(--ease),background-color .24s,color .24s; }
+  .privacy-badge:is(:hover,:focus-visible) .privacy-mark { transform:rotate(-8deg); }
+  .privacy-badge:is(:hover,:focus-visible) > svg { transform:translate(2px,-2px); }
+  .privacy-badge:active { transform:scale(.98); }
+}

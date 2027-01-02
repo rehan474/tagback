@@ -200,3 +200,7 @@ Codex GPT-6, effort unavailable. Added opt-in category lookup and message delive
 The owner authorized the [Vercel demo](https://tagback-rehan474.vercel.app/#demo) and GitHub integration. Codex GPT-6, effort unavailable. A signed-out Chrome session verified the homepage, sample return receipt and privacy page at 26b3460. SQLite workspace and scanner returned 404. No database was provisioned. Added a Vercel guard and regression assertion so the local workspace stays off even if its flag is accidentally enabled.
 
 GitHub pushes to main update production. Other branches receive preview deployments. The current public candidate was deployed from a review branch. Keep the production source revision in mind before merging older branches. Use the Vercel dashboard to restore the last verified deployment if a rollout fails.
+
+## Owner labels and privacy badge | Build, review and test
+
+Codex GPT-6, effort unavailable. The owner requested a branded trust cue. A shield with the return arrow links to the actual disclosure boundaries. No third-party certification is claimed. Node 26 passed npm run verify (eight tests, production build and typecheck). Chrome checked badge hover and horizontal fit at 375, 639 and 1280 px, reduced motion at 375 px and keyboard navigation to privacy. With synthetic provider responses, separate contexts verified creation, PNG decoding, protected reprinting, delivery, confirmed disable, old link retirement and retained history. Real provider delivery and physical scanning remain pending.
