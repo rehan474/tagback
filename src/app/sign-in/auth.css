@@ -42,8 +42,20 @@
 .auth-trust { display:flex; align-items:center; gap:8px; color:#c4cdd7; margin-top:30px; padding-top:20px; border-top:1px solid #fff2; font-size:.85rem; }
 .auth-trust svg,.auth-trust:hover { color:var(--lime); }
 @media(prefers-reduced-motion:no-preference) {
- .auth-fob { animation:tag-arrive .85s var(--ease); transition:transform .6s var(--ease); }
- .auth-art:hover .auth-fob { transform:perspective(850px) rotateY(12deg) rotateZ(-9deg) translateY(-3%); }
+ .auth-fob { animation:tag-arrive .85s var(--ease); transform-origin:50% 14%; transition:transform .8s cubic-bezier(.2,1.55,.4,1); }
+ .auth-orbit,.auth-fob svg { transition:translate .45s var(--ease); }
+ .auth-fob::after { content:""; position:absolute; inset:0; border-radius:inherit; opacity:0;
+   background:linear-gradient(113deg,transparent 38%,#fff7 50%,transparent 62%) 50% 0/260% 100%;
+   transition:opacity .25s,background-position .35s var(--ease); }
+ @media(hover:hover) and (pointer:fine) {
+   .auth-art:hover .auth-fob { transform:perspective(850px) rotateX(var(--pitch,0deg)) rotateY(var(--depth,0deg)) rotateZ(var(--swing,-10deg)) scale(1.045); transition:transform .32s var(--ease); }
+   .auth-art:hover .auth-fob::after { opacity:1; background-position:var(--beam,50%) 0; }
+   .auth-art:hover .auth-orbit { translate:var(--drift,0 0); }
+   .auth-art:hover .auth-fob svg { translate:-5% -4%; }
+ }
+ @media(pointer:coarse) {
+   .auth-art:active .auth-fob { transform:rotateZ(-6deg) scale(.97); transition-duration:.18s; }
+ }
  .auth-choice,.auth-choice svg { transition:transform .3s var(--ease),border-color .3s; }
  .auth-choice:hover { transform:translateY(-2px); border-color:var(--lime); }
  .auth-choice:hover svg:last-child { transform:translate(2px,-2px); }

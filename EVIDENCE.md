@@ -226,3 +226,7 @@ The public demo showed local SQLite retention text. Scanner and privacy now shar
 Codex GPT-6, effort unavailable. Rehan requested social access, a dark premium login and site-wide skeletons. The Supabase SSR client builds Google and GitHub PKCE requests with a fixed callback. Synthetic SDK tests reject duplicate and disabled provider choices. Provider credentials remain outside the repository. No live OAuth exchange was verified at this stage.
 
 Node 26 npm run verify passed ten tests, build and typecheck. Chrome rendered synthetic sign-in at 320, 390 and 1280 pixels without horizontal overflow. Broad loading boundaries changed 404 and redirect responses to 200. Moving protected placeholders to navigation restored 404 for the disabled workspace and invalid finder, and 307 for signed-out account access. Delaying homepage navigation by 900 ms showed a static skeleton under reduced motion and cleared on arrival.
+
+## Pointer-responsive owner tag
+
+Codex GPT-6, effort unavailable. Rehan requested a moving tag on both authentication views. The decorative tag pivots at its attachment, shifts the reflected light and responds to touch without moving form controls. npm run verify passed ten tests, build and typecheck. Chrome compared left and right pointer transforms and the reset position on sign-in and signup. Reduced motion stayed static. Supabase showed GitHub enabled. Google provider confirmation and a full hosted exchange remain open.
