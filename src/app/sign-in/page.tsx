@@ -1,7 +1,8 @@
 import "./auth.css";
 import { BackLink } from "../back-link";
 import { Brand } from "../brand";
-import { CornerUpLeft, ShieldCheck, ArrowUpRight } from "lucide-react";
+import { AuthTag } from "./auth-tag";
+import { ShieldCheck, ArrowUpRight } from "lucide-react";
 import { SocialButtons } from "./social-buttons";
 import { localEnabled } from "../../lib/local-workspace";
 import { ownerLinkRequest } from "../../lib/owner-link";
@@ -39,10 +40,7 @@ export default async function SignIn({ searchParams }: { searchParams: Promise<{
   return <main className="auth-stage">
     <header><Brand /><BackLink /></header>
     <div className="auth-layout">
-      <div className="auth-art" aria-hidden="true">
-        <div className="auth-orbit" />
-        <div className="auth-fob"><i /><CornerUpLeft strokeWidth={3.8} /></div>
-      </div>
+      <AuthTag />
       <section className="auth-panel">
         <div className="eyebrow"><i />Owner access</div>
         <h1>{signup ? "Create your" : "Your tags."}<br /><span>{signup ? "account." : "Your inbox."}</span></h1>
