@@ -8,3 +8,8 @@ export function finderPath(value: string, origin: string) {
   const path = value.slice(origin.length);
   return /^\/t\/[A-Za-z0-9_-]{32}$/.test(path) ? path : null;
 }
+
+export function scanDestination(value: string, origin: string, sampleOnly: boolean) {
+  if (sampleOnly) return value === origin + "/#demo" ? "/#demo" : null;
+  return finderPath(value, origin);
+}

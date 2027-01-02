@@ -210,3 +210,7 @@ Codex GPT-6, effort unavailable. The owner requested a branded trust cue. A shie
 Codex GPT-6, effort unavailable. The owner authorized a separate free Supabase project. The Mumbai project received the owner and finder schema. A hosted transaction used synthetic records and switched database roles to verify creation, finder delivery, duplicate retry, archive and replacement. Rollback left zero accounts, tags and messages. The security advisor returned no findings at review time. Anonymous dashboard and table reads were denied by grants.
 
 Node 26 passed npm run verify with eight tests, production build and typecheck. Two Chrome contexts with a synthetic HTTP provider exercised read, archive, restore, reprint, replacement, retirement and disable. Hosted email, full browser-to-provider integration and physical scanning remain unverified. The public demo stays independent of sign-in.
+
+## Public scanner rehearsal
+
+Codex GPT-6, reasoning effort unavailable. The hosted scanner returned 404 with managed accounts off. Added an isolated public mode that accepts only the exact same-origin demo URL. The real finder still requires an exact tag path. Node 26 npm run verify passed nine tests, build and typecheck. Headless Chrome via Playwright at 375 and 1280 CSS pixels downloaded the sample PNG, rejected a corrupt file, decoded the PNG and reached the simulated inbox receipt. Real camera, print and hosted email remain unverified.
