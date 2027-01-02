@@ -6,7 +6,13 @@ import { addMessage, getFinderTag, localEnabled } from "./local-workspace";
 export type DeliveryResult = ReturnType<typeof addMessage> | "unconfirmed";
 
 export function managedFinderEnabled() {
-  return !localEnabled() && process.env.TAGBACK_MANAGED_FINDER === "1";
+  return finderMode() === "managed";
+}
+
+export function finderMode() {
+  if (localEnabled()) return "local";
+  if (process.env.TAGBACK_MANAGED_FINDER === "1" && authSettings()) return "managed";
+  return "sample";
 }
 
 // Finder calls never forward an owner's cookies, access token or raw QR URL.
