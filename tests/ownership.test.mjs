@@ -28,9 +28,10 @@ test("production ownership policy candidate isolates two accounts and denies ano
     await db.query("insert into auth.users values ($1), ($2)", [owner, otherOwner]);
     await db.exec(await readFile(new URL("../db/ownership-schema.sql", import.meta.url), "utf8"));
 
-    await db.exec(await readFile(new URL("../db/owner-dashboard.sql", import.meta.url), "utf8"));
-    await db.exec(await readFile(new URL("../db/finder.sql", import.meta.url), "utf8"));
-    const dashboard = async () => (await db.query("select public.tagback_dashboard() as result")).rows[0].result;
+    for (const name of ["finder", "owner-controls", "owner-dashboard"]) {
+      await db.exec(await readFile(new URL("../db/" + name + ".sql", import.meta.url), "utf8"));
+    }
+    const dashboard = async (archived = false) => (await db.query("select public.tagback_dashboard($1) as result", [archived])).rows[0].result;
 
     async function useOwner(id) {
       await db.exec("reset role; set role authenticated");
@@ -65,7 +66,7 @@ test("production ownership policy candidate isolates two accounts and denies ano
     assert.deepEqual(first.tags.map(t => [t.nickname, t.active]), [["Owner bag", false]]);
     assert.deepEqual(first.messages.map(m => m.body), ["Owner message"]);
     assert.deepEqual(Object.keys(first.tags[0]).sort(), ["active", "category", "created_at", "id", "nickname"]);
-    assert.deepEqual(Object.keys(first.messages[0]).sort(), ["body", "created_at", "id", "nickname"]);
+    assert.deepEqual(Object.keys(first.messages[0]).sort(), ["archived", "body", "created_at", "id", "is_read", "nickname"]);
     await useOwner(otherOwner);
     const second = await dashboard();
     assert.deepEqual(second.tags.map(t => [t.nickname, t.active]), [["Other owner bag", true]]);
@@ -164,6 +165,29 @@ test("production ownership policy candidate isolates two accounts and denies ano
     await db.exec("reset role; set role anon");
     assert.equal(await find(saved.token_digest), null);
     assert.equal(await send("Desk 4", retry), "unavailable");
+
+    const replace = async (active, old = "a".repeat(64), fresh = "f".repeat(64)) =>
+      (await db.query("select public.tagback_replace($1,$2,$3,$4,$5) as ok",
+        [firstTag, old, active, fresh, cipherFixture])).rows[0].ok;
+    await assert.rejects(replace(false), { code: "42501" });
+    await useOwner(otherOwner);
+    assert.equal(await replace(false), false);
+    const update = () => db.query("update public.tagback_messages set is_read=true, archived=true where tag_id=$1", [firstTag]);
+    assert.equal((await update()).affectedRows, 0);
+    await useOwner(owner);
+    assert.equal(await replace(true), false);
+    assert.equal(await replace(false), true);
+    assert.equal(await replace(false), false);
+    assert.equal(await replace(true, "f".repeat(64), "e".repeat(64)), true);
+    assert.equal((await update()).affectedRows, 1);
+    assert.equal((await dashboard(true)).messages[0].body, "Owner message");
+    assert.equal((await dashboard(true)).messages[0].is_read, true);
+    await assert.rejects(db.query("update public.tagback_messages set body='Changed'"), { code: "42501" });
+    await db.query("update public.tagback_messages set archived=false where tag_id=$1", [firstTag]);
+    assert.equal((await dashboard(true)).messages.length, 0);
+    await db.exec("reset role; set role anon");
+    assert.equal(await find("f".repeat(64)), null);
+    assert.equal(await find("e".repeat(64)), "Suitcase");
   } finally {
     await db.close();
   }

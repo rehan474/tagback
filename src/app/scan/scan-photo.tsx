@@ -45,7 +45,7 @@ export function ScanPhoto() {
   function openTag(data: string) {
     const path = finderPath(data, window.location.origin);
     if (!path) {
-      setError("Choose a TagBack code created on this local site.");
+      setError("Choose a TagBack code created on this site.");
       return false;
     }
     window.location.assign(path);

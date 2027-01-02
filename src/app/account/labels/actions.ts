@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { managedAuthClient } from "../../../lib/managed-auth";
-import { prepareManagedTag } from "../../../lib/tag-token";
+import { prepareManagedTag, generateLabelToken } from "../../../lib/tag-token";
 import { labelSettings } from "./settings";
 
 export async function createManagedTag(form: FormData) {
@@ -38,4 +38,19 @@ export async function disableManagedLabel(id: string, digest: string) {
     .is("revoked_at", null).select("id").maybeSingle();
   revalidatePath("/account", "layout");
   redirect(result.error || !result.data ? "/account?status=check-label" : "/account?status=disabled");
+}
+
+export async function replaceManagedLabel(id: string, digest: string, active: boolean) {
+  const settings = labelSettings();
+  if (!settings || typeof active !== "boolean" || typeof id !== "string" || !/^[0-9a-f-]{36}$/.test(id)
+      || typeof digest !== "string" || !/^[0-9a-f]{64}$/.test(digest)) redirect("/account");
+  const client = await managedAuthClient(true);
+  if (!client || !(await client.auth.getUser()).data.user) redirect("/sign-in");
+  const next = generateLabelToken(settings.key);
+  const result = await client.rpc("tagback_replace", {
+    p_id: id, p_old: digest, p_active: active, p_digest: next.token_digest, p_cipher: next.token_ciphertext,
+  });
+  if (result.error || result.data !== true) redirect("/account?status=check-label");
+  revalidatePath("/account", "layout");
+  redirect("/account/labels/" + id);
 }

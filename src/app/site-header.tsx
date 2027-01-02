@@ -12,7 +12,7 @@ const destinations = [
   { href: "#use-cases", title: "Use cases", detail: "Carry-ons, backpacks, and labels", Icon: BriefcaseBusiness },
 ];
 
-export function SiteHeader({ local }: { local: boolean }) {
+export function SiteHeader({ local, managed, scanner }: { local: boolean; managed: boolean; scanner: boolean }) {
   const [open, setOpen] = useState(false);
   const disclosure = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -45,7 +45,7 @@ export function SiteHeader({ local }: { local: boolean }) {
             <span className="mobile-nav-label">{open ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />} Menu</span>
           </button>
           <div id="explore-panel" className="explore-panel" hidden={!open}>
-            {destinations.filter(item => local || item.href !== "/scan").map(({ href, title, detail, Icon }) => (
+            {destinations.filter(item => scanner || item.href !== "/scan").map(({ href, title, detail, Icon }) => (
               <a key={href} href={href} onClick={() => setOpen(false)}>
                 <span className="nav-tile-icon"><Icon size={19} aria-hidden="true" /></span>
                 <span><strong>{title}</strong><small>{detail}</small></span>
@@ -54,7 +54,7 @@ export function SiteHeader({ local }: { local: boolean }) {
             ))}
           </div>
         </div>
-        <a className="nav-cta" href={local ? "/workspace" : "#demo"}>{local ? "My tags" : "Try the demo"} <ArrowUpRight size={15} aria-hidden="true" /></a>
+        <a className="nav-cta" href={local ? "/workspace" : managed ? "/account" : "#demo"}>{local || managed ? "My tags" : "Try the demo"} <ArrowUpRight size={15} aria-hidden="true" /></a>
       </nav>
     </header>
   );

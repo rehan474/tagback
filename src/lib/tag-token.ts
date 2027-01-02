@@ -19,11 +19,17 @@ export function prepareManagedTag(ownerId: string, nickname: string, category: s
       || !["Suitcase", "Backpack", "Other"].includes(category)) {
     throw new Error("Invalid tag details");
   }
-  const token = randomBytes(24).toString("base64url");
   return {
     owner_id: ownerId,
     private_nickname: nickname.trim(),
     category,
+    ...generateLabelToken(key),
+  };
+}
+
+export function generateLabelToken(key: Buffer) {
+  const token = randomBytes(24).toString("base64url");
+  return {
     token_digest: createHash("sha256").update(token).digest("hex"),
     token_ciphertext: sealToken(token, key),
     key_version: 1,

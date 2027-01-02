@@ -1,13 +1,14 @@
 import { PageHeader } from "../page-header";
 import { TiltCard } from "../tilt-card";
 import { notFound } from "next/navigation";
+import { managedFinderEnabled } from "../../lib/finder";
 import { localEnabled } from "../../lib/local-workspace";
 import { ScanPhoto } from "./scan-photo";
 
 export const dynamic = "force-dynamic";
 
 export default function ScanPage() {
-  if (!localEnabled()) notFound();
+  if (!localEnabled() && !managedFinderEnabled()) notFound();
   return <main className="workspace-shell finder">
     <PageHeader page="Scanner" />
     <TiltCard className="finder-panel scan-panel">
