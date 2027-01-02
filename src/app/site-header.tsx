@@ -54,7 +54,7 @@ export function SiteHeader({ local, managed }: { local: boolean; managed: boolea
             ))}
           </div>
         </div>
-        <a className="nav-cta" href={local ? "/workspace" : managed ? "/account" : "#demo"}>{local || managed ? "My tags" : "Try the demo"} <ArrowUpRight size={15} aria-hidden="true" /></a>
+        <a className="nav-cta" href={local ? "/workspace" : managed ? "/account" : "#demo"}>{local ? "My tags" : managed ? "Sign in" : "Try the demo"} <ArrowUpRight size={15} aria-hidden="true" /></a>
       </nav>
     </header>
   );

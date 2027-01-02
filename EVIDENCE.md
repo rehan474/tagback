@@ -220,3 +220,9 @@ Codex GPT-6, reasoning effort unavailable. The hosted scanner returned 404 with 
 Codex GPT-6, effort unavailable. On revision 4a8de4c, headless Chrome with a simulated media device verified permission denial, busy and missing cameras, flipping, stopping, and releasing a late stream after cancellation. Signed-out /account redirected to /sign-in and /workspace returned 404. Physical camera testing remains open.
 
 The public demo showed local SQLite retention text. Scanner and privacy now share a mode check. Node 26 npm run verify passed nine tests, the production build and typecheck. Run node scripts/check-finder-modes.mjs after building on a machine with loopback port 3068 free. The four checks passed for demo, incomplete setup, local and synthetic managed configuration. These checks do not send email or verify hosted retention.
+
+## Social access design and loading feedback
+
+Codex GPT-6, effort unavailable. Rehan requested social access, a dark premium login and site-wide skeletons. The Supabase SSR client builds Google and GitHub PKCE requests with a fixed callback. Synthetic SDK tests reject duplicate and disabled provider choices. Provider credentials remain outside the repository. No live OAuth exchange was verified at this stage.
+
+Node 26 npm run verify passed ten tests, build and typecheck. Chrome rendered synthetic sign-in at 320, 390 and 1280 pixels without horizontal overflow. Broad loading boundaries changed 404 and redirect responses to 200. Moving protected placeholders to navigation restored 404 for the disabled workspace and invalid finder, and 307 for signed-out account access. Delaying homepage navigation by 900 ms showed a static skeleton under reduced motion and cleared on arrival.
