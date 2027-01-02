@@ -48,7 +48,8 @@ export default async function SignIn({ searchParams }: { searchParams: Promise<{
         {signup ? "Already registered? Sign in" : "Create an account"}
       </Link>
     </> : <>
-      <p>Managed sign-in is off in this local preview.</p>
+      <p>Owner sign-in is unavailable in this preview.</p>
+      <Link className="button" href="/#demo">Try a sample return</Link>
       {localEnabled() && <Link className="button primary" href="/workspace">Open local workspace</Link>}
     </>}
     </section>

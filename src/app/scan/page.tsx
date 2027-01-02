@@ -1,6 +1,5 @@
 import { PageHeader } from "../page-header";
 import { TiltCard } from "../tilt-card";
-import { notFound } from "next/navigation";
 import { managedFinderEnabled } from "../../lib/finder";
 import { localEnabled } from "../../lib/local-workspace";
 import { ScanPhoto } from "./scan-photo";
@@ -8,7 +7,7 @@ import { ScanPhoto } from "./scan-photo";
 export const dynamic = "force-dynamic";
 
 export default function ScanPage() {
-  if (!localEnabled() && !managedFinderEnabled()) notFound();
+  const sampleOnly = !localEnabled() && !managedFinderEnabled();
   return <main className="workspace-shell finder">
     <PageHeader page="Scanner" />
     <TiltCard className="finder-panel scan-panel">
@@ -25,7 +24,7 @@ export default function ScanPage() {
         </svg>
       </div>
       <p>Use your camera or choose a QR photo. Images stay on this device.</p>
-      <ScanPhoto />
+      <ScanPhoto sampleOnly={sampleOnly} />
     </TiltCard>
   </main>;
 }

@@ -1,6 +1,5 @@
 import { PrivacyBadge } from "./privacy-badge";
 import { authSettings } from "../lib/managed-auth";
-import { managedFinderEnabled } from "../lib/finder";
 import { localEnabled } from "../lib/local-workspace";
 import { Brand } from "./brand";
 import Image from "next/image";
@@ -33,7 +32,7 @@ export default function Home() {
       <main id="main">
         <div id="top" className="hero-showcase">
           <div className="hero-stage">
-            <SiteHeader local={localEnabled()} managed={Boolean(authSettings())} scanner={localEnabled() || managedFinderEnabled()} />
+            <SiteHeader local={localEnabled()} managed={Boolean(authSettings())} />
             <section className="hero shell" aria-labelledby="hero-title">
               <figure className="hero-photo">
                 <Image className="hero-wide" src={returnTag} alt="Lime TagBack return tag with a black arrow and graphite attachment loop" sizes="100vw" preload />

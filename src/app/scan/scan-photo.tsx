@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Camera, ImagePlus, SwitchCamera, X } from "lucide-react";
-import { finderPath } from "../../lib/tag-qr";
+import { scanDestination, labelOptions } from "../../lib/tag-qr";
 
 type Facing = "environment" | "user";
 
@@ -21,7 +21,19 @@ function readPixels(source: ImageBitmap | HTMLVideoElement, canvas: HTMLCanvasEl
   return ctx.getImageData(0, 0, width, height);
 }
 
-export function ScanPhoto() {
+export function ScanPhoto({ sampleOnly }: { sampleOnly: boolean }) {
+  async function downloadSample() {
+    try {
+      const qr = await import("qrcode");
+      const link = document.createElement("a");
+      link.href = await qr.toDataURL(window.location.origin + "/#demo", labelOptions);
+      link.download = "tagback-sample.png";
+      link.click();
+      setError("");
+    } catch {
+      setError("Couldn’t create the sample. Try again.");
+    }
+  }
   const photoRequest = useRef(0);
   const input = useRef<HTMLInputElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -43,9 +55,9 @@ export function ScanPhoto() {
   }, []);
 
   function openTag(data: string) {
-    const path = finderPath(data, window.location.origin);
+    const path = scanDestination(data, window.location.origin, sampleOnly);
     if (!path) {
-      setError("Choose a TagBack code created on this site.");
+      setError(sampleOnly ? "This preview reads only the sample QR below." : "Choose a TagBack code created on this site.");
       return false;
     }
     window.location.assign(path);
@@ -167,6 +179,10 @@ export function ScanPhoto() {
     <button type="button" className="button scan-upload" disabled={busy} onClick={() => { camera(null); input.current?.click(); }}>
       <ImagePlus aria-hidden="true" size={20} />{busy ? "Reading code…" : "Choose QR photo"}
     </button>
+    {sampleOnly && <>
+      <p>Sample only. Download the QR, then choose it as a photo to open the demo. No owner is contacted.</p>
+      <button type="button" className="button" onClick={downloadSample}>Download sample QR</button>
+    </>}
     {error && <p role="alert">{error}</p>}
   </div>;
 }
