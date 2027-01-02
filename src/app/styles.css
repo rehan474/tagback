@@ -916,3 +916,36 @@ h1,h2,h3,.brand { font-family:"Manrope Variable",var(--font-geist-sans),sans-ser
   .privacy-badge:is(:hover,:focus-visible) > svg { transform:translate(2px,-2px); }
   .privacy-badge:active { transform:scale(.98); }
 }
+
+/* Route placeholders share the final page widths and retain no owner data. */
+.skeleton { --bone:#11182012; min-height:100svh; padding:clamp(16px,4vw,48px) 18px; background:var(--paper); }
+.sk-status { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+.skeleton > div { max-width:540px; margin:auto; }
+.skeleton i { display:block; background:var(--bone); height:14px; border-radius:12px; }
+.sk-header,.sk-grid,.sk-card { display:grid; gap:16px; }
+.sk-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:28px; }
+.sk-header i { width:28%; max-width:150px; height:38px; border-radius:30px; }
+.sk-card { padding:clamp(22px,4vw,40px); border:1px solid var(--bone); background:var(--bone); border-radius:26px; align-content:center; }
+.skeleton .sk-heading { width:86%; height:clamp(44px,7vw,80px); margin-bottom:10px; }
+.skeleton .sk-kicker { width:30%; }
+.skeleton .sk-short { width:64%; }
+.skeleton .sk-action { height:52px; border-radius:20px; }
+.skeleton .sk-field { height:124px; }
+.skeleton .sk-code { width:65%; aspect-ratio:1; height:auto; justify-self:center; }
+.sk-inbox > div { max-width:1020px; }
+.sk-home,.sk-sign-in { --bone:#ffffff14; background:var(--night); color:white; }
+:is(.sk-home,.sk-sign-in) > div { max-width:1190px; }
+.skeleton .sk-visual { width:100%; height:clamp(150px,30svh,320px); border-radius:32px; }
+.sk-sign-in .sk-visual { width:min(45%,210px); height:auto; aspect-ratio:1; border-radius:50%; justify-self:center; }
+@media(min-width:801px) {
+ .sk-inbox .sk-grid { grid-template-columns:2fr 3fr; }
+ :is(.sk-home,.sk-sign-in) .sk-grid { grid-template-columns:1.1fr 1fr; align-items:center; gap:8%; min-height:68svh; }
+ .skeleton .sk-visual { width:100%; height:auto; aspect-ratio:1; }
+ .sk-home .sk-visual { order:1; }
+}
+@media(prefers-reduced-motion:no-preference) {
+ .skeleton i,.auth-choice[aria-busy=true] span,.scanner[aria-busy=true] .scan-upload { animation:sk-breathe 1.5s ease-in-out infinite alternate; }
+ @keyframes sk-breathe { from { opacity:.56; } to { opacity:1; } }
+}
+.sk-navigation { position:fixed; inset:0; z-index:999; overflow:hidden; background:var(--paper); }
+@media print { .sk-navigation { display:none; } }

@@ -1,3 +1,4 @@
+import { NavigationSkeleton } from "./navigation-skeleton";
 import "@fontsource-variable/fredoka";
 import "@fontsource-variable/manrope";
 import type { Metadata } from "next";
@@ -12,5 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}><body>{children}</body></html>;
+  return <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}><body>{children}<NavigationSkeleton /></body></html>;
 }

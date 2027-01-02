@@ -89,4 +89,38 @@ test("managed owner links, callback validation, session isolation and sign-out",
   assert.equal((await owner.auth.signOut({ scope: "local" })).error, null);
   assert.ok(signedOut);
   assert.equal((await (await managedAuthClient()).auth.getUser()).data.user, null);
+  await t.test("social sign-in limits providers and binds PKCE to the configured callback", async t => {
+    const { authorizationUrl } = await import("../src/lib/managed-auth.ts");
+    const jar = new Map();
+    globalThis.authJar = {
+      getAll: () => [],
+      set(name, value, options) { jar.set(name, { value, options }); },
+    };
+    t.after(() => { delete globalThis.authJar; });
+    Object.assign(process.env, {
+      TAGBACK_SUPABASE_URL: "https://provider.invalid",
+      TAGBACK_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_synthetic",
+      TAGBACK_PUBLIC_ORIGIN: "https://tagback.example",
+      TAGBACK_OAUTH_PROVIDERS: "google, github, unknown",
+    });
+    const form = new FormData();
+    form.set("redirectTo", "https://other.invalid");
+    for (const provider of ["google", "github"]) {
+      form.set("provider", provider);
+      const url = new URL(await authorizationUrl(form));
+      assert.equal(url.origin + url.pathname, "https://provider.invalid/auth/v1/authorize");
+      assert.equal(url.searchParams.get("provider"), provider);
+      assert.equal(url.searchParams.get("redirect_to"), "https://tagback.example/auth/callback");
+      assert.equal(url.searchParams.get("code_challenge_method"), "s256");
+      assert.ok(url.searchParams.get("code_challenge"));
+      assert.ok([...jar.values()].some(c => c.value && c.options.httpOnly && c.options.secure));
+    }
+    form.append("provider", "google");
+    assert.equal(await authorizationUrl(form), null);
+    form.set("provider", "unknown");
+    assert.equal(await authorizationUrl(form), null);
+    form.set("provider", "github");
+    process.env.TAGBACK_OAUTH_PROVIDERS = "google";
+    assert.equal(await authorizationUrl(form), null);
+  });
 });

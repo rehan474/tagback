@@ -47,3 +47,9 @@ Before hosted use verify provider permissions, apply request throttling outside 
 After configuring authentication, the dashboard, capacity and finder SQL, enable managed finder mode and supply TAGBACK_LABEL_KEY_V1 on the server only. Use a dedicated random 32-byte key in lowercase hexadecimal and store it securely. Losing or replacing it prevents reprints. Never commit the value. This setting remains empty on the public demo.
 
 Creation uses the authenticated owner ID. The label page requires an active owner-scoped record, successful decryption and a matching anonymous finder lookup. Disabling checks the owner, current digest and active status together. It preserves earlier messages and consumes the original tag slot. Remove the setting to turn off label controls without deleting records.
+
+## Social sign-in
+
+Register a web OAuth client for each approved provider. In [Google](https://supabase.com/docs/guides/auth/social-login/auth-google) and [GitHub](https://supabase.com/docs/guides/auth/social-login/auth-github), use the exact Supabase provider callback shown in the project dashboard. Store client credentials only in Supabase Auth. The separate application callback is TAGBACK_PUBLIC_ORIGIN followed by /auth/callback.
+
+Set TAGBACK_OAUTH_PROVIDERS to google, github or google,github after configuring the corresponding providers. This replaces the email form and blocks the email server action. Provider access must also be controlled in Supabase. With no recognized provider the existing email flow remains available when auth settings are present. To restore demo-only mode remove TAGBACK_PUBLIC_ORIGIN and disable managed finder before redeploying. Check cancellation, successful return, isolated sessions and sign-out with test accounts before public launch.

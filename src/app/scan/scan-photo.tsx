@@ -159,7 +159,7 @@ export function ScanPhoto({ sampleOnly }: { sampleOnly: boolean }) {
     setFacing(next);
   }
 
-  return <div className="workspace-form scanner">
+  return <div className="workspace-form scanner" aria-busy={busy}>
     {facing ? <>
       <div className="scan-window">
         <video ref={video} muted playsInline aria-label="Camera preview" />

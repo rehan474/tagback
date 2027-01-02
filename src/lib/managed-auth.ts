@@ -34,3 +34,24 @@ export async function managedAuthClient(writable = false) {
     },
   });
 }
+
+export function socialProviders() {
+  const enabled = process.env.TAGBACK_OAUTH_PROVIDERS?.split(",").map(name => name.trim());
+  return (["google", "github"] as const).filter(name => enabled?.includes(name));
+}
+
+export async function authorizationUrl(form: FormData) {
+  const settings = authSettings();
+  const values = form.getAll("provider");
+  const provider = socialProviders().find(name => name === values[0]);
+  if (!settings || !provider || values.length !== 1) return null;
+  const client = await managedAuthClient(true);
+  if (!client) return null;
+  const { data, error } = await client.auth.signInWithOAuth({
+    provider,
+    options: { redirectTo: settings.origin + "/auth/callback", skipBrowserRedirect: true },
+  });
+  if (error || !data.url) return null;
+  const target = new URL(data.url);
+  return target.origin === settings.url && target.pathname === "/auth/v1/authorize" ? target.href : null;
+}
